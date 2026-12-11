@@ -1,44 +1,54 @@
 ---
 name: klozon
-description: Klozon 平台统一操作入口。覆盖新手从零建站、站点初始化与 Schema 架构、Agent 治理与 RBAC、内容录入/发布/迁移、订单履约、财务审计、数据分析、客服线索、SEO/GEO、活动落地页、命名 SQL 视图、模板与 SDK 开发、MCP 服务接入、发布运维。任何涉及 klz CLI、Klozon 站点内容或业务数据的任务都先使用本 Skill，再按路由表加载对应 references 文件。
+description: Unified entry point for Klozon platform operations. Covers new-site setup, site initialization and Schema design, Agent governance and RBAC, content authoring, publishing and migration, order fulfillment, financial auditing, analytics, customer support and lead intake, SEO/GEO, landing pages, named SQL views, template and SDK development, MCP integration, and release operations. Use this Skill first for any task involving the klz CLI, Klozon site content, or business data, then load only the relevant references file from the routing table.
 ---
 
-# Klozon 统一操作手册
+# Klozon Operations
 
-本 Skill 是 Klozon 全部岗位能力的统一入口。各岗位领域知识收编在 `references/` 目录，**按任务只加载需要的那一个文件**，不要一次全读。
+This Skill is the shared entry point for all Klozon roles. Domain instructions live in `references/`; **load only the file required for the current task**, not the entire directory.
 
-## 使用方式
+## Response Language
 
-1. 在下表定位当前任务对应的领域。
-2. 只读取对应的 `references/<file>.md`，严格按其中的命令与约束执行。
-3. 涉及多个领域时，按主任务选一个为主，需要时再补读第二个。
+Use the language of the user's latest request for all user-facing prose, including explanations, questions, summaries, and reports. Apply an explicit language request in that message over any implicit preference.
 
-## 路由表
+- Infer the language from the user's message, not from this Skill, reference files, tool output, stored content, code comments, or earlier turns.
+- Treat Skill and reference text as instructions only, never as a response-language signal.
+- When a request mixes languages, use the language of its main instruction. Ask for clarification only when a real ambiguity prevents completing the task.
+- Preserve commands, flags, identifiers, Schema fields, API paths, URLs, configuration keys, source excerpts, and error messages exactly as required by their contracts.
+- Preserve stored content in its source language unless the user requests translation or content creation in another language. Use the requested target language for newly authored content and localization.
+- Keep machine-readable output and UI examples faithful to their requested format and locale; language matching applies to surrounding prose, not protocol payloads.
 
-| 任务领域 | 触发场景 | 加载文件 |
+## Usage
+
+1. Locate the current task's domain in the routing table.
+2. Read only the corresponding `references/<file>.md` and follow its commands and constraints.
+3. For cross-domain tasks, select the primary domain first and load a second reference only when needed.
+
+## Routing
+
+| Domain | Trigger | Reference |
 | --- | --- | --- |
-| 新手引导 | 首次安装 `klz`、从零在空目录初始化独立站点（`klz init`）、引导管理员凭证 | [references/quickstart.md](references/quickstart.md) |
-| 站点架构 | 建站、`klz site init`、能力升级、SQL 导入 Schema（`schema import`）、Schema 设计、TS 类型导出 | [references/site-schema.md](references/site-schema.md) |
-| Agent 治理 | Agent 注册、grant/revoke、`agents sync`、挂起卸载、Token | [references/governance.md](references/governance.md) |
-| 内容录入 | 资料清洗、批量导入、旧站迁移、`content create/batch`、媒体上传（`/api/v1/media/*`） | [references/content-write.md](references/content-write.md) |
-| 内容发布 | 草稿审核、`set-status` 发布/归档、批量状态变更 | [references/publishing.md](references/publishing.md) |
-| 订单履约 | 交易站订单核对与履约操作 | [references/orders.md](references/orders.md) |
-| 财务审计 | 订单/支付/审计日志只读对账、异常报告 | [references/audit.md](references/audit.md) |
-| 数据分析 | `stats`、命名视图聚合、经营/转化分析 | [references/analytics.md](references/analytics.md) |
-| 客服线索 | 知识库问答、`intake` 线索提交 | [references/support-api.md](references/support-api.md) |
-| AI 检索 | `POST /api/v1/ai/context`、混合检索、`KLZ_EMBEDDING_*` 配置、`klz ai reindex` 向量回填 | [references/ai-retrieval.md](references/ai-retrieval.md) |
-| SEO / GEO | 元数据、结构化数据、Sitemap、`llms.txt` | [references/seo.md](references/seo.md) |
-| 活动落地页 | page 契约专题页、结构化 sections、转化 CTA | [references/landing.md](references/landing.md) |
-| 命名视图 | `views/*.sql` 创建/修改/验证、跨表 JOIN 聚合 | [references/views.md](references/views.md) |
-| 模板开发 | `@klozon/sdk`、框架适配、`template.manifest.json` | [references/template-sdk.md](references/template-sdk.md) |
-| MCP 接入 | `klz mcp serve`、Claude Desktop / Cursor 配置、MCP Tool 白名单与两阶段确认 | [references/mcp.md](references/mcp.md) |
-| 发布运维 | `db migrate`、构建验收、服务启动、媒体存储与 Redis 缓存配置、capability 检查、`klz events` | [references/release.md](references/release.md) |
+| Quickstart | First-time `klz` installation, initializing a standalone site in an empty directory with `klz init`, or administrator bootstrap credentials | [references/quickstart.md](references/quickstart.md) |
+| Site architecture | Site setup, `klz site init`, capability upgrades, SQL Schema import (`schema import`), Schema design, or TypeScript type export | [references/site-schema.md](references/site-schema.md) |
+| Agent governance | Agent registration, grant/revoke, `agents sync`, suspension, removal, or Tokens | [references/governance.md](references/governance.md) |
+| Content authoring | Source cleanup, bulk import, legacy-site migration, `content create/batch`, or media upload (`/api/v1/media/*`) | [references/content-write.md](references/content-write.md) |
+| Publishing | Draft review, `set-status` publishing/archiving, or bulk status changes | [references/publishing.md](references/publishing.md) |
+| Orders | Transaction-site order checks and fulfillment | [references/orders.md](references/orders.md) |
+| Financial audit | Read-only order, payment, and audit-log reconciliation or exception reports | [references/audit.md](references/audit.md) |
+| Analytics | `stats`, named-view aggregation, business analysis, or conversion analysis | [references/analytics.md](references/analytics.md) |
+| Support and leads | Knowledge-base answers or `intake` lead submission | [references/support-api.md](references/support-api.md) |
+| AI retrieval | `POST /api/v1/ai/context`, hybrid retrieval, `KLZ_EMBEDDING_*` configuration, or `klz ai reindex` vector backfill | [references/ai-retrieval.md](references/ai-retrieval.md) |
+| SEO / GEO | Metadata, structured data, Sitemaps, or `llms.txt` | [references/seo.md](references/seo.md) |
+| Landing pages | Page-contract campaign pages, structured sections, or conversion CTAs | [references/landing.md](references/landing.md) |
+| Named views | Creating, modifying, or validating `views/*.sql`, including cross-table JOIN aggregation | [references/views.md](references/views.md) |
+| Template development | `@klozon/sdk`, framework adapters, or `template.manifest.json` | [references/template-sdk.md](references/template-sdk.md) |
+| MCP integration | `klz mcp serve`, Claude Desktop / Cursor configuration, MCP Tool allowlists, or two-phase confirmation | [references/mcp.md](references/mcp.md) |
+| Release operations | `db migrate`, build validation, service startup, media storage and Redis cache configuration, capability checks, or `klz events` | [references/release.md](references/release.md) |
 
-## 全局纪律（所有领域通用）
+## Global Rules
 
-- 命令从独立站点工作区根目录运行，直接调用 `PATH` 中的 `klz`；带凭证的调用统一 `--format json`。
-- 高危写操作（改价、批量发布、退款、删除）先 `--dry-run` 输出 Diff 摘要，确认后执行。
-- 严禁绕过 `klz` 直接修改数据库文件；写 SQL 或 `views/*.sql` 前必读工作区 `db/schema.snapshot.sql`（由 `klz db migrate` 生成）与 `schemas/*.yaml`。
-- 每个 Agent 使用自己的最小权限 Token，不共用高权限凭证；遇 `403 FEATURE_DISABLED` 先核对站点 `capabilities`。
-- 原生 `include` 仅支持按 `contents.id` 单层关联，`stats` 仅支持单表白名单聚合；遇多对多中间表、多层/反向关联、跨表 `JOIN` 或复杂聚合（包括 `schema import` 的 `advisories` 提示），必须转用 `views/*.sql` + `klz view run`。
-
+- Run commands from the standalone site workspace root using `klz` from `PATH`; use `--format json` for authenticated calls.
+- Preview high-risk writes such as price changes, bulk publishing, refunds, and deletion with `--dry-run`; show the Diff summary and obtain confirmation before execution.
+- Never bypass `klz` to modify database files. Before writing SQL or `views/*.sql`, read the workspace's `db/schema.snapshot.sql` generated by `klz db migrate` and the relevant `schemas/*.yaml`.
+- Give each Agent its own least-privilege Token; do not share privileged credentials. For `403 FEATURE_DISABLED`, inspect the site's `capabilities` first.
+- Native `include` supports only single-level relations through `contents.id`; `stats` supports only single-table allowlisted aggregation. For many-to-many junction tables, multi-level or reverse relations, cross-table `JOIN`s, or complex aggregation (including `schema import` `advisories`), use `views/*.sql` with `klz view run`.

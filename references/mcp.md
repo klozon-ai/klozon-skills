@@ -1,21 +1,21 @@
-# MCP 服务与工具接入（`klz mcp serve`）
+# MCP Service and Tool Integration (`klz mcp serve`)
 
-## 启动与宿主配置
+## Startup and Host Configuration
 
 ```bash
-# 为 MCP 宿主签发最小权限 Token（按需选择 reader / drafter / publisher）
+# Issue a least-privilege Token for the MCP host (select reader / drafter / publisher as needed)
 klz agent register --name mcp-editor --role publisher --sites <site> --emit-token --format json
 
-# 启动 stdio MCP 服务（JSON-RPC 2.0，stdout 仅输出协议帧，日志写 stderr）
+# Start the stdio MCP service (JSON-RPC 2.0; stdout carries protocol frames only, logs use stderr)
 KLZ_TOKEN=<token> klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/schemas>
 ```
 
-- 启动时即校验 Token，无效/过期/吊销会立即非零退出；生产模式（`--production`）同时校验 `schemas` 与 `views` 契约目录权限。
-- 每次 `tools/call` 会重新校验 Token 与 Agent 状态（`suspended` 立即生效），并在 `audit_logs` 写入 `mcp:<tool>` 记录。
+- Token validation occurs at startup; invalid, expired, or revoked Tokens cause an immediate nonzero exit. Production mode (`--production`) also validates permissions on the `schemas` and `views` contract directories.
+- Every `tools/call` revalidates the Token and Agent state (`suspended` takes effect immediately) and records `mcp:<tool>` in `audit_logs`.
 
-### Claude Desktop / Cursor 配置示例
+### Claude Desktop / Cursor Configuration
 
-使用全局安装的 `klz` 命令（若未加入 `PATH`，`command` 改为 `klz` 的绝对路径）：
+Use the globally installed `klz` command; if it is not on `PATH`, set `command` to the absolute `klz` path:
 
 ```json
 {
@@ -26,9 +26,9 @@ KLZ_TOKEN=<token> klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/s
         "mcp",
         "serve",
         "--db",
-        "/绝对路径/klozon.db",
+        "/absolute/path/to/klozon.db",
         "--schema-dir",
-        "/绝对路径/schemas",
+        "/absolute/path/to/schemas",
         "--token",
         "klz_your_scoped_token_here"
       ]
@@ -37,24 +37,24 @@ KLZ_TOKEN=<token> klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/s
 }
 ```
 
-## 暴露的 Tool 白名单
+## Exposed Tool Allowlist
 
-| Tool | 对应命令 | 权限点 | 说明 |
+| Tool | Command | Permission | Purpose |
 | --- | --- | --- | --- |
-| `schema_show` | `schema show` | `schema:read` | 查看内容模型 Schema |
-| `content_list` | `content list` | `content:<type>:read` | 列表查询（单站点 Token 自动补全 `site`） |
-| `content_get` | `content get` | `content:<type>:read` | 按 `slug` 获取单条内容 |
-| `stats` | `stats` | `stats:read` | 白名单聚合统计 |
-| `view_run` | `view run` | `view:read` | 执行预注册命名 SQL 视图 |
-| `template_check` | `template check` | `template:read` | 校验 `template.manifest.json` |
-| `content_validate` | `content validate` | `content:<type>:read` | 仅校验载荷，不写库 |
-| `content_create` | `content create` | `content:<type>:write` | 两阶段确认创建 |
-| `content_patch` | `content update` | `content:<type>:write` | 两阶段确认局部更新 |
-| `content_set_status` | `content set-status` | `content:<type>:publish`（`soft_delete: true` 时为 `content:<type>:delete`） | 两阶段确认状态流转/软删除 |
+| `schema_show` | `schema show` | `schema:read` | Inspect a content model Schema |
+| `content_list` | `content list` | `content:<type>:read` | List content (single-site Tokens infer `site`) |
+| `content_get` | `content get` | `content:<type>:read` | Get one content item by `slug` |
+| `stats` | `stats` | `stats:read` | Allowlisted aggregate statistics |
+| `view_run` | `view run` | `view:read` | Execute a pre-registered named SQL view |
+| `template_check` | `template check` | `template:read` | Validate `template.manifest.json` |
+| `content_validate` | `content validate` | `content:<type>:read` | Validate a payload without writing |
+| `content_create` | `content create` | `content:<type>:write` | Create with two-phase confirmation |
+| `content_patch` | `content update` | `content:<type>:write` | Partial update with two-phase confirmation |
+| `content_set_status` | `content set-status` | `content:<type>:publish` (`content:<type>:delete` when `soft_delete: true`) | State transition or soft deletion with two-phase confirmation |
 
-## 约束与两阶段确认
+## Constraints and Two-Phase Confirmation
 
-- 治理与批量命令（`agent`、`agents`、`token`、`db`、`site`、`schema import`、`content batch`）**永不暴露**。
-- 写入 Tool（`content_create`、`content_patch`、`content_set_status`）默认 `dry_run: true`，仅返回 Diff 与一次性 `confirm_token`（5 分钟 TTL、绑定参数与 Token 身份、进程内内存存储）。
-- 真正落库必须以**完全相同的参数**携带 `dry_run: false` 与 `confirm_token` 再次调用；建议在 MCP 宿主侧对写入 Tool 开启逐次人工审批。
-- 读 Tool 超时 `10s`，写 Tool 超时 `30s`，单次返回文本上限 `64 KiB`（超出截断并提示分页）。
+- Governance and bulk commands (`agent`, `agents`, `token`, `db`, `site`, `schema import`, and `content batch`) are never exposed.
+- Write Tools (`content_create`, `content_patch`, and `content_set_status`) default to `dry_run: true` and return only a Diff and one-time `confirm_token` (5-minute TTL, bound to parameters and Token identity, stored in process memory).
+- Persistence requires a second call with identical parameters, `dry_run: false`, and the `confirm_token`. Enable per-call human approval for write Tools in the MCP host.
+- Read Tools time out after `10s`; write Tools time out after `30s`. A single text response is limited to `64 KiB`; larger responses are truncated with pagination guidance.

@@ -1,86 +1,161 @@
 # Klozon Skills
 
-Klozon 官方 AI Agent 技能包，适用于 **Claude Code、Cursor、Antigravity、Codex** 等支持 Agent Skills 的客户端。安装本 Skill 后，AI 即可在**任意空目录或独立站点目录**中，直接调用全局 `klz` 命令完成建站初始化、Schema 设计、内容管理、MCP 接入与上线部署。
+```text
+ _  __ _     ______
+| |/ /| |   |__  /
+| ' / | |     / /
+| . \ | |___ / /__
+|_|\_\|_____/_____|
+```
 
----
+**Build, manage, and ship Klozon sites with your AI Agent.**
 
-## 1. 前置准备：安装 `klz` CLI
+**English** | [简体中文](README.zh-CN.md)
 
-确保本机终端已安装独立的 `klz` 命令并加入 `PATH`：
+The official Klozon AI Agent Skill for **Claude Code, Cursor, Antigravity, Codex**, and other clients that support Agent Skills. Once installed, your Agent can use the global `klz` CLI to initialize sites, design Schemas, manage content, connect MCP, and handle releases.
+
+Skill instructions are written in English for consistent behavior across clients. Agent responses follow the language of your latest request; stored content stays in its original language unless you request translation or localization.
+
+## Why Klozon Skills?
+
+- **One entry point**: Start with `klozon`; the Skill loads only the relevant task guide.
+- **Full site lifecycle**: From initialization and Schema design to publishing and deployment.
+- **Safer operations**: Use least-privilege Tokens, dry-run previews, and explicit confirmation for high-risk writes.
+- **Flexible access**: Work in a terminal-enabled Agent or connect an AI client through MCP.
+
+## Capabilities
+
+| Capability | What your Agent can help with | Guide |
+| --- | --- | --- |
+| Quickstart | Install `klz`, initialize a standalone site, and bootstrap an administrator | [Quickstart](references/quickstart.md) |
+| Site architecture | Initialize sites, enable capabilities, import SQL Schemas, and export TypeScript types | [Site & Schema](references/site-schema.md) |
+| Agent governance | Register Agents, configure RBAC, sync permissions, and manage Tokens | [Governance](references/governance.md) |
+| Content authoring | Validate, create, patch, and bulk-import content; upload media | [Content](references/content-write.md) |
+| Publishing | Review drafts and publish, archive, or bulk-update content safely | [Publishing](references/publishing.md) |
+| Landing pages | Build structured campaign pages, sections, and conversion CTAs | [Landing pages](references/landing.md) |
+| MCP integration | Configure Cursor or Claude Desktop, Tool allowlists, and two-phase writes | [MCP](references/mcp.md) |
+| Named SQL views | Create and run reusable views for JOINs and complex aggregation | [Views](references/views.md) |
+| Analytics | Aggregate stats and analyze business performance or conversions | [Analytics](references/analytics.md) |
+| Orders | Review commerce orders and assist with fulfillment | [Orders](references/orders.md) |
+| Financial audit | Reconcile orders, payments, and audit logs in read-only workflows | [Audit](references/audit.md) |
+| Support & leads | Answer from a knowledge base and submit leads through `intake` | [Support API](references/support-api.md) |
+| AI retrieval | Retrieve AI context, configure hybrid search, and rebuild vector indexes | [AI retrieval](references/ai-retrieval.md) |
+| SEO / GEO | Manage metadata, JSON-LD, Sitemaps, and `llms.txt` | [SEO / GEO](references/seo.md) |
+| Template & SDK | Develop templates with `@klozon/sdk`, framework adapters, and manifests | [Template SDK](references/template-sdk.md) |
+| Release operations | Migrate databases, validate builds, and configure services, storage, and Redis | [Release](references/release.md) |
+
+## Quick Start
+
+### 1. Install the `klz` CLI
+
+Verify that the standalone `klz` command is available on `PATH`:
 
 ```bash
-# 检查是否已安装
 klz version
 ```
 
-如果尚未安装，可通过以下任一方式安装：
-- **GitHub Releases**：前往 `MQEnergy/klozon-releases` 下载对应系统/架构的 `klz` 二进制，放到 `/usr/local/bin/klz`（或 `PATH` 目录）并赋予执行权限 `chmod +x`。
-- **后续在线升级**：已安装任意版本后，直接运行 `klz upgrade`。
+If it is not installed:
 
----
+- **GitHub Releases**: Download the binary for your operating system and architecture from `MQEnergy/klozon-releases`, place it at `/usr/local/bin/klz` or another `PATH` directory, and make it executable with `chmod +x`.
+- **Upgrades**: Once any version is installed, run `klz upgrade`.
 
-## 2. 安装 Klozon Skills
+### 2. Install Klozon Skills
 
 ```bash
-# 使用 skills CLI 一键安装到当前项目或全局
+# Install into the current project or globally with the skills CLI
 npx skills add MQEnergy/klozon-skills
 ```
 
-或者手动克隆仓库，并将仓库根目录（即包含 `SKILL.md` 的目录）复制到工具的技能目录，例如：
+Alternatively, clone the repository and copy its root directory (the directory containing `SKILL.md`) into the client's Skill directory:
 
 ```text
-~/.agents/skills/klozon/       # 全局安装
-.agents/skills/klozon/         # 当前项目安装
+~/.agents/skills/klozon/       # Global installation
+.agents/skills/klozon/         # Current-project installation
 ```
 
-复制后目录内必须保留 `SKILL.md`、`agents/` 和 `references/`。
+The installed directory must retain `SKILL.md`, `agents/`, and `references/`. The local repository directory may have any valid name; its name does not affect Skill discovery, routing, or response language.
 
----
+### 3. Ask your Agent to build a site
 
-## 3. 新手从零开始：直接这样问 AI
+Open an empty directory and send the following requests in order. Equivalent requests in other languages work as well.
 
-安装完成后，打开任意空目录（例如 `mkdir my-site && cd my-site`），直接按顺序把下面几句话发给 AI：
+```bash
+mkdir my-site
+cd my-site
+```
 
-### 第 1 步：初始化站点与数据库
-> “请使用 `klozon` skill，帮我在当前目录初始化一个独立站点（类型选 `corporate-showcase`，站点标识 `my-site`），完成引导凭证、数据库迁移和默认 Agent 注册，并告诉我怎么本地启动预览。”
+**Initialize the site and database**
 
-### 第 2 步：按业务调整 Schema 与前端模板（可选）
-> “按 `klozon` skill 的规范，帮我在 `schemas/product.yaml` 增加一个 `leadTime` 字段，并导出最新 TypeScript 类型。”
+> Use the `klozon` Skill to initialize a standalone site in the current directory with the `corporate-showcase` preset and site key `my-site`. Complete administrator bootstrap, database migration, and default Agent registration, then explain how to start the local preview.
 
-### 第 3 步：开通 MCP 服务（给无终端客户端使用）
-> “请使用 `klozon` skill，帮我注册一个 `publisher` 角色的 `mcp-editor` Agent 并签发 Token，生成可直接粘贴到 Cursor / Claude Desktop 的 MCP JSON 配置，并验证 `klz mcp serve` 握手正常。”
+**Adjust the Schema and frontend types (optional)**
 
-### 第 4 步：日常内容与落地页运营
-配好 MCP 后，在 AI 客户端里直接说：
-> “用 klozon MCP 帮我查一下 `product` 模型字段，并创建一个产品草稿；先 dry-run 预览给我看 `confirm_token`，我确认后再提交发布。”
+> Following the `klozon` Skill, add a `leadTime` field to `schemas/product.yaml` and export the latest TypeScript types.
 
----
+**Enable MCP for clients without a terminal**
 
-## 4. 技能目录结构
+> Use the `klozon` Skill to register an `mcp-editor` Agent with the `publisher` role and issue a Token. Generate MCP JSON configuration for Cursor or Claude Desktop and verify the `klz mcp serve` handshake.
 
-仓库根目录就是完整的 Klozon Skill，不再包含 `skills/klozon/` 中间目录：
+## Usage Examples
+
+You do not need to memorize individual `klz` commands. Describe the outcome you want and let the Skill select the relevant guide.
+
+**Create and review a product draft**
+
+> Use Klozon MCP to inspect the `product` model fields and create a product draft. Show me the dry-run preview and `confirm_token`; submit the publication only after I confirm.
+
+**Import an existing database Schema**
+
+> Import `dump.sql` into the Klozon Schema with a dry run. Explain the field mappings and advisories before making any changes.
+
+**Analyze cross-table data**
+
+> Create a named SQL view that summarizes paid orders by product and month. Validate the view and show me the first results.
+
+**Improve search visibility**
+
+> Audit the site's SEO and GEO configuration, then recommend improvements to metadata, JSON-LD, the Sitemap, and `llms.txt`.
+
+**Prepare a release**
+
+> Check the database migrations, template build, service configuration, and media storage settings. List any blockers before deployment.
+
+## Repository Structure
+
+The repository root is the complete Klozon Skill; there is no intermediate `skills/klozon/` directory:
 
 ```text
 klozon-skills/
-├── SKILL.md                  # Skill 入口、任务路由与全局纪律
+├── SKILL.md                  # Entry point, routing, language rules, and global constraints
 ├── agents/
-│   └── openai.yaml           # Agent 客户端元数据
-└── references/               # 按任务加载的操作手册
-    ├── quickstart.md         # 从零初始化与首次引导
-    ├── site-schema.md        # 站点初始化、能力升级与 Schema
-    ├── governance.md         # Agent、RBAC 与 Token 治理
-    ├── content-write.md      # 内容录入、批量导入与媒体上传
-    ├── publishing.md         # 草稿审核与受控发布
-    ├── landing.md            # Page 合约与结构化落地页
-    ├── mcp.md                # MCP 配置、白名单与两阶段确认
-    ├── views.md              # 命名 SQL 视图开发与验证
-    ├── analytics.md          # stats 聚合与跨表趋势分析
-    ├── orders.md             # 电商订单核对与履约
-    ├── audit.md              # 财务与审计日志只读对账
-    ├── support-api.md        # 客服知识库与线索提交
-    ├── seo.md                # SEO / GEO / JSON-LD / Sitemap
-    ├── template-sdk.md       # SDK 与多框架模板开发
-    └── release.md            # 数据库迁移、服务与存储配置
+│   └── openai.yaml           # Agent client metadata
+└── references/               # Task-specific guides, loaded on demand
+    ├── quickstart.md
+    ├── site-schema.md
+    ├── governance.md
+    ├── content-write.md
+    ├── publishing.md
+    ├── landing.md
+    ├── mcp.md
+    ├── views.md
+    ├── analytics.md
+    ├── orders.md
+    ├── audit.md
+    ├── support-api.md
+    ├── ai-retrieval.md
+    ├── seo.md
+    ├── template-sdk.md
+    └── release.md
 ```
 
-`SKILL.md` 负责根据任务选择一个或少量 `references/*.md`；除入口文件外的参考文档不会全部自动加载。
+See [SKILL.md](SKILL.md) for the complete routing table and operational rules.
+
+## Safety Notes
+
+- Preview high-risk writes with `--dry-run` and confirm the Diff before execution.
+- Give each Agent its own least-privilege Token; never share privileged credentials.
+- Keep write confirmations explicit when using MCP Tools.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).

@@ -1,4 +1,4 @@
-# 活动页命令集
+# Campaign Page Commands
 
 ```bash
 klz schema show --type page --format json
@@ -6,9 +6,9 @@ klz schema show --type site_config --format json
 klz content get --site <site> --type site_config --slug site-config --format json
 ```
 
-同时读取目标模板对 `page.template`、`sections` 的消费代码；`page` Schema 本身只声明通用 `array`，具体区块结构须与模板一致。
+Read the target template's consumption code for `page.template` and `sections` as well. The `page` Schema declares only a generic `array`; concrete section structures must match the template.
 
-创建或更新页面：
+Create or update a page:
 
 ```bash
 klz content validate --type page --file ./landing.json --format json
@@ -18,10 +18,10 @@ klz content update --site <site> --type page --slug <slug> --file ./landing-patc
 klz content update --site <site> --type page --slug <slug> --file ./landing-patch.json --format json
 ```
 
-检查文案中的价格、库存、活动期限和权益有真实依据。若新增模板区块：
+Verify that prices, inventory, campaign dates, and benefits in the copy have factual support. If adding a template section:
 
 ```bash
 klz template check --manifest <site-web>/template.manifest.json --format json
 ```
 
-运行模板自身的类型和构建检查；发布前按 `capabilities` 实测 CTA 目标可用。
+Run the template's own type and build checks; before publishing, test that each CTA target works with the site's `capabilities`.

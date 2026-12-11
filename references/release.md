@@ -1,21 +1,21 @@
-# 发布命令集
+# Release Commands
 
-## 迁移与构建
+## Migration and Build
 
 ```bash
 klz db migrate --format json
 klz template check --manifest ./template.manifest.json --format json
 ```
 
-迁移与契约校验通过后，再按当前站点前端 `package.json` 中的脚本运行 `typecheck`、测试与 `build`。
+After migration and contract validation pass, run `typecheck`, tests, and `build` using scripts from the current frontend site's `package.json`.
 
-## 服务与冒烟检查
+## Service and Smoke Checks
 
 ```bash
 klz serve --host 127.0.0.1 --port 8080
 ```
 
-服务启动后，用实际站点与内容执行请求：
+After startup, make requests using actual site content:
 
 ```bash
 curl --fail-with-body 'http://127.0.0.1:8080/api/v1/singletons/site_config?site=<site>'
@@ -23,38 +23,38 @@ curl --fail-with-body 'http://127.0.0.1:8080/api/v1/search?site=<site>&q=<keywor
 curl --fail-with-body 'http://127.0.0.1:8080/api/v1/orders/status?site=<site>'
 ```
 
-关闭 `commerce` 的站点，最后一个请求应返回 HTTP 403 和 `FEATURE_DISABLED`；开启时应返回正常能力状态。对 `auth` 使用 `/api/v1/auth/status?site=<site>` 做同类检查。当前没有独立 `/health` 路由，不把能力状态接口描述成通用健康检查。
+For a site with `commerce` disabled, the last request must return HTTP 403 and `FEATURE_DISABLED`; with it enabled, the request returns normal capability status. Perform the equivalent check for `auth` through `/api/v1/auth/status?site=<site>`. There is no standalone `/health` route; do not describe capability endpoints as general health checks.
 
-生产发布还需要按目标平台配置生产 API 地址、会话密钥、备份与回滚；这些外部变更须基于用户指定平台与授权执行。
+Production release also requires production API addresses, session secrets, backups, and rollback configuration for the target platform. Make these external changes only for a user-specified platform with appropriate authorization.
 
-启用生产契约锁定时，统一通过 `--production` 或 `KLZ_PRODUCTION=1` 启动；该模式固定从工作区 `schemas/`、`views/` 加载契约，忽略 `--schema-dir`、`--views-dir` 及 `KLZ_SCHEMA_DIR`、`KLZ_VIEWS_DIR` 覆盖，并拒绝目录/文件对同组或其他用户可写、符号链接及 `klz init`。部署前应确保契约文件归属可信账号且权限收敛（通常目录 `0755`、文件 `0644`），并确保父目录本身不允许非可信用户替换。此保护不防御拥有数据库写权限、数据库凭据或主机 root 权限的主体；这些仍属于部署隔离责任。
+Enable production contract locking consistently through `--production` or `KLZ_PRODUCTION=1`. This mode loads contracts only from workspace `schemas/` and `views/`, ignores `--schema-dir`, `--views-dir`, `KLZ_SCHEMA_DIR`, and `KLZ_VIEWS_DIR`, and rejects directories/files writable by group/other users, symbolic links, and `klz init`. Before deployment, ensure contract files belong to a trusted account with restricted permissions (typically directories `0755`, files `0644`) and parent directories cannot be replaced by untrusted users. This protection does not defend against actors with database write access, database credentials, or host root privileges; deployment isolation must address those risks.
 
-## 多站点与隔离工作区
+## Multiple Sites and Isolated Workspaces
 
-- **指定站点目录启动**：当多个站点并存或数据库/契约不在默认路径时，显式传入 `--db` 与 `--schema-dir`：
+- **Start with a specific site directory**: When sites coexist or databases/contracts are outside default paths, explicitly pass `--db` and `--schema-dir`:
   ```bash
   klz --db /path/to/<site>.db --schema-dir /path/to/schemas/<site> serve --host 127.0.0.1 --port 8080
   ```
-- **反向代理与进程托管**：生产环境可通过 `systemd`、`pm2` 或 `docker` 托管 `klz serve`，前置 Nginx/Caddy 反向代理；严禁将 `*.db`、`data/` 或 `schemas/` 暴露在静态站点根目录下。
+- **Reverse proxy and process management**: Manage `klz serve` in production with `systemd`, `pm2`, or `docker`, behind an Nginx/Caddy reverse proxy. Never expose `*.db`, `data/`, or `schemas/` beneath a static site root.
 
-## Outbox 事件分发与 Webhook
+## Outbox Event Dispatch and Webhooks
 
-`klz serve` 启动后会在后台自动轮询 `events_outbox`（默认 2s 间隔），触发查询缓存失效（默认内存或 Redis/Valkey 分布式缓存，`content.*` / `site.*`）与 Webhook 投递，并在收到 `SIGINT`/`SIGTERM` 时等待当前批次完成后再关闭数据库。
+After startup, `klz serve` automatically polls `events_outbox` in the background (2s default interval), triggering query-cache invalidation (in-memory by default, or distributed Redis/Valkey cache with `content.*` / `site.*`) and Webhook delivery. On `SIGINT` or `SIGTERM`, it waits for the current batch before closing the database.
 
-## 媒体存储与分布式缓存配置
+## Media Storage and Distributed Cache Configuration
 
-`klz serve` 默认使用进程内缓存与本地磁盘媒体存储（`./media`，挂载 `GET /media/{key...}`），可按需通过 Flag 或环境变量切换：
+`klz serve` defaults to process-local caching and local-disk media storage (`./media`, serving `GET /media/{key...}`). Configure alternatives through flags or environment variables:
 
-- **分布式缓存（Redis / Valkey）**：传入 `--cache-redis-url redis://host:6379/0`（或 `KLZ_CACHE_REDIS_URL`），支持多实例共享缓存与按 `site:type` tag 使用 `UNLINK` 批量失效。
-- **媒体存储后端与 WebP**：
-  - 本地模式（默认）：`--media-storage=local`、`--media-dir=./media`、`--media-webp=true|false`（CGO-free 纯 Go WebP 转码默认开关）、`--media-max-upload-mb=10`。
-  - S3/R2 兼容模式：`--media-storage=s3` 配合 `--media-s3-endpoint`、`--media-s3-region`、`--media-s3-bucket`、`--media-s3-access-key`、`--media-s3-secret-key`（私有部署如 MinIO 可加 `--media-s3-path-style`）。
+- **Distributed cache (Redis / Valkey)**: Pass `--cache-redis-url redis://host:6379/0` (or `KLZ_CACHE_REDIS_URL`) for shared multi-instance caching and tag-based `UNLINK` invalidation by `site:type`.
+- **Media storage and WebP**:
+  - Local mode (default): `--media-storage=local`, `--media-dir=./media`, `--media-webp=true|false` (CGO-free pure-Go WebP transcoding switch), and `--media-max-upload-mb=10`.
+  - S3/R2-compatible mode: `--media-storage=s3` with `--media-s3-endpoint`, `--media-s3-region`, `--media-s3-bucket`, `--media-s3-access-key`, and `--media-s3-secret-key`; private deployments such as MinIO can add `--media-s3-path-style`.
 
-人工巡检或单次手动分发（需 `system:admin` 权限）：
+Manual inspection or one-time dispatch requires `system:admin`:
 
 ```bash
 klz events list --pending --format json
 klz events dispatch --once --format json
 ```
 
-Webhook 订阅配置在目标站点 `site_config.payload.webhooks` 数组中声明（`event_type`、`url`、`secret`）。投递使用 5s 超时 `POST`，请求头包含 `X-Klz-Event`、`X-Klz-Delivery` 与 `X-Klz-Signature: sha256=<hex>`（raw body 的 HMAC-SHA256）；非 2xx 或超时会记录 `last_error` 并按指数退避重试，不阻塞队列中后续事件。
+Declare Webhook subscriptions in the target site's `site_config.payload.webhooks` array (`event_type`, `url`, and `secret`). Delivery uses `POST` with a 5s timeout and headers `X-Klz-Event`, `X-Klz-Delivery`, and `X-Klz-Signature: sha256=<hex>` (HMAC-SHA256 over the raw body). Non-2xx responses and timeouts record `last_error` and retry with exponential backoff without blocking later events.

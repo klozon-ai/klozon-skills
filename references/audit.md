@@ -1,6 +1,6 @@
-# 财务对账命令集
+# Financial Reconciliation Commands
 
-## 能力与只读查询
+## Capabilities and Read-Only Queries
 
 ```http
 GET /api/v1/singletons/site_config?site=<site>
@@ -12,10 +12,10 @@ GET /api/v1/views/<finance_view>?site=<site>&<declared_params>
 klz view run <finance_view> --site <site> --param <key>=<value> --format json
 ```
 
-优先使用预注册的订单支付对账视图，确认其 `role` 允许 `auditor`、参数类型正确且包含所需金额、状态、时间和交易标识。
+Prefer a pre-registered order/payment reconciliation view. Verify that its `role` permits `auditor`, its parameter types are correct, and it includes required amounts, statuses, timestamps, and transaction identifiers.
 
-## 当前访问边界
+## Current Access Boundaries
 
-现有 `GET /api/v1/orders` 与 `/api/v1/orders/{id}` 以用户会话为边界，只能列取该用户订单；它不是 auditor 的全站财务接口。当前也没有公开审计日志查询命令或专用财务视图时，应明确报告“证据不足”，并先实现受 `auditor` 角色与站点作用域保护的只读视图/API。
+Existing `GET /api/v1/orders` and `/api/v1/orders/{id}` endpoints are scoped to a user session and list only that user's orders; they are not site-wide financial endpoints for an auditor. If there is no public audit-log query command or dedicated financial view, explicitly report insufficient evidence and first implement a read-only view/API protected by the `auditor` role and site scope.
 
-不得通过用户凭证汇集全站订单，也不得把 `order:read` 权限声明当作已经存在后台查询接口。报告中的金额对账需区分订单应付、支付意图和支付回调确认状态。
+Do not aggregate site-wide orders through user credentials or treat an `order:read` permission declaration as proof that an administrative query endpoint exists. Financial reconciliation reports must distinguish the order amount due, payment intent, and payment callback confirmation status.

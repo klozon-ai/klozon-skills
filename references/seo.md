@@ -1,6 +1,6 @@
-# SEO / GEO 命令集
+# SEO / GEO Commands
 
-## 内容与配置
+## Content and Configuration
 
 ```bash
 klz schema show --type <type> --format json
@@ -10,14 +10,14 @@ klz content update --site <site> --type <type> --slug <slug> --file ./seo-patch.
 klz content update --site <site> --type <type> --slug <slug> --file ./seo-patch.json --format json
 ```
 
-核对默认与页面级标题、摘要、描述、canonical 所需 slug 及媒体 Key。发布由 publisher 执行。
+Verify default and page-level titles, summaries, descriptions, canonical slugs, and media keys. A publisher performs publication.
 
-## 模板输出
+## Template Output
 
-复用 `@klozon/sdk` 的 `buildJsonLd`、`buildSitemapXml`、`buildLlmsTxt`；先阅读已安装 `@klozon/sdk` 的类型签名与当前模板用法，不臆造参数。
+Reuse `buildJsonLd`, `buildSitemapXml`, and `buildLlmsTxt` from `@klozon/sdk`. Read the installed SDK type signatures and current template usage first; do not invent parameters.
 
 ```bash
 klz template check --manifest ./template.manifest.json --format json
 ```
 
-在生成页面检查唯一标题和描述、语义化正文、有效 JSON-LD、正确绝对 URL，以及 Sitemap 和 `llms.txt` 不含草稿、归档或私有数据。
+On generated pages, verify a unique title and description, semantic body content, valid JSON-LD, correct absolute URLs, and that the Sitemap and `llms.txt` exclude drafts, archives, and private data.

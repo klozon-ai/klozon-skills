@@ -1,6 +1,6 @@
-# Agent 与 Token 命令集
+# Agent and Token Commands
 
-## 注册与授权
+## Registration and Authorization
 
 ```bash
 klz agent list --format json
@@ -11,20 +11,20 @@ klz token create --agent <agent_name> --ttl 24h --format json
 klz token revoke --id <token_id_or_prefix> --format json
 ```
 
-`--sites`、`--types` 省略时默认为 `*`，因此生产 Agent 应显式限定。原始 Token 仅在创建响应中出现；写入 `.env` 或密钥管理器时避免 shell 回显、补丁和公共日志泄露。
+Omitting `--sites` or `--types` defaults them to `*`, so production Agents must set both explicitly. A raw Token appears only in the creation response; when storing it in `.env` or a secret manager, prevent exposure through shell echo, patches, and public logs.
 
-## 声明式同步
+## Declarative Synchronization
 
-维护 `agents.yaml` 中每项的 `name`、`role`、`allowedSites`、`allowedTypes`、`extraPermissions`、`deniedPermissions`。
+Maintain each entry's `name`, `role`, `allowedSites`, `allowedTypes`, `extraPermissions`, and `deniedPermissions` in `agents.yaml`.
 
 ```bash
 klz agents sync --file agents.yaml --dry-run --format json
 klz agents sync --file agents.yaml --format json
 ```
 
-同步会挂起配置外实例；审阅 Diff 时必须检查这一项，确认后再执行。
+Synchronization suspends instances absent from the configuration. Inspect this behavior in the Diff and confirm before execution.
 
-## 应急与退出
+## Emergency Response and Removal
 
 ```bash
 klz agent suspend --name <agent_name> --reason "<reason>" --format json
@@ -32,9 +32,9 @@ klz agent activate --name <agent_name> --format json
 klz agent uninstall --name <agent_name> --purge-tokens --format json
 ```
 
-挂起冻结其所有 Token；卸载保留审计历史并吊销未过期 Token。恢复前确认异常来源已经消除。
+Suspension freezes all associated Tokens. Removal preserves audit history and revokes unexpired Tokens. Confirm that the source of an incident is resolved before reactivation.
 
-首次部署时先在空数据库中登记一次性引导密钥，再消费该密钥创建唯一首个管理员 Token：
+For the first deployment, register a one-time bootstrap secret in an empty database, then consume it to create the unique first administrator Token:
 
 ```bash
 umask 077
@@ -44,4 +44,4 @@ klz token bootstrap-secret --secret-file ./bootstrap.secret --format json
 klz token init --secret-file ./bootstrap.secret --format json
 ```
 
-`bootstrap-secret` 仅能在尚无 Agent、Token 或引导状态的数据库登记一次；`token init` 成功后该密钥永久作废，不依赖 TTY。妥善保管并在安全策略允许时删除引导密钥文件；登记和消费的成功、失败均写入 `audit_logs`。
+`bootstrap-secret` can be registered only once in a database without Agents, Tokens, or bootstrap state. After successful `token init`, the secret is permanently invalidated without requiring a TTY. Protect the secret and delete its file when security policy permits. Both successful and failed registration and consumption are recorded in `audit_logs`.

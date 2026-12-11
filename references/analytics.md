@@ -1,20 +1,20 @@
-# 统计与分析命令集
+# Statistics and Analytics Commands
 
-## 单表统计
+## Single-Table Statistics
 
 ```bash
 klz schema show --type <type> --format json
 klz stats --site <site> --type <type> --group-by <field> --metrics count,sum:<field>,avg:<field> --format json
 ```
 
-`--group-by` 仅支持 `site`、`type`、`status`，或 Schema 中标记为 `filterable`、`sortable`、`aggregatable` 的字段。`sum:`、`avg:` 的字段必须标记 `aggregatable`。仅计数可使用 `--metrics count`。
+`--group-by` supports only `site`, `type`, `status`, or Schema fields marked `filterable`, `sortable`, or `aggregatable`. Fields used by `sum:` and `avg:` must be marked `aggregatable`. Use `--metrics count` for count-only aggregation.
 
-## 跨表与趋势
+## Cross-Table and Trend Analysis
 
 ```bash
 klz view run <view_name> --site <site> --param <key>=<value> --format json
 ```
 
-先读取对应 `views/*.sql` 头部，使用声明过的参数并遵守 `role`。检查结果中的 `rowCount` 与 `truncated`；达到行数上限时收窄条件或新增聚焦视图，不能把截断结果当作完整总量。
+Read the corresponding `views/*.sql` header first, use declared parameters, and honor its `role`. Check `rowCount` and `truncated` in the result. At the row limit, narrow the filters or add a focused view; do not report a truncated result as a complete total.
 
-报告至少注明：站点、内容类型/视图、统计字段、筛选参数、查询日期与缺失数据。没有现成视图时，参照 [views.md](views.md) 新建命名视图，不要执行临时原始 SQL 代替受控查询。
+Reports must include at least the site, content type or view, measured fields, filter parameters, query date, and missing data. If no suitable view exists, create a named view following [views.md](views.md) instead of substituting ad hoc raw SQL for a controlled query.
