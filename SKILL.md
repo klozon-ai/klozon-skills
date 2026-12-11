@@ -26,6 +26,7 @@ description: Klozon 平台统一操作入口。覆盖新手从零建站、站点
 | 财务审计 | 订单/支付/审计日志只读对账、异常报告 | [references/audit.md](references/audit.md) |
 | 数据分析 | `stats`、命名视图聚合、经营/转化分析 | [references/analytics.md](references/analytics.md) |
 | 客服线索 | 知识库问答、`intake` 线索提交 | [references/support-api.md](references/support-api.md) |
+| AI 检索 | `POST /api/v1/ai/context`、混合检索、`KLZ_EMBEDDING_*` 配置、`klz ai reindex` 向量回填 | [references/ai-retrieval.md](references/ai-retrieval.md) |
 | SEO / GEO | 元数据、结构化数据、Sitemap、`llms.txt` | [references/seo.md](references/seo.md) |
 | 活动落地页 | page 契约专题页、结构化 sections、转化 CTA | [references/landing.md](references/landing.md) |
 | 命名视图 | `views/*.sql` 创建/修改/验证、跨表 JOIN 聚合 | [references/views.md](references/views.md) |

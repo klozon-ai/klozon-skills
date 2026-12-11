@@ -14,6 +14,8 @@ GET /api/v1/contents/<type>/<slug>?site=<site>&fields=@detail
 
 `types` 仅传实际注册的类型。`/api/v1/search` 基于 SQLite FTS5（`contents_fts`）按 `bm25` 相关度排序，仅检索已发布且未软删除的内容并自动转义特殊查询字符。`leadForm` 未开启时停止线索提交并说明该功能未启用。
 
+知识库问答的上下文接口 `POST /api/v1/ai/context`（含向量混合检索与降级）见 [ai-retrieval.md](ai-retrieval.md)。
+
 ## 校验与提交
 
 ```bash
