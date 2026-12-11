@@ -88,6 +88,8 @@ cd my-site
 
 > Use the `klozon` Skill to initialize a standalone site in the current directory with the `corporate-showcase` preset and site key `my-site`. Complete administrator bootstrap, database migration, and default Agent registration, then explain how to start the local preview.
 
+**What you get:** Site scaffolding and configuration, a migrated database, initial administrator credentials, default Agents, and local preview instructions.
+
 **Adjust the Schema and frontend types (optional)**
 
 > Following the `klozon` Skill, add a `leadTime` field to `schemas/product.yaml` and export the latest TypeScript types.
@@ -96,29 +98,77 @@ cd my-site
 
 > Use the `klozon` Skill to register an `mcp-editor` Agent with the `publisher` role and issue a Token. Generate MCP JSON configuration for Cursor or Claude Desktop and verify the `klz mcp serve` handshake.
 
-## Usage Examples
+## AI Roles and Usage Examples
 
-You do not need to memorize individual `klz` commands. Describe the outcome you want and let the Skill select the relevant guide.
+Use the same Klozon Skill as an AI assistant for different business roles. You do not need to memorize `klz` commands: choose a scenario, replace the example names with your own, and describe the outcome you want.
 
-**Create and review a product draft**
+| Your role | What AI can do | Example outcomes |
+| --- | --- | --- |
+| Site creator | Start a corporate, commerce, or member site from an empty directory | Site config, database, initial content structure, and local preview |
+| Developer | Design Schemas, build templates, connect frontend data, and validate releases | Schema files, TypeScript types, frontend components, and build checks |
+| Content operator | Create and update products, articles, pages, media, and publishing workflows | Reviewable drafts, landing pages, and controlled publishing |
+| SEO / growth operator | Improve search visibility, AI retrieval, and campaign conversion | Metadata, JSON-LD, Sitemap, `llms.txt`, and campaign pages |
+| Sales & lead generation | Build product and FAQ knowledge, create lead-capture pages, and connect intake | Searchable knowledge, lead forms, and pending lead records |
+| Analyst | Query business data and build reusable cross-table reports | Stats summaries, named SQL views, and exception reports |
+| Site administrator | Configure Agent permissions, MCP access, services, and deployments | Scoped Tokens, client configuration, audit checks, and release checks |
 
-> Use Klozon MCP to inspect the `product` model fields and create a product draft. Show me the dry-run preview and `confirm_token`; submit the publication only after I confirm.
+These are **usage roles**, not fixed user personas. One person can use all of them. Each AI Agent should still have its own least-privilege Klozon Token.
 
-**Import an existing database Schema**
+### Create a Website
 
-> Import `dump.sql` into the Klozon Schema with a dry run. Explain the field mappings and advisories before making any changes.
+Use this when you have only an empty directory and a business idea.
 
-**Analyze cross-table data**
+> I run an industrial equipment company. Use the `klozon` Skill to create a corporate website in the current directory with the site key `acme-industrial`. I need product listings, company news, an About page, and a contact form. Choose the appropriate preset, initialize the database and default Agents, and create the required Schemas. Explain what you will change before writing, then set up the local preview and summarize the administrator login and next steps.
 
-> Create a named SQL view that summarizes paid orders by product and month. Validate the view and show me the first results.
+**Expected result:** A runnable site workspace with product, news, page, and contact-related structures, plus clear instructions for previewing and managing the site.
 
-**Improve search visibility**
+### Developer: Build a Product Page
 
-> Audit the site's SEO and GEO configuration, then recommend improvements to metadata, JSON-LD, the Sitemap, and `llms.txt`.
+Use this when the site structure exists and you need frontend or Schema work.
 
-**Prepare a release**
+> Add `leadTime`, `warrantyMonths`, and a `gallery` media field to the product Schema. Export updated TypeScript types, update the existing frontend template to render a product detail page, and include product JSON-LD. Run the template's typecheck and build commands. Do not change unrelated content or publish anything.
 
-> Check the database migrations, template build, service configuration, and media storage settings. List any blockers before deployment.
+**Expected result:** Updated Schema and types, a working product detail template, and verification results ready for review.
+
+### Content Operator: Prepare a Product Launch
+
+Use this for repeatable content work with human review.
+
+> Using the product information in `launch-brief.md`, create one product draft and three related FAQ drafts. Check all fields against the current Schemas, upload any required media, and keep every item in draft status. Show me the validation results and a summary of the changes. Do not publish until I explicitly approve.
+
+**Expected result:** Validated, reviewable content drafts with media references and no unapproved publishing.
+
+### Growth Operator: Launch a Campaign and Improve SEO
+
+Use this when you need a campaign page rather than a general technical audit.
+
+> Create a landing page for our spring industrial-equipment campaign targeting factory procurement managers. Use only claims and prices supported by `campaign-brief.md`. Add a clear contact CTA, campaign metadata, and appropriate structured data. Check the Sitemap and `llms.txt`, then validate the page and show me a draft preview. Do not publish it yet.
+
+**Expected result:** A campaign landing page draft with a working CTA plan, search metadata, and validation results.
+
+### Sales: Capture and Qualify Leads
+
+Use this to turn existing site content into a lead-generation workflow.
+
+> Review our published products and FAQs, then create a consultation page for customers who need help selecting equipment. Include fields for company, contact details, equipment requirements, budget range, and expected purchase date. Verify that the lead type and `leadForm` capability are configured, validate a sample submission, and explain where the team can review pending leads. Use test data only and do not submit real personal information.
+
+**Expected result:** A lead-capture workflow with a validated Schema, working intake configuration, and clear lead review steps.
+
+### Analyst: Report Sales by Product
+
+Use this when single-table statistics are not enough.
+
+> Create a read-only report of paid orders grouped by product and month for the last six months. If cross-table aggregation is required, create and validate a named SQL view. Show the totals, highlight unusual changes, and do not modify orders, payments, or customer records.
+
+**Expected result:** A reusable report or named view with aggregated results and notable trends.
+
+### Administrator: Connect an AI Client Safely
+
+Use this when an AI client needs access without unrestricted administrator permissions.
+
+> Create an Agent named `content-mcp` for the `acme-industrial` site. Restrict it to product, FAQ, and page content, grant only the permissions needed to create drafts, and issue a Token with an appropriate expiration. Generate the Cursor MCP configuration, verify the connection, and show me how to revoke the Token. Do not expose the Token in documentation or logs.
+
+**Expected result:** A scoped AI integration with limited site and content access, verified MCP connectivity, and revocation instructions.
 
 ## Repository Structure
 
