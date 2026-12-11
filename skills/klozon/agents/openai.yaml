@@ -1,0 +1,3 @@
+interface:
+  display_name: "Klozon"
+  short_description: "Unified entry point for all Klozon platform operations"
