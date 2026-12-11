@@ -26,7 +26,14 @@ klz version
 npx skills add MQEnergy/klozon-skills
 ```
 
-或者手动克隆并将 `skills/klozon` 复制到你的工具技能目录（如 `~/.agents/skills/klozon` 或 `.agents/skills/klozon`）。
+或者手动克隆仓库，并将仓库根目录（即包含 `SKILL.md` 的目录）复制到工具的技能目录，例如：
+
+```text
+~/.agents/skills/klozon/       # 全局安装
+.agents/skills/klozon/         # 当前项目安装
+```
+
+复制后目录内必须保留 `SKILL.md`、`agents/` 和 `references/`。
 
 ---
 
@@ -51,23 +58,29 @@ npx skills add MQEnergy/klozon-skills
 
 ## 4. 技能目录结构
 
+仓库根目录就是完整的 Klozon Skill，不再包含 `skills/klozon/` 中间目录：
+
 ```text
-├── SKILL.md                  # 统一入口与按需路由表
-├── agents/openai.yaml        # 元数据配置
-└── references/
-    ├── quickstart.md         # 独立工作区安装与从零引导
-    ├── site-schema.md        # 站点初始化、能力升级、Schema 与 TS 导出
-    ├── governance.md         # RBAC、Agent 生命周期与 Token 治理
-    ├── content-write.md      # 内容录入、清洗、校验与媒体上传
+klozon-skills/
+├── SKILL.md                  # Skill 入口、任务路由与全局纪律
+├── agents/
+│   └── openai.yaml           # Agent 客户端元数据
+└── references/               # 按任务加载的操作手册
+    ├── quickstart.md         # 从零初始化与首次引导
+    ├── site-schema.md        # 站点初始化、能力升级与 Schema
+    ├── governance.md         # Agent、RBAC 与 Token 治理
+    ├── content-write.md      # 内容录入、批量导入与媒体上传
     ├── publishing.md         # 草稿审核与受控发布
-    ├── landing.md            # page 契约落地页与结构化区块
-    ├── mcp.md                # klz mcp serve 配置、Tool 白名单与两阶段确认
+    ├── landing.md            # Page 合约与结构化落地页
+    ├── mcp.md                # MCP 配置、白名单与两阶段确认
     ├── views.md              # 命名 SQL 视图开发与验证
-    ├── analytics.md          # stats 聚合统计与跨表趋势分析
+    ├── analytics.md          # stats 聚合与跨表趋势分析
     ├── orders.md             # 电商订单核对与履约
     ├── audit.md              # 财务与审计日志只读对账
-    ├── support-api.md        # AI 客服检索与线索表单
-    ├── seo.md                # SEO / GEO / JSON-LD / Sitemap / llms.txt
-    ├── template-sdk.md       # @klozon/sdk 与多框架模板开发
-    └── release.md            # 数据库迁移、服务启动、缓存与媒体配置
+    ├── support-api.md        # 客服知识库与线索提交
+    ├── seo.md                # SEO / GEO / JSON-LD / Sitemap
+    ├── template-sdk.md       # SDK 与多框架模板开发
+    └── release.md            # 数据库迁移、服务与存储配置
 ```
+
+`SKILL.md` 负责根据任务选择一个或少量 `references/*.md`；除入口文件外的参考文档不会全部自动加载。
