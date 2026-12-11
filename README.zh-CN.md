@@ -1,14 +1,14 @@
 # Klozon Skills
 
 ```text
- _  __ _     ______
+  _  __ _     ______
 | |/ /| |   |__  /
-| ' / | |     / /
-| . \ | |___ / /__
-|_|\_\|_____/_____|
+| ' / | |      / /
+| . \ | |___  / /__
+|_|\_\|_____|/_____|
 ```
 
-**让 AI Agent 帮你构建、管理并交付 Klozon 站点。**
+**面向 Klozon 的 AI Agent 技能：AI 原生、Schema 驱动的 Headless CMS 与多框架网站引擎。**
 
 [English](README.md) | **简体中文**
 
@@ -56,7 +56,7 @@ klz version
 
 如果尚未安装：
 
-- **GitHub Releases**：从 `MQEnergy/klozon-releases` 下载对应系统和架构的二进制文件，放到 `/usr/local/bin/klz` 或其他 `PATH` 目录，并通过 `chmod +x` 赋予执行权限。
+- **GitHub Releases**：从 [`MQEnergy/klozon-releases`](https://github.com/MQEnergy/klozon-releases) 下载对应系统和架构的二进制文件，放到 `/usr/local/bin/klz` 或其他 `PATH` 目录，并通过 `chmod +x` 赋予执行权限。
 - **后续升级**：已安装任意版本后，运行 `klz upgrade`。
 
 ### 2. 安装 Klozon Skills

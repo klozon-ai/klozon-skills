@@ -1,14 +1,14 @@
 # Klozon Skills
 
 ```text
- _  __ _     ______
+  _  __ _     ______
 | |/ /| |   |__  /
-| ' / | |     / /
-| . \ | |___ / /__
-|_|\_\|_____/_____|
+| ' / | |      / /
+| . \ | |___  / /__
+|_|\_\|_____|/_____|
 ```
 
-**Build, manage, and ship Klozon sites with your AI Agent.**
+**The AI Agent Skill for Klozon: an AI-native, Schema-driven Headless CMS and multi-framework website engine.**
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -56,7 +56,7 @@ klz version
 
 If it is not installed:
 
-- **GitHub Releases**: Download the binary for your operating system and architecture from `MQEnergy/klozon-releases`, place it at `/usr/local/bin/klz` or another `PATH` directory, and make it executable with `chmod +x`.
+- **GitHub Releases**: Download the binary for your operating system and architecture from [`MQEnergy/klozon-releases`](https://github.com/MQEnergy/klozon-releases), place it at `/usr/local/bin/klz` or another `PATH` directory, and make it executable with `chmod +x`.
 - **Upgrades**: Once any version is installed, run `klz upgrade`.
 
 ### 2. Install Klozon Skills
