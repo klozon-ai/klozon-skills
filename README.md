@@ -52,7 +52,6 @@ npx skills add MQEnergy/klozon-skills
 ## 4. 技能目录结构
 
 ```text
-skills/klozon/
 ├── SKILL.md                  # 统一入口与按需路由表
 ├── agents/openai.yaml        # 元数据配置
 └── references/
