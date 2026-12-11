@@ -22,24 +22,45 @@ Options include `--version vX.Y.Z` for a specific release and `--dir <path>` for
 
 ## 2. Initialize a Standalone Site Workspace
 
-Run these commands in the user's target site directory, such as `./my-site`:
+Run these commands from the intended parent directory. `klz init` creates `<root>/sites/<site>`; use `--root-dir` or `KLZ_ROOT_DIR` to control that root. Do not pre-create a nonempty site directory.
 
 ```bash
-# 1) Generate the default scaffold (schemas/, views/, presets/, template, etc.)
-klz init --format json
+# 1) Generate the complete workspace (contracts, locked frontend, database, preset)
+#    A cold full-frontend cache downloads the curated Starter from the registry.
+klz init my-site --root-dir ./klozon-root --git=false --format json
 
-# 2) Register the one-time bootstrap secret and issue the first administrator Token
+# 2) Enter the generated workspace and bootstrap the first administrator Token.
+cd ./klozon-root/sites/my-site
 #    The bootstrap secret file must use mode 0600 to prevent group/other reads.
 klz token bootstrap-secret --secret-file ./bootstrap.secret --format json
 klz token init --secret-file ./bootstrap.secret --format json
 
-# 3) Migrate the database and export its structure snapshot (db/schema.snapshot.sql)
+# 3) Export the Token for subsequent authenticated operations.
+#    klz init already migrated the database, exported its snapshot, and applied
+#    the Starter's corporate-showcase preset; do not repeat those steps here.
 export KLZ_TOKEN="<administrator-token-from-previous-step>"
-klz db migrate --format json
-
-# 4) Initialize the site type (corporate-showcase | commerce-store | member-portal)
-klz site init --site my-site --preset corporate-showcase --brand "My Brand" --title "My Official Site" --with-default-agents --format json
 ```
+
+Inspect the returned selection, required capabilities, warnings, and recovery commands. The default Starter is `corporate-standard` with `corporate-showcase`. For a different preset or additional default Agents, use `klz site enable-capability` or a separate explicitly requested `klz site init`; do not silently reinitialize an existing workspace.
+
+## Starter Selection and Offline Setup
+
+```bash
+# Only curated entries plus Other; Other accepts npm package[@version/range].
+klz starter list
+klz init my-site --template community-starter@^1.2.0 --root-dir ./klozon-root --format json
+
+# Exact verified cache only; no network request is permitted.
+klz init my-site --template https://example.com/starter-1.2.3.tgz --starter-version 1.2.3 --integrity sha256-... --offline --root-dir ./klozon-root --format json
+
+# Local package development, with the same manifest and compatibility checks.
+klz init my-site --starter-dir ../starter-package --root-dir ./klozon-root --format json
+
+# No frontend, no registry access, and no Node.js requirement.
+klz init my-site --template none --root-dir ./klozon-root --git=false --format json
+```
+
+For an existing generated site, upgrade its frontend with `klz site upgrade-starter --to <exact-version>`. Do not modify the lock manually or overwrite `template/` directly. See [site-schema.md](site-schema.md).
 
 ## 3. Verify Local Services and MCP
 

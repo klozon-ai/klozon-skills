@@ -27,8 +27,8 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 
 | 能力 | Agent 可以帮你做什么 | 操作指南 |
 | --- | --- | --- |
-| 快速开始 | 安装 `klz`、初始化独立站点、引导管理员 | [快速开始](references/quickstart.md) |
-| 站点架构 | 初始化站点、启用能力、导入 SQL Schema、导出 TypeScript 类型 | [站点与 Schema](references/site-schema.md) |
+| 快速开始 | 安装 `klz`、通过精选/Other 远程 Starter 初始化站点、离线生成、引导管理员 | [快速开始](references/quickstart.md) |
+| 站点架构 | 初始化站点、安全升级 Starter、启用能力、导入 SQL Schema、导出 TypeScript 类型 | [站点与 Schema](references/site-schema.md) |
 | Agent 治理 | 注册 Agent、配置 RBAC、同步权限、管理 Token | [Agent 治理](references/governance.md) |
 | 内容创作 | 校验、创建、局部更新和批量导入内容，上传媒体 | [内容创作](references/content-write.md) |
 | 内容发布 | 审核草稿，安全地发布、归档或批量更新内容 | [内容发布](references/publishing.md) |
@@ -77,16 +77,16 @@ npx skills add MQEnergy/klozon-skills
 
 ### 3. 让 Agent 开始建站
 
-打开一个空目录，按顺序发送以下请求。也可以使用其他语言表达同样的需求。
+打开一个空的父目录，按顺序发送以下请求。也可以使用其他语言表达同样的需求。实际工作区由 CLI 创建在 `klozon-root/sites/my-site`。
 
 ```bash
-mkdir my-site
-cd my-site
+mkdir my-site-parent
+cd my-site-parent
 ```
 
 **初始化站点与数据库**
 
-> 请使用 `klozon` Skill，在当前目录初始化一个独立站点，使用 `corporate-showcase` 预设，站点标识为 `my-site`。完成管理员引导、数据库迁移和默认 Agent 注册，然后告诉我如何启动本地预览。
+> 请使用 `klozon` Skill，在 `klozon-root/sites/my-site` 初始化一个使用默认 `corporate-showcase` Starter 的独立站点。完成管理员引导和必要的默认 Agent 配置，不要重复执行 `klz init` 已完成的数据库迁移和 preset 初始化，然后告诉我如何启动本地预览。
 
 **你将获得：** 站点脚手架与配置、已迁移的数据库、初始管理员凭证、默认 Agent，以及本地预览方法。
 

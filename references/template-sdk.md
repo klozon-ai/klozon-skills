@@ -14,13 +14,16 @@ Use standard `fetch` for named views or transaction routes not included in the S
 
 ## Manifest and Validation
 
-Maintain `template.manifest.json` in the template root, declaring required content types, singleton attributes, and field types.
+Maintain `template.yaml`, `template.manifest.json`, the complete framework implementation, industry schemas/presets/views, styles, and engine/SDK/capabilities metadata in the independently versioned Starter package. Full frontends are not embedded in `klz`; publishing a new Starter version does not require a CLI release. Use `--starter-dir` for local validation and `klz starter list` to inspect curated entries plus Other.
 
 ```bash
 klz template check --manifest ./template.manifest.json --format json
+klz init starter-check --starter-dir <package-directory> --root-dir <temporary-root> --git=false --install=false --format json
 ```
 
 Run the template workspace's actual `typecheck`, `test`, and `build` scripts; read `package.json` first instead of assuming all templates share a package name.
+
+Never rely on Starter install/postinstall scripts for generation. Required capabilities are UI and compatibility declarations only: do not enable a backend feature, alter RBAC, or issue permissions based on the package. Test curated and Other packages against the same integrity, archive-path/link, schema, engine/SDK, and capability checks.
 
 ## Local Services
 

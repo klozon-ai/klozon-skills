@@ -27,8 +27,8 @@ Skill instructions are written in English for consistent behavior across clients
 
 | Capability | What your Agent can help with | Guide |
 | --- | --- | --- |
-| Quickstart | Install `klz`, initialize a standalone site, and bootstrap an administrator | [Quickstart](references/quickstart.md) |
-| Site architecture | Initialize sites, enable capabilities, import SQL Schemas, and export TypeScript types | [Site & Schema](references/site-schema.md) |
+| Quickstart | Install `klz`, initialize sites with curated/Other remote Starters, use offline mode, and bootstrap an administrator | [Quickstart](references/quickstart.md) |
+| Site architecture | Initialize sites, upgrade Starters safely, enable capabilities, import SQL Schemas, and export TypeScript types | [Site & Schema](references/site-schema.md) |
 | Agent governance | Register Agents, configure RBAC, sync permissions, and manage Tokens | [Governance](references/governance.md) |
 | Content authoring | Validate, create, patch, and bulk-import content; upload media | [Content](references/content-write.md) |
 | Publishing | Review drafts and publish, archive, or bulk-update content safely | [Publishing](references/publishing.md) |
@@ -77,16 +77,16 @@ The installed directory must retain `SKILL.md`, `agents/`, and `references/`. Th
 
 ### 3. Ask your Agent to build a site
 
-Open an empty directory and send the following requests in order. Equivalent requests in other languages work as well.
+Open an empty parent directory and send the following requests in order. Equivalent requests in other languages work as well. The CLI creates the actual workspace at `klozon-root/sites/my-site`.
 
 ```bash
-mkdir my-site
-cd my-site
+mkdir my-site-parent
+cd my-site-parent
 ```
 
 **Initialize the site and database**
 
-> Use the `klozon` Skill to initialize a standalone site in the current directory with the `corporate-showcase` preset and site key `my-site`. Complete administrator bootstrap, database migration, and default Agent registration, then explain how to start the local preview.
+> Use the `klozon` Skill to initialize a standalone site under `klozon-root/sites/my-site` with the default `corporate-showcase` Starter. Complete administrator bootstrap and necessary Agent setup without repeating migration or preset initialization already performed by `klz init`, then explain how to start the local preview.
 
 **What you get:** Site scaffolding and configuration, a migrated database, initial administrator credentials, default Agents, and local preview instructions.
 
