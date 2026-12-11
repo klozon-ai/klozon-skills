@@ -26,7 +26,7 @@ Run these commands from the intended parent directory. `klz init` creates `<root
 
 ```bash
 # 1) Generate the complete workspace (contracts, locked frontend, database, preset)
-#    A cold full-frontend cache downloads the curated Starter from the registry.
+#    The default fixed Built-in Corporate Standard works without registry access.
 klz init my-site --root-dir ./klozon-root --git=false --format json
 
 # 2) Enter the generated workspace and bootstrap the first administrator Token.
@@ -41,13 +41,14 @@ klz token init --secret-file ./bootstrap.secret --format json
 export KLZ_TOKEN="<administrator-token-from-previous-step>"
 ```
 
-Inspect the returned selection, required capabilities, warnings, and recovery commands. The default Starter is `corporate-standard` with `corporate-showcase`. For a different preset or additional default Agents, use `klz site enable-capability` or a separate explicitly requested `klz site init`; do not silently reinitialize an existing workspace.
+Inspect the returned selection, required capabilities, warnings, and recovery commands. The default is the fixed Built-in `corporate-standard` with `corporate-showcase`. For a different preset or additional default Agents, use `klz site enable-capability` or a separate explicitly requested `klz site init`; do not silently reinitialize an existing workspace.
 
 ## Starter Selection and Offline Setup
 
 ```bash
-# Only curated entries plus Other; Other accepts npm package[@version/range].
+# Built-in, curated entries, and Other; listing curated entries requires network.
 klz starter list
+klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
 klz init my-site --template community-starter@^1.2.0 --root-dir ./klozon-root --format json
 
 # Exact verified cache only; no network request is permitted.

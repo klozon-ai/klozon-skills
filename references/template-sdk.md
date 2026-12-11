@@ -14,7 +14,7 @@ Use standard `fetch` for named views or transaction routes not included in the S
 
 ## Manifest and Validation
 
-Maintain `template.yaml`, `template.manifest.json`, the complete framework implementation, industry schemas/presets/views, styles, and engine/SDK/capabilities metadata in the independently versioned Starter package. Full frontends are not embedded in `klz`; publishing a new Starter version does not require a CLI release. Use `--starter-dir` for local validation and `klz starter list` to inspect curated entries plus Other.
+Maintain `template.yaml`, `template.manifest.json`, the complete framework implementation, industry schemas/presets/views, styles, and engine/SDK/capabilities metadata in the independently versioned Starter package. `klz` embeds only the fixed official Corporate Standard fallback; new Curated/Other versions remain independently published. Use `--starter-dir` for local validation and `klz starter list` to inspect Built-in, curated entries, and Other.
 
 ```bash
 klz template check --manifest ./template.manifest.json --format json
