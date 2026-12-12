@@ -8,18 +8,19 @@
 |_|\_\|_____|/_____|
 ```
 
-**The AI Agent Skill for Klozon: an AI-native, Schema-driven Headless CMS and multi-framework website engine.**
+**The AI Agent Skill for Klozon: a Schema-driven backend and governance platform shared by websites, apps, mini-programs, and AI clients.**
 
 **English** | [简体中文](README.zh-CN.md)
 
-The official Klozon AI Agent Skill for **Claude Code, Cursor, Antigravity, Codex**, and other clients that support Agent Skills. Once installed, your Agent can use the global `klz` CLI to initialize sites, design Schemas, manage content, connect MCP, and handle releases.
+The official Klozon AI Agent Skill for **Claude Code, Cursor, Antigravity, Codex**, and other clients that support Agent Skills. Klozon keeps service contracts and governance in one backend while different clients reuse the same site data and APIs. Once installed, your Agent can use the global `klz` CLI to initialize sites, design Schemas, manage content, connect MCP, integrate clients, and handle releases.
 
 Skill instructions are written in English for consistent behavior across clients. Agent responses follow the language of your latest request; stored content stays in its original language unless you request translation or localization.
 
 ## Why Klozon Skills?
 
 - **One entry point**: Start with `klozon`; the Skill loads only the relevant task guide.
-- **Full site lifecycle**: From initialization and Schema design to publishing and deployment.
+- **Shared backend, many clients**: Websites, apps, mini-programs, and AI clients can consume the same governed service contracts.
+- **Full platform lifecycle**: From initialization and Schema design to client integration, publishing, and operations.
 - **Safer operations**: Use least-privilege Tokens, dry-run previews, and explicit confirmation for high-risk writes.
 - **Flexible access**: Work in a terminal-enabled Agent or connect an AI client through MCP.
 
@@ -29,6 +30,7 @@ Skill instructions are written in English for consistent behavior across clients
 | --- | --- | --- |
 | Quickstart | Install `klz`, initialize sites with curated/Other remote Starters, use offline mode, and bootstrap an administrator | [Quickstart](references/quickstart.md) |
 | Site architecture | Initialize sites, upgrade Starters safely, enable capabilities, import SQL Schemas, and export TypeScript types | [Site & Schema](references/site-schema.md) |
+| Client integration | Connect web, app, mini-program, and other HTTP clients to the same Klozon service contracts | [Client integration](references/client-integration.md) |
 | Agent governance | Register Agents, configure RBAC, sync permissions, manage Tokens, and maintain job roles with `klz role` | [Governance](references/governance.md) |
 | Agent team roles | Use the `orchestrator` / `developer` roles, dispatch and accept work through `goal` / `task`, and respect view role levels | [Agent team roles](references/agent-team-roles.md) |
 | Content authoring | Validate, create, patch, and bulk-import content; upload media | [Content](references/content-write.md) |
@@ -37,6 +39,7 @@ Skill instructions are written in English for consistent behavior across clients
 | MCP integration | Configure Cursor or Claude Desktop, Tool allowlists, and two-phase writes | [MCP](references/mcp.md) |
 | Named SQL views | Create and run reusable views for JOINs and complex aggregation | [Views](references/views.md) |
 | Analytics | Aggregate stats and analyze business performance or conversions | [Analytics](references/analytics.md) |
+| Cross-domain workflows | Coordinate content, AI support, lead intake, client delivery, governance, and measurement | [Platform workflows](references/platform-workflows.md) |
 | Orders | Review commerce orders and assist with fulfillment | [Orders](references/orders.md) |
 | Financial audit | Reconcile orders, payments, and audit logs in read-only workflows | [Audit](references/audit.md) |
 | Support & leads | Answer from a knowledge base and submit leads through `intake` | [Support API](references/support-api.md) |
@@ -109,6 +112,7 @@ Use the same Klozon Skill as an AI assistant for different business roles. You d
 | --- | --- | --- |
 | Site creator | Start a corporate, commerce, or member site from an empty directory | Site config, database, initial content structure, and local preview |
 | Developer | Design Schemas, build templates, connect frontend data, and validate releases | Schema files, TypeScript types, frontend components, and build checks |
+| Client integrator | Connect websites, apps, or mini-programs to the same Klozon API contracts | Client-specific API integration without duplicating backend rules |
 | Content operator | Create and update products, articles, pages, media, and publishing workflows | Reviewable drafts, landing pages, and controlled publishing |
 | SEO / growth operator | Improve search visibility, AI retrieval, and campaign conversion | Metadata, JSON-LD, Sitemap, `llms.txt`, and campaign pages |
 | Sales & lead generation | Build product and FAQ knowledge, create lead-capture pages, and connect intake | Searchable knowledge, lead forms, and pending lead records |
@@ -132,6 +136,14 @@ Use this when the site structure exists and you need frontend or Schema work.
 > Add `leadTime`, `warrantyMonths`, and a `gallery` media field to the product Schema. Export updated TypeScript types, update the existing frontend template to render a product detail page, and include product JSON-LD. Run the template's typecheck and build commands. Do not change unrelated content or publish anything.
 
 **Expected result:** Updated Schema and types, a working product detail template, and verification results ready for review.
+
+### Client Integrator: Reuse Klozon Services in an App
+
+Use this when an app or mini-program should use the same site content and business contracts as the website.
+
+> Integrate the product catalog and lead form for our mini-program using the existing Klozon service contracts. Check the site's Schema and capabilities first. Use documented HTTP endpoints, keep privileged Tokens out of the client, and do not invent auth or business routes. Show the API calls and test plan; do not change the backend or submit real personal data.
+
+**Expected result:** A client integration plan using the same governed site services, with explicit boundaries for public reads, protected operations, and lead submission.
 
 ### Content Operator: Prepare a Product Launch
 
@@ -185,6 +197,7 @@ klozon-skills/
 └── references/               # Task-specific guides, loaded on demand
     ├── quickstart.md
     ├── site-schema.md
+    ├── client-integration.md
     ├── governance.md
     ├── agent-team-roles.md
     ├── db-permissions.md
@@ -195,6 +208,7 @@ klozon-skills/
     ├── mcp.md
     ├── views.md
     ├── analytics.md
+    ├── platform-workflows.md
     ├── orders.md
     ├── audit.md
     ├── support-api.md

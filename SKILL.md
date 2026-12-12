@@ -1,11 +1,13 @@
 ---
 name: klozon
-description: Unified entry point for Klozon platform operations. Covers new-site setup, site initialization and Schema design, Agent governance and RBAC, content authoring, publishing and migration, order fulfillment, financial auditing, analytics, customer support and lead intake, SEO/GEO, landing pages, named SQL views, template and SDK development, MCP integration, and release operations. Use this Skill first for any task involving the klz CLI, Klozon site content, or business data, then load only the relevant references file from the routing table.
+description: Unified entry point for Klozon's schema-driven backend, governed operations, and multi-client platform. Covers shared service contracts for websites, apps, mini-programs, and AI clients; site setup, Agent governance, content, support, lead intake, analytics, client integration, and releases. Use this Skill first for Klozon engineering or operations, then load only the relevant workflow and domain references.
 ---
 
-# Klozon Operations
+# Klozon Platform Operations
 
-This Skill is the shared entry point for all Klozon roles. Domain instructions live in `references/`; **load only the file required for the current task**, not the entire directory.
+Klozon provides a shared, Schema-driven backend and governance plane that multiple clients can consume. Websites, apps, mini-programs, and AI clients can use the same site data and service contracts; framework adapters and `@klozon/core` are optional client conveniences, not the boundary of the platform.
+
+This Skill is the shared entry point for Klozon development and operations. Domain instructions live in `references/`; **load only the workflow and domain files required for the current task**, not the entire directory.
 
 ## Response Language
 
@@ -22,7 +24,7 @@ Use the language of the user's latest request for all user-facing prose, includi
 
 1. Locate the current task's domain in the routing table.
 2. Read only the corresponding `references/<file>.md` and follow its commands and constraints.
-3. For cross-domain tasks, select the primary domain first and load a second reference only when needed.
+3. For cross-domain tasks, load the matching workflow reference first, then only the domain references needed for the requested steps.
 
 ## Routing
 
@@ -37,6 +39,7 @@ Use the language of the user's latest request for all user-facing prose, includi
 | Orders | Transaction-site order checks and fulfillment | [references/orders.md](references/orders.md) |
 | Financial audit | Read-only order, payment, and audit-log reconciliation or exception reports | [references/audit.md](references/audit.md) |
 | Analytics | `stats`, named-view aggregation, business analysis, or conversion analysis | [references/analytics.md](references/analytics.md) |
+| Cross-domain platform workflows | A request spanning content, AI support, leads, publishing, or analytics | [references/platform-workflows.md](references/platform-workflows.md) |
 | Support and leads | Knowledge-base answers or `intake` lead submission | [references/support-api.md](references/support-api.md) |
 | AI retrieval | `POST /api/v1/ai/context`, hybrid retrieval, `KLZ_EMBEDDING_*` configuration, or `klz ai reindex` vector backfill | [references/ai-retrieval.md](references/ai-retrieval.md) |
 | SEO / GEO | Metadata, structured data, Sitemaps, or `llms.txt` | [references/seo.md](references/seo.md) |
@@ -44,6 +47,7 @@ Use the language of the user's latest request for all user-facing prose, includi
 | Named views | Creating, modifying, or validating `views/*.sql`, including cross-table JOIN aggregation | [references/views.md](references/views.md) |
 | Declarative business routes | Adding or changing a business endpoint through `routes/*.yaml` + `sql/*.sql`, `klz route list/check/run`, `klz routes export --ts`, or `/api/v1/ext/{id}` | [references/declarative-routes.md](references/declarative-routes.md) |
 | Template development | `@klozon/core`, framework adapters, or `template.manifest.json` | [references/template-sdk.md](references/template-sdk.md) |
+| Client integration | Connecting an app, mini-program, external website, or non-Web client to Klozon services | [references/client-integration.md](references/client-integration.md) |
 | MCP integration | `klz mcp serve`, Claude Desktop / Cursor configuration, MCP Tool allowlists, or two-phase confirmation | [references/mcp.md](references/mcp.md) |
 | Release operations | `db migrate`, build validation, service startup, media storage and Redis cache configuration, capability checks, or `klz events` | [references/release.md](references/release.md) |
 | Database schema changes | Site-local migrations, `--migrations-dir`, `db:migrate` permission tiers, engine-table protection, production DDL gating, or `--allow-platform` | [references/db-permissions.md](references/db-permissions.md) |
@@ -62,3 +66,4 @@ Use the language of the user's latest request for all user-facing prose, includi
 - Business endpoints are declared in `routes/*.yaml` + `sql/*.sql` and served at the fixed path `/api/v1/ext/{id}`; never hard-code a new engine route for site business logic. Write methods always run in one transaction with their audit and outbox rows, and an invalid contract makes `klz serve` refuse to start, so run `klz route check` first. If `klz version` shows a binary without `klz route`, report that an upgrade is required instead of routing around it. See [references/declarative-routes.md](references/declarative-routes.md).
 - Native `include` supports only single-level relations through `contents.id`; `stats` supports only single-table allowlisted aggregation. For many-to-many junction tables, multi-level or reverse relations, cross-table `JOIN`s, or complex aggregation (including `schema import` `advisories`), use `views/*.sql` with `klz view run`.
 - Single-record endpoints (`/api/v1/contents/<type>/<slug>`, `/api/v1/singletons/<type>`) accept only `site`, `fields`, and `include`; `sort`, `page`, `pageSize`, and `filter[...]` return `400 INVALID_QUERY` rather than being ignored. Cacheable responses derive `Cache-Control` from `--cache-ttl`; non-cacheable and error responses stay `no-store`. See [references/template-sdk.md](references/template-sdk.md) and [references/release.md](references/release.md).
+- Keep the service contract client-neutral: use the same documented API across web, app, mini-program, and AI clients; do not couple backend behavior to one frontend framework. Do not imply that `@klozon/core` or its adapters are native mobile SDKs. Native clients may call supported HTTP endpoints directly, but must never ship Agent/admin Tokens or rely on undocumented auth routes. See [references/client-integration.md](references/client-integration.md).

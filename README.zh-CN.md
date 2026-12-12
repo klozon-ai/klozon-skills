@@ -8,18 +8,19 @@
 |_|\_\|_____|/_____|
 ```
 
-**面向 Klozon 的 AI Agent 技能：AI 原生、Schema 驱动的 Headless CMS 与多框架网站引擎。**
+**面向 Klozon 的 AI Agent 技能：以 Schema 为契约、以治理为内核，让网站、App、小程序和 AI 客户端复用同一套后端服务。**
 
 [English](README.md) | **简体中文**
 
-Klozon 官方 AI Agent 技能包，适用于 **Claude Code、Cursor、Antigravity、Codex** 等支持 Agent Skills 的客户端。安装后，AI Agent 可以通过全局 `klz` 命令完成站点初始化、Schema 设计、内容管理、MCP 接入与发布运维。
+Klozon 官方 AI Agent 技能包，适用于 **Claude Code、Cursor、Antigravity、Codex** 等支持 Agent Skills 的客户端。Klozon 将服务契约和治理能力收敛在统一后端，让不同客户端复用同一站点数据与 API。安装后，AI Agent 可以通过全局 `klz` 命令完成站点初始化、Schema 设计、内容管理、客户端接入、MCP 集成与运营运维。
 
 Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会按你最近一次请求使用的语言回复；除非你要求翻译或本地化，已有内容会保留原语言。
 
 ## 为什么选择 Klozon Skills？
 
 - **统一入口**：从 `klozon` 开始，仅加载当前任务所需的操作指南。
-- **覆盖站点全生命周期**：从初始化、Schema 设计到内容发布与部署。
+- **统一后端，多种客户端**：网站、App、小程序和 AI 客户端可复用同一套受治理的服务契约。
+- **覆盖平台全生命周期**：从初始化、Schema 设计到客户端接入、内容发布与运营。
 - **更安全的操作**：采用最小权限 Token、Dry-run 预览和高风险写入显式确认。
 - **灵活的接入方式**：支持终端 Agent，也可以通过 MCP 接入其他 AI 客户端。
 
@@ -29,6 +30,7 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 | --- | --- | --- |
 | 快速开始 | 安装 `klz`、通过精选/Other 远程 Starter 初始化站点、离线生成、引导管理员 | [快速开始](references/quickstart.md) |
 | 站点架构 | 初始化站点、安全升级 Starter、启用能力、导入 SQL Schema、导出 TypeScript 类型 | [站点与 Schema](references/site-schema.md) |
+| 客户端接入 | 让网站、App、小程序及其他 HTTP 客户端复用 Klozon 服务契约 | [客户端接入](references/client-integration.md) |
 | Agent 治理 | 注册 Agent、配置 RBAC、同步权限、管理 Token，并用 `klz role` 维护岗位角色 | [Agent 治理](references/governance.md) |
 | Agent 团队角色 | 使用 `orchestrator` / `developer` 角色，通过 `goal` / `task` 派单与验收，遵守视图角色等级 | [Agent 团队角色](references/agent-team-roles.md) |
 | 内容创作 | 校验、创建、局部更新和批量导入内容，上传媒体 | [内容创作](references/content-write.md) |
@@ -37,6 +39,7 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 | MCP 集成 | 配置 Cursor 或 Claude Desktop、Tool 白名单与两阶段写入 | [MCP 集成](references/mcp.md) |
 | 命名 SQL 视图 | 创建并运行可复用视图，处理 JOIN 和复杂聚合 | [命名视图](references/views.md) |
 | 数据分析 | 聚合统计数据，分析业务表现与转化 | [数据分析](references/analytics.md) |
+| 跨域业务工作流 | 协同内容、AI 客服、线索、客户端交付、治理与效果衡量 | [平台工作流](references/platform-workflows.md) |
 | 订单管理 | 检查商城订单并辅助履约 | [订单管理](references/orders.md) |
 | 财务审计 | 以只读方式核对订单、支付与审计日志 | [财务审计](references/audit.md) |
 | 客服与线索 | 基于知识库回答问题，通过 `intake` 提交线索 | [客服 API](references/support-api.md) |
@@ -109,6 +112,7 @@ cd my-site-parent
 | --- | --- | --- |
 | 网站创建者 | 从空目录创建企业站、商城或会员站点 | 站点配置、数据库、初始内容结构和本地预览 |
 | 开发者 | 设计 Schema、开发模板、接入前端数据、验证发布 | Schema 文件、TypeScript 类型、前端组件和构建检查 |
+| 客户端集成者 | 将网站、App、小程序接入同一套 Klozon API 契约 | 客户端 API 集成方案，不重复建设后端规则 |
 | 内容运营 | 创建和更新产品、文章、页面、媒体与发布流程 | 可审核的草稿、落地页和受控发布 |
 | SEO / 增长运营 | 提升搜索可见性、AI 检索和活动转化 | 元数据、JSON-LD、Sitemap、`llms.txt` 和活动页面 |
 | 销售与拓客 | 整理产品及 FAQ 知识、制作获客页面、接入线索收集 | 可检索知识、线索表单和待跟进线索 |
@@ -132,6 +136,14 @@ cd my-site-parent
 > 请在产品 Schema 中添加 `leadTime`、`warrantyMonths` 和 `gallery` 媒体字段，导出最新的 TypeScript 类型，并修改现有前端模板以展示产品详情页，同时加入产品 JSON-LD。运行模板的 typecheck 和 build。不要修改无关内容，也不要发布任何内容。
 
 **预期结果：** 更新后的 Schema 和类型、可用的产品详情模板，以及可供审核的验证结果。
+
+### App / 小程序：复用 Klozon 服务
+
+适用于让 App 或小程序与网站共用站点内容和业务契约的场景。
+
+> 请基于现有 Klozon 服务契约，为我们的小程序接入产品目录和线索表单。先检查站点 Schema 与 capabilities，使用已文档化的 HTTP API；不要把高权限 Token 放进客户端，也不要猜测认证或业务路由。先给出调用方案和测试计划，不要修改后端，也不要提交真实个人信息。
+
+**预期结果：** 基于同一套受治理站点服务的客户端接入方案，并明确公开读取、受保护操作和线索提交的边界。
 
 ### 内容运营：准备新品发布
 
@@ -185,6 +197,7 @@ klozon-skills/
 └── references/               # 按需加载的任务操作指南
     ├── quickstart.md
     ├── site-schema.md
+    ├── client-integration.md
     ├── governance.md
     ├── agent-team-roles.md
     ├── db-permissions.md
@@ -195,6 +208,7 @@ klozon-skills/
     ├── mcp.md
     ├── views.md
     ├── analytics.md
+    ├── platform-workflows.md
     ├── orders.md
     ├── audit.md
     ├── support-api.md
