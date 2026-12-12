@@ -12,10 +12,10 @@ If the command is not found, use the official installation script. It detects th
 
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/MQEnergy/klozon-releases/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh | sh
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/MQEnergy/klozon-releases/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.ps1 | iex
 ```
 
 Options include `--version vX.Y.Z` for a specific release and `--dir <path>` for the installation directory on Unix. Verify the installation with `klz version`. Existing installations can use `klz upgrade`, or `klz upgrade --check` to check without upgrading, instead of rerunning the script. In network-restricted environments, set `KLZ_GITHUB_PROXY` to a comma-separated list of mirror prefixes.

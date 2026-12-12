@@ -56,14 +56,14 @@ klz version
 
 If it is not installed:
 
-- **GitHub Releases**: Download the binary for your operating system and architecture from [`MQEnergy/klozon-releases`](https://github.com/MQEnergy/klozon-releases), place it at `/usr/local/bin/klz` or another `PATH` directory, and make it executable with `chmod +x`.
+- **GitHub Releases**: Download the binary for your operating system and architecture from [`klozon-ai/klozon-releases`](https://github.com/klozon-ai/klozon-releases), place it at `/usr/local/bin/klz` or another `PATH` directory, and make it executable with `chmod +x`.
 - **Upgrades**: Once any version is installed, run `klz upgrade`.
 
 ### 2. Install Klozon Skills
 
 ```bash
 # Install into the current project or globally with the skills CLI
-npx skills add MQEnergy/klozon-skills
+npx skills add klozon-ai/klozon-skills
 ```
 
 Alternatively, clone the repository and copy its root directory (the directory containing `SKILL.md`) into the client's Skill directory:

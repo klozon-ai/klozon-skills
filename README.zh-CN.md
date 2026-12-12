@@ -56,14 +56,14 @@ klz version
 
 如果尚未安装：
 
-- **GitHub Releases**：从 [`MQEnergy/klozon-releases`](https://github.com/MQEnergy/klozon-releases) 下载对应系统和架构的二进制文件，放到 `/usr/local/bin/klz` 或其他 `PATH` 目录，并通过 `chmod +x` 赋予执行权限。
+- **GitHub Releases**：从 [`klozon-ai/klozon-releases`](https://github.com/klozon-ai/klozon-releases) 下载对应系统和架构的二进制文件，放到 `/usr/local/bin/klz` 或其他 `PATH` 目录，并通过 `chmod +x` 赋予执行权限。
 - **后续升级**：已安装任意版本后，运行 `klz upgrade`。
 
 ### 2. 安装 Klozon Skills
 
 ```bash
 # 使用 skills CLI 安装到当前项目或全局
-npx skills add MQEnergy/klozon-skills
+npx skills add klozon-ai/klozon-skills
 ```
 
 也可以克隆仓库，将仓库根目录（包含 `SKILL.md` 的目录）复制到客户端的 Skill 目录：
