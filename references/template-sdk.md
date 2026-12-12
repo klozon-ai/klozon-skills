@@ -62,11 +62,14 @@ Run `klz routes export --ts --module @klozon/core` (from the site workspace) to 
 
 Maintain `template.yaml`, `template.manifest.json`, the complete framework implementation, industry schemas/presets/views, styles, and engine/SDK/capabilities metadata in the independently versioned Starter package (`klozon-ai/klozon-starter`). `klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-releases`, or Other by npm package/HTTPS tarball — and locked by sha256. Use `--starter-dir` for local validation and `klz starter list` to inspect curated entries and Other; there is no built-in entry.
 
+Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), both `template.manifest.json` copies, and the curated `starters.json` entry. The curated `source` stays the version-pinned npm identifier (`npm:@klozon/starter-corporate-standard@<version>`), written even before that version resolves on npm; whichever channel serves the bytes, the digest is the same, so switching from a transitional HTTPS artifact to npm never changes what a client verifies. `pnpm --dir registry test` fails on any version or digest drift.
+
 `template.yaml` may declare any capability and framework name: the engine validates identifiers generically and holds no whitelist, so adding one never requires rebuilding `klz`.
 
 - `capabilities: {<name>: true}` means the site must already have that capability enabled, otherwise initialization or upgrade fails; `false` means the declaration is optional. Declare a custom capability as `false`, then enable it explicitly with `klz site enable-capability --feature <name>`.
 - Each `frameworks` entry requires `directory`, `engine` and `sdk`; `configTemplate` and `faviconTemplate` are optional, and generation skips a missing file instead of assuming `astro.config.mjs`.
 - A capability switch is data only: it never creates an API, grants RBAC access, or registers an Agent.
+- Site rendering must treat `site_config.capabilities` as an open `name: boolean` map too: keep every declared name instead of a fixed field list, and apply template defaults only to the names the template renders.
 
 ```bash
 klz template check --manifest ./template.manifest.json --format json
