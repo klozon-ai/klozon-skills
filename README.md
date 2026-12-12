@@ -41,7 +41,7 @@ Skill instructions are written in English for consistent behavior across clients
 | Support & leads | Answer from a knowledge base and submit leads through `intake` | [Support API](references/support-api.md) |
 | AI retrieval | Retrieve AI context, configure hybrid search, and rebuild vector indexes | [AI retrieval](references/ai-retrieval.md) |
 | SEO / GEO | Manage metadata, JSON-LD, Sitemaps, and `llms.txt` | [SEO / GEO](references/seo.md) |
-| Template & SDK | Develop templates with `@klozon/sdk`, framework adapters, and manifests | [Template SDK](references/template-sdk.md) |
+| Template & SDK | Develop templates with `@klozon/core`, framework adapters, and manifests | [Template SDK](references/template-sdk.md) |
 | Release operations | Migrate databases, validate builds, and configure services, storage, and Redis | [Release](references/release.md) |
 
 ## Quick Start

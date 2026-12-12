@@ -41,7 +41,7 @@ Use the language of the user's latest request for all user-facing prose, includi
 | SEO / GEO | Metadata, structured data, Sitemaps, or `llms.txt` | [references/seo.md](references/seo.md) |
 | Landing pages | Page-contract campaign pages, structured sections, or conversion CTAs | [references/landing.md](references/landing.md) |
 | Named views | Creating, modifying, or validating `views/*.sql`, including cross-table JOIN aggregation | [references/views.md](references/views.md) |
-| Template development | `@klozon/sdk`, framework adapters, or `template.manifest.json` | [references/template-sdk.md](references/template-sdk.md) |
+| Template development | `@klozon/core`, framework adapters, or `template.manifest.json` | [references/template-sdk.md](references/template-sdk.md) |
 | MCP integration | `klz mcp serve`, Claude Desktop / Cursor configuration, MCP Tool allowlists, or two-phase confirmation | [references/mcp.md](references/mcp.md) |
 | Release operations | `db migrate`, build validation, service startup, media storage and Redis cache configuration, capability checks, or `klz events` | [references/release.md](references/release.md) |
 

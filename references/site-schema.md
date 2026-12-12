@@ -38,7 +38,7 @@ Declare only capabilities the user needs, such as `auth` and `commerce`. After e
 klz db migrate --format json
 klz schema import --sql <dump.sql> --out <site-dir>/schemas --strip-prefix <prefix_> --dry-run --format json
 klz schema show --type <entity_type> --format json
-klz schema export --ts --module @klozon/sdk --out <web>/src/klozon-types.ts --format json
+klz schema export --ts --module @klozon/core --out <web>/src/klozon-types.ts --format json
 ```
 
 When importing Schema from existing SQL DDL, inspect field mappings and `advisories` with `--dry-run` first. Native `include` supports only single-level forward relations through `contents.id`; native `stats` supports only `count`/`sum`/`avg` over allowlisted fields in one table. If import reports a many-to-many junction table (`junction_table`), a state-heavy business table (`track_b_candidate`), multi-level nested or reverse 1:N relations, or complex aggregation, follow the advisory and use `views/*.sql` through `klz view run <name>` instead (see [views.md](views.md)).

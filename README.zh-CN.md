@@ -41,7 +41,7 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 | 客服与线索 | 基于知识库回答问题，通过 `intake` 提交线索 | [客服 API](references/support-api.md) |
 | AI 检索 | 获取 AI 上下文、配置混合检索、重建向量索引 | [AI 检索](references/ai-retrieval.md) |
 | SEO / GEO | 管理元数据、JSON-LD、Sitemap 与 `llms.txt` | [SEO / GEO](references/seo.md) |
-| 模板与 SDK | 使用 `@klozon/sdk`、框架适配器和 Manifest 开发模板 | [模板 SDK](references/template-sdk.md) |
+| 模板与 SDK | 使用 `@klozon/core`、框架适配器和 Manifest 开发模板 | [模板 SDK](references/template-sdk.md) |
 | 发布运维 | 迁移数据库、验证构建、配置服务、存储与 Redis | [发布运维](references/release.md) |
 
 ## 快速开始

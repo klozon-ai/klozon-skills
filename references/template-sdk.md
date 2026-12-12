@@ -14,7 +14,7 @@ Single-record endpoints (`/api/v1/contents/<type>/<slug>` and `/api/v1/singleton
 
 A requested field or relation with no value is returned as an explicit `null` placeholder, so the response key set matches the requested selection. Do not read a missing key as "not requested".
 
-Use standard `fetch` for transaction routes not covered by the SDK. Inspect the installed `@klozon/sdk` and framework adapter packages (`@klozon/astro`, `@klozon/next`, `@klozon/nuxt`, or `@klozon/svelte`); do not infer missing features from an outdated list.
+Use standard `fetch` for transaction routes not covered by the SDK. Inspect the installed `@klozon/core` and framework adapter packages (`@klozon/astro`, `@klozon/next`, `@klozon/nuxt`, or `@klozon/svelte`); do not infer missing features from an outdated list.
 
 ## Typed `include`
 

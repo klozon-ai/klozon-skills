@@ -14,7 +14,7 @@ Verify default and page-level titles, summaries, descriptions, canonical slugs, 
 
 ## Template Output
 
-Reuse `buildJsonLd`, `buildSitemapXml`, and `buildLlmsTxt` from `@klozon/sdk`. Read the installed SDK type signatures and current template usage first; do not invent parameters.
+Reuse `buildJsonLd`, `buildSitemapXml`, and `buildLlmsTxt` from `@klozon/core`. Read the installed SDK type signatures and current template usage first; do not invent parameters.
 
 ```bash
 klz template check --manifest ./template.manifest.json --format json
