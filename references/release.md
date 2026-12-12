@@ -25,6 +25,14 @@ curl --fail-with-body 'http://127.0.0.1:8080/api/v1/orders/status?site=<site>'
 
 For a site with `commerce` disabled, the last request must return HTTP 403 and `FEATURE_DISABLED`; with it enabled, the request returns normal capability status. Perform the equivalent check for `auth` through `/api/v1/auth/status?site=<site>`. There is no standalone `/health` route; do not describe capability endpoints as general health checks.
 
+## Cache Headers and Query Contract
+
+Cacheable GET responses derive `Cache-Control` from the server's `--cache-ttl`: `max-age` is the TTL in whole seconds and `stale-while-revalidate` is half of it, rounded down and omitted when it would be 0. Non-cacheable and error responses stay `no-store`. Raising `--cache-ttl` therefore also widens the CDN window — verify the reverse proxy and CDN agree with the configured value instead of assuming a fixed 60s.
+
+Single-record endpoints (`/api/v1/contents/<type>/<slug>` and `/api/v1/singletons/<type>`) reject `sort`, `page`, `pageSize`, and `filter[...]` with `400 INVALID_QUERY`. Only `site`, `fields`, and `include` are accepted. A smoke check that appends a filter to a detail URL is a contract violation, not a silent no-op.
+
+Cache keys include only the parameters the endpoint actually consumes, so tracking parameters such as `utm_source` do not fragment the cache; `site` missing, empty, and explicitly `default` normalize to the same key.
+
 Production release also requires production API addresses, session secrets, backups, and rollback configuration for the target platform. Make these external changes only for a user-specified platform with appropriate authorization.
 
 Enable production contract locking consistently through `--production` or `KLZ_PRODUCTION=1`. This mode loads contracts only from workspace `schemas/` and `views/`, ignores `--schema-dir`, `--views-dir`, `KLZ_SCHEMA_DIR`, and `KLZ_VIEWS_DIR`, and rejects directories/files writable by group/other users, symbolic links, and `klz init`. Before deployment, ensure contract files belong to a trusted account with restricted permissions (typically directories `0755`, files `0644`) and parent directories cannot be replaced by untrusted users. This protection does not defend against actors with database write access, database credentials, or host root privileges; deployment isolation must address those risks.

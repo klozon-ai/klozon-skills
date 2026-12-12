@@ -14,6 +14,8 @@ GET /api/v1/contents/<type>/<slug>?site=<site>&fields=@detail
 
 Pass only actually registered types in `types`. `/api/v1/search` uses SQLite FTS5 (`contents_fts`) sorted by `bm25` relevance. It searches only published content that is not soft-deleted and automatically escapes special query characters. If `leadForm` is disabled, stop lead submission and explain that the feature is unavailable.
 
+Single-record endpoints accept only `site`, `fields`, and `include`; `sort`, `page`, `pageSize`, and `filter[...]` return `400 INVALID_QUERY`. A requested field with no value comes back as an explicit `null`.
+
 For the knowledge-base context endpoint `POST /api/v1/ai/context`, including hybrid vector retrieval and fallback, see [ai-retrieval.md](ai-retrieval.md).
 
 ## Validation and Submission
