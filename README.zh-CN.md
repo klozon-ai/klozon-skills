@@ -29,7 +29,8 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 | --- | --- | --- |
 | 快速开始 | 安装 `klz`、通过精选/Other 远程 Starter 初始化站点、离线生成、引导管理员 | [快速开始](references/quickstart.md) |
 | 站点架构 | 初始化站点、安全升级 Starter、启用能力、导入 SQL Schema、导出 TypeScript 类型 | [站点与 Schema](references/site-schema.md) |
-| Agent 治理 | 注册 Agent、配置 RBAC、同步权限、管理 Token | [Agent 治理](references/governance.md) |
+| Agent 治理 | 注册 Agent、配置 RBAC、同步权限、管理 Token，并用 `klz role` 维护岗位角色 | [Agent 治理](references/governance.md) |
+| Agent 团队角色 | 使用 `orchestrator` / `developer` 角色，通过 `goal` / `task` 派单与验收，遵守视图角色等级 | [Agent 团队角色](references/agent-team-roles.md) |
 | 内容创作 | 校验、创建、局部更新和批量导入内容，上传媒体 | [内容创作](references/content-write.md) |
 | 内容发布 | 审核草稿，安全地发布、归档或批量更新内容 | [内容发布](references/publishing.md) |
 | 落地页 | 构建结构化营销页面、内容区块与转化 CTA | [落地页](references/landing.md) |
@@ -43,6 +44,8 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 | SEO / GEO | 管理元数据、JSON-LD、Sitemap 与 `llms.txt` | [SEO / GEO](references/seo.md) |
 | 模板与 SDK | 使用 `@klozon/core`、框架适配器和 Manifest 开发模板 | [模板 SDK](references/template-sdk.md) |
 | 发布运维 | 迁移数据库、验证构建、配置服务、存储与 Redis | [发布运维](references/release.md) |
+| 声明式业务路由 | 用 `routes/*.yaml` + `sql/*.sql` 声明业务接口、校验并调用 `/api/v1/ext/{id}` | [声明式路由](references/declarative-routes.md) |
+| 数据库结构变更 | 执行站点本地迁移、应用 `db:migrate` 权限分档、保护引擎表、管控生产 DDL | [数据库权限](references/db-permissions.md) |
 
 ## 快速开始
 
@@ -183,6 +186,9 @@ klozon-skills/
     ├── quickstart.md
     ├── site-schema.md
     ├── governance.md
+    ├── agent-team-roles.md
+    ├── db-permissions.md
+    ├── declarative-routes.md
     ├── content-write.md
     ├── publishing.md
     ├── landing.md

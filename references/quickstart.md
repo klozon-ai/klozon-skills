@@ -26,7 +26,8 @@ Run these commands from the intended parent directory. `klz init` creates `<root
 
 ```bash
 # 1) Generate the complete workspace (contracts, locked frontend, database, preset)
-#    The default fixed Built-in Corporate Standard works without registry access.
+#    The default resolves the curated remote Starter from klozon-releases and locks it
+#    by sha256. There is no built-in frontend fallback, so a cold cache needs network.
 klz init my-site --root-dir ./klozon-root --git=false --format json
 
 # 2) Enter the generated workspace and bootstrap the first administrator Token.
@@ -41,15 +42,20 @@ klz token init --secret-file ./bootstrap.secret --format json
 export KLZ_TOKEN="<administrator-token-from-previous-step>"
 ```
 
-Inspect the returned selection, required capabilities, warnings, and recovery commands. The default is the fixed Built-in `corporate-standard` with `corporate-showcase`. For a different preset or additional default Agents, use `klz site enable-capability` or a separate explicitly requested `klz site init`; do not silently reinitialize an existing workspace.
+Inspect the returned selection, required capabilities, warnings, and recovery commands. The default is the curated `corporate-standard` Starter with `corporate-showcase`, resolved remotely and locked by integrity. For a different preset or additional default Agents, use `klz site enable-capability` or a separate explicitly requested `klz site init`; do not silently reinitialize an existing workspace.
 
 ## Starter Selection and Offline Setup
 
 ```bash
-# Built-in, curated entries, and Other; listing curated entries requires network.
+# Curated entries and Other; there is no built-in fallback, and listing needs network.
 klz starter list
 klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
 klz init my-site --template community-starter@^1.2.0 --root-dir ./klozon-root --format json
+
+# Restricted networks: point at a reachable catalog. `starter list` takes --catalog;
+# `klz init` reads the same value from KLZ_STARTER_CATALOG (it has no --catalog flag).
+klz starter list --catalog https://example.com/starters.json
+KLZ_STARTER_CATALOG=https://example.com/starters.json klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
 
 # Exact verified cache only; no network request is permitted.
 klz init my-site --template https://example.com/starter-1.2.3.tgz --starter-version 1.2.3 --integrity sha256-... --offline --root-dir ./klozon-root --format json
@@ -66,6 +72,10 @@ For an existing generated site, upgrade its frontend with `klz site upgrade-star
 ## 3. Verify Local Services and MCP
 
 ```bash
+# Validate declarative business routes before starting the server.
+# An invalid contract makes `klz serve` refuse to start, so run this first.
+klz route check --format json
+
 # Start the backend API service
 klz serve --host 127.0.0.1 --port 8080
 

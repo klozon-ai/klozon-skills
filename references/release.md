@@ -7,7 +7,19 @@ klz db migrate --format json
 klz template check --manifest ./template.manifest.json --format json
 ```
 
+`klz db migrate` without `--migrations-dir` applies only the engine's embedded
+migrations and requires `db:migrate`. Adding `--migrations-dir` switches to the
+site-local tier (`db:migrate:local`, or `db:migrate:local:production` in
+production mode) and applies the engine-table guard. See
+[db-permissions.md](db-permissions.md) before planning any local migration.
+
 After migration and contract validation pass, run `typecheck`, tests, and `build` using scripts from the current frontend site's `package.json`.
+
+```bash
+klz route check --format json
+```
+
+`klz route check` validates every `routes/*.yaml` contract and every step SQL — static whitelist plus `EXPLAIN` preflight — and exits non-zero when anything is invalid. Loading is fail fast: one invalid route makes `klz serve` refuse to start, and no partial route set is ever registered, so run this gate in CI and before every deployment instead of discovering the problem at startup. The routes directory defaults to `<workspace>/routes`; override it with `--routes-dir` or `KLZ_ROUTES_DIR`. See [declarative-routes.md](declarative-routes.md).
 
 ## Service and Smoke Checks
 
@@ -24,6 +36,16 @@ curl --fail-with-body 'http://127.0.0.1:8080/api/v1/orders/status?site=<site>'
 ```
 
 For a site with `commerce` disabled, the last request must return HTTP 403 and `FEATURE_DISABLED`; with it enabled, the request returns normal capability status. Perform the equivalent check for `auth` through `/api/v1/auth/status?site=<site>`. There is no standalone `/health` route; do not describe capability endpoints as general health checks.
+
+## Write Audit Trail
+
+Every non-safe method under `/api/v1/*` is audited by the write-audit middleware: `allowed`, `denied` and `failed` rows land in `audit_logs` together with the permission label. Safe methods such as `GET` produce no write audit. Endpoints that audit themselves — the three media routes — are skipped so nothing is double-counted.
+
+Declarative routes are the exception on the success path: a successful `/api/v1/ext/*` write writes exactly one `allowed` row **inside** the route transaction, so the middleware records only non-2xx responses. A rolled-back route therefore leaves no `allowed` row, while a denied or failed request still does. When reconciling audit evidence, do not expect two rows for one successful business write.
+
+## Runtime Configuration
+
+Engine runtime parameters come from an embedded `config.yaml`. Precedence is **flag > `KLZ_*` environment variable > external file pointed to by `KLZ_CONFIG` > embedded default**, and out-of-range values are rejected at startup. Tokens, API keys and S3 secrets are never read from the YAML file — supply them through the environment or a flag, and never commit a `config.yaml` that contains credentials.
 
 ## Cache Headers and Query Contract
 

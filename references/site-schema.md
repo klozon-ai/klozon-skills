@@ -18,6 +18,14 @@ Inspect the generated `site_config`, including `siteType`, `capabilities`, navig
 klz site enable-capability --site <site> --feature auth,commerce --format json
 ```
 
+## Capability and Framework Declarations
+
+Capability and framework names are data, not an engine whitelist: the engine validates identifiers generically, so a Starter may declare a new one without rebuilding `klz`.
+
+- In `template.yaml`, `capabilities: {<name>: true}` means the site must already have that capability enabled — otherwise initialization or upgrade fails with an explicit error. `false` means the declaration is optional. Declare a custom capability as `false`, then enable it explicitly with `klz site enable-capability --site <site> --feature <name>`.
+- Each `frameworks` entry requires `directory`, `engine` and `sdk`; `configTemplate` and `faviconTemplate` are optional and skipped when the file is missing.
+- A switch is data only: it never creates an API, grants RBAC access, or registers an Agent. For a business write endpoint, declare it in `routes/*.yaml` and call `/api/v1/ext/{id}` — see [declarative-routes.md](declarative-routes.md) — instead of asking for a new engine route.
+
 ## Starter Upgrades
 
 ```bash

@@ -13,6 +13,30 @@ klz token revoke --id <token_id_or_prefix> --format json
 
 Omitting `--sites` or `--types` defaults them to `*`, so production Agents must set both explicitly. A raw Token appears only in the creation response; when storing it in `.env` or a secret manager, prevent exposure through shell echo, patches, and public logs.
 
+Platform-level permission points (`db:migrate`, `db:migrate:local`, `db:migrate:local:production`, `agent:manage`, `token:manage`, `role:manage`, `site:manage`, `site:starter`, `system:admin`, and wildcards that satisfy them such as `db:*` and `*`) cover the whole database rather than one site. `site:manage` covers `site init` / `site enable-capability`; `site:starter` covers only `site upgrade-starter`. Granting one to a non-`admin` Agent requires an explicit `--allow-platform`; without it the command refuses, names the permission point, and changes nothing. A successful grant is written to `audit_logs`. `revoke-perm` is never gated. See [db-permissions.md](db-permissions.md) and [agent-team-roles.md](agent-team-roles.md).
+
+```bash
+klz agent grant --name <agent_name> --perm db:migrate:local --allow-platform --format json
+```
+
+## Role Maintenance
+
+Job roles are data in `rbac_roles`; adding one no longer requires a migration.
+
+```bash
+klz role list --format json
+klz role create --name <role> --perms "<perm1>,<perm2>" --format json
+klz role grant --name <role> --perm <permission> --format json
+klz role revoke --name <role> --perm <permission> --format json
+klz role delete --name <role> --format json
+```
+
+Every one of these requires `role:manage`, which is itself platform-level. Granting a platform-level point (including wildcards such as `db:*`) to a role requires `--allow-platform`, exactly like `agent grant`. Permissions are normalized — deduplicated and sorted — on write. `admin` cannot be deleted, and a role still referenced by any Agent, including a `suspended` one, cannot be deleted: token verification joins `rbac_roles`, so deleting it would silently invalidate that Agent's tokens. Register an Agent against a new role with `klz agent register --role <role>`, or declare it in `agents.yaml` and sync.
+
+## Route Permission Points
+
+`route:read` gates `klz route list`, `klz route check` and `klz routes export`; `route:write` ships with the `developer` role for contract authoring. Both are site-level points, not platform-level ones. `klz route run <id>` is different: it enforces the permission point declared by the route itself, so CLI and HTTP authorize identically. A route's own point (`refund:create`, `order:approve`, …) is granted with `klz agent grant --perm <domain>:<action>`; see [declarative-routes.md](declarative-routes.md).
+
 ## Declarative Synchronization
 
 Maintain each entry's `name`, `role`, `allowedSites`, `allowedTypes`, `extraPermissions`, and `deniedPermissions` in `agents.yaml`.
@@ -22,7 +46,7 @@ klz agents sync --file agents.yaml --dry-run --format json
 klz agents sync --file agents.yaml --format json
 ```
 
-Synchronization suspends instances absent from the configuration. Inspect this behavior in the Diff and confirm before execution.
+Synchronization suspends instances absent from the configuration. Inspect this behavior in the Diff and confirm before execution. Declaring a platform-level point in `extraPermissions` for a non-`admin` Agent requires `--allow-platform`, and `--dry-run` reports the same problem without writing anything. Operations Agents should declare `deniedPermissions: ["db:*", "schema:write", "agent:manage", "token:manage"]` so a mistaken grant is still blocked.
 
 ## Emergency Response and Removal
 

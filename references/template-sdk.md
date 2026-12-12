@@ -2,7 +2,7 @@
 
 ## Data Access and Capabilities
 
-The core package provides `list`, `get`, `singleton`, `search`, `intake`, `getAiContext`, `view`, `mediaUrl`, `buildJsonLd`, `buildProductJsonLd`, `buildArticleJsonLd`, `buildSitemapXml`, and `buildLlmsTxt`. Reuse these interfaces instead of duplicating data-access logic in adapters.
+The core package provides `list`, `get`, `singleton`, `search`, `intake`, `view`, `route`, `getAiContext`, `mediaUrl`, `buildJsonLd`, `buildProductJsonLd`, `buildArticleJsonLd`, `buildSitemapXml`, and `buildLlmsTxt`. Reuse these interfaces instead of duplicating data-access logic in adapters.
 
 ```http
 GET /api/v1/singletons/site_config?site=<site>
@@ -14,7 +14,7 @@ Single-record endpoints (`/api/v1/contents/<type>/<slug>` and `/api/v1/singleton
 
 A requested field or relation with no value is returned as an explicit `null` placeholder, so the response key set matches the requested selection. Do not read a missing key as "not requested".
 
-Use standard `fetch` for transaction routes not covered by the SDK. Inspect the installed `@klozon/core` and framework adapter packages (`@klozon/astro`, `@klozon/next`, `@klozon/nuxt`, or `@klozon/svelte`); do not infer missing features from an outdated list.
+Use standard `fetch` only for engine endpoints the SDK does not cover (session-scoped commerce and auth routes). Site-declared business endpoints are covered by `route()` below. Inspect the installed `@klozon/core` and framework adapter packages (`@klozon/astro`, `@klozon/next`, `@klozon/nuxt`, or `@klozon/svelte`); do not infer missing features from an outdated list.
 
 ## Typed `include`
 
@@ -39,13 +39,34 @@ res.meta?.rowCount;  // check rowCount and truncated before reporting a total
 
 A restricted (non-`public`) view requires a Bearer Token through `headers`; pass it per call rather than widening the view's `role`. See [views.md](views.md) for the file contract.
 
+## Declarative Business Routes
+
+`route()` calls a site-declared business endpoint at the fixed path `/api/v1/ext/{id}` through the same request pipeline — timeout, `headers`, `requestInitFactory` and `fallback` degradation all apply. The method union covers `GET`, `POST`, `PUT`, `PATCH` and `DELETE`; write requests are never deduplicated in flight and never cached.
+
+```ts
+const res = await client.route("createRefund", {
+  method: "POST",
+  body: { orderNo: "SO-1001", amount: 120.5 },
+  headers: { Authorization: `Bearer ${token}` }, // non-public routes need a token
+});
+res.data; // result of the route's `respond.from` step
+```
+
+Run `klz routes export --ts --module @klozon/core` (from the site workspace) to fill the open `RouteMap` interface with each route's `method`, `params`, `body` and `result` types; without that augmentation every id and method stays permissive. Regenerate it after changing `routes/*.yaml`. See [declarative-routes.md](declarative-routes.md) for the contract, the SQL whitelist and the stable error codes.
+
 ## AI Context
 
 `getAiContext()` returns `meta.mode` exactly as the server reports it — `"fts"` or `"hybrid"` — without rewriting it. Callers do not need to branch on the mode; see [ai-retrieval.md](ai-retrieval.md).
 
 ## Manifest and Validation
 
-Maintain `template.yaml`, `template.manifest.json`, the complete framework implementation, industry schemas/presets/views, styles, and engine/SDK/capabilities metadata in the independently versioned Starter package. `klz` embeds only the fixed official Corporate Standard fallback; new Curated/Other versions remain independently published. Use `--starter-dir` for local validation and `klz starter list` to inspect Built-in, curated entries, and Other.
+Maintain `template.yaml`, `template.manifest.json`, the complete framework implementation, industry schemas/presets/views, styles, and engine/SDK/capabilities metadata in the independently versioned Starter package (`klozon-ai/klozon-starter`). `klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-releases`, or Other by npm package/HTTPS tarball — and locked by sha256. Use `--starter-dir` for local validation and `klz starter list` to inspect curated entries and Other; there is no built-in entry.
+
+`template.yaml` may declare any capability and framework name: the engine validates identifiers generically and holds no whitelist, so adding one never requires rebuilding `klz`.
+
+- `capabilities: {<name>: true}` means the site must already have that capability enabled, otherwise initialization or upgrade fails; `false` means the declaration is optional. Declare a custom capability as `false`, then enable it explicitly with `klz site enable-capability --feature <name>`.
+- Each `frameworks` entry requires `directory`, `engine` and `sdk`; `configTemplate` and `faviconTemplate` are optional, and generation skips a missing file instead of assuming `astro.config.mjs`.
+- A capability switch is data only: it never creates an API, grants RBAC access, or registers an Agent.
 
 ```bash
 klz template check --manifest ./template.manifest.json --format json

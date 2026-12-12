@@ -29,7 +29,8 @@ Skill instructions are written in English for consistent behavior across clients
 | --- | --- | --- |
 | Quickstart | Install `klz`, initialize sites with curated/Other remote Starters, use offline mode, and bootstrap an administrator | [Quickstart](references/quickstart.md) |
 | Site architecture | Initialize sites, upgrade Starters safely, enable capabilities, import SQL Schemas, and export TypeScript types | [Site & Schema](references/site-schema.md) |
-| Agent governance | Register Agents, configure RBAC, sync permissions, and manage Tokens | [Governance](references/governance.md) |
+| Agent governance | Register Agents, configure RBAC, sync permissions, manage Tokens, and maintain job roles with `klz role` | [Governance](references/governance.md) |
+| Agent team roles | Use the `orchestrator` / `developer` roles, dispatch and accept work through `goal` / `task`, and respect view role levels | [Agent team roles](references/agent-team-roles.md) |
 | Content authoring | Validate, create, patch, and bulk-import content; upload media | [Content](references/content-write.md) |
 | Publishing | Review drafts and publish, archive, or bulk-update content safely | [Publishing](references/publishing.md) |
 | Landing pages | Build structured campaign pages, sections, and conversion CTAs | [Landing pages](references/landing.md) |
@@ -43,6 +44,8 @@ Skill instructions are written in English for consistent behavior across clients
 | SEO / GEO | Manage metadata, JSON-LD, Sitemaps, and `llms.txt` | [SEO / GEO](references/seo.md) |
 | Template & SDK | Develop templates with `@klozon/core`, framework adapters, and manifests | [Template SDK](references/template-sdk.md) |
 | Release operations | Migrate databases, validate builds, and configure services, storage, and Redis | [Release](references/release.md) |
+| Declarative business routes | Declare business endpoints with `routes/*.yaml` + `sql/*.sql`, validate them, and call `/api/v1/ext/{id}` | [Declarative routes](references/declarative-routes.md) |
+| Database schema changes | Run site-local migrations, apply `db:migrate` permission tiers, protect engine tables, and gate production DDL | [DB permissions](references/db-permissions.md) |
 
 ## Quick Start
 
@@ -183,6 +186,9 @@ klozon-skills/
     ├── quickstart.md
     ├── site-schema.md
     ├── governance.md
+    ├── agent-team-roles.md
+    ├── db-permissions.md
+    ├── declarative-routes.md
     ├── content-write.md
     ├── publishing.md
     ├── landing.md
