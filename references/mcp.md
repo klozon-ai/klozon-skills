@@ -8,6 +8,8 @@ klz agent register --name mcp-editor --role publisher --sites <site> --emit-toke
 
 # Start the stdio MCP service (JSON-RPC 2.0; stdout carries protocol frames only, logs use stderr)
 KLZ_TOKEN=<token> klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/schemas>
+# Windows (PowerShell):
+# $env:KLZ_TOKEN="<token>"; klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/schemas>
 ```
 
 - Token validation occurs at startup; invalid, expired, or revoked Tokens cause an immediate nonzero exit. Production mode (`--production`) also validates permissions on the `schemas` and `views` contract directories.

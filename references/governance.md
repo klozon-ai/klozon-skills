@@ -68,4 +68,6 @@ klz token bootstrap-secret --secret-file ./bootstrap.secret --format json
 klz token init --secret-file ./bootstrap.secret --format json
 ```
 
+> On Windows (PowerShell), skip `umask`/`chmod` (Unix-only); create or restrict `./bootstrap.secret` with Windows ACLs if needed, or run `klz token bootstrap-secret` directly as in [quickstart.md](quickstart.md).
+
 `bootstrap-secret` can be registered only once in a database without Agents, Tokens, or bootstrap state. After successful `token init`, the secret is permanently invalidated without requiring a TTY. Protect the secret and delete its file when security policy permits. Both successful and failed registration and consumption are recorded in `audit_logs`.

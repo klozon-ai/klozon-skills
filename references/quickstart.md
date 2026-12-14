@@ -18,7 +18,7 @@ curl -fsSL https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/inst
 irm https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.ps1 | iex
 ```
 
-Options include `--version vX.Y.Z` for a specific release and `--dir <path>` for the installation directory on Unix. Verify the installation with `klz version`. Existing installations can use `klz upgrade`, or `klz upgrade --check` to check without upgrading, instead of rerunning the script. In network-restricted environments, set `KLZ_GITHUB_PROXY` to a comma-separated list of mirror prefixes.
+Options include `--version vX.Y.Z` for a specific release and `--dir <path>` for the installation directory on Unix. Verify the installation with `klz version` (on Windows, if the current PowerShell session does not pick up the updated user `PATH` immediately, reload `PATH` from registry or call `"$env:LOCALAPPDATA\Programs\klz\klz.exe"`). Existing installations can use `klz upgrade`, or `klz upgrade --check` to check without upgrading, instead of rerunning the script. In network-restricted environments, set `KLZ_GITHUB_PROXY` to a comma-separated list of mirror prefixes.
 
 ## 2. Initialize a Standalone Site Workspace
 
@@ -39,7 +39,10 @@ klz token init --secret-file ./bootstrap.secret --format json
 # 3) Export the Token for subsequent authenticated operations.
 #    klz init already migrated the database, exported its snapshot, and applied
 #    the Starter's corporate-showcase preset; do not repeat those steps here.
+# macOS / Linux (bash/zsh):
 export KLZ_TOKEN="<administrator-token-from-previous-step>"
+# Windows (PowerShell):
+# $env:KLZ_TOKEN="<administrator-token-from-previous-step>"
 ```
 
 Inspect the returned selection, required capabilities, warnings, and recovery commands. The default is the curated `corporate-standard` Starter with `corporate-showcase`, resolved remotely and locked by integrity. For a different preset or additional default Agents, use `klz site enable-capability` or a separate explicitly requested `klz site init`; do not silently reinitialize an existing workspace.
@@ -56,6 +59,8 @@ klz init my-site --template community-starter@^1.2.0 --root-dir ./klozon-root --
 # `klz init` reads the same value from KLZ_STARTER_CATALOG (it has no --catalog flag).
 klz starter list --catalog https://example.com/starters.json
 KLZ_STARTER_CATALOG=https://example.com/starters.json klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
+# Windows (PowerShell):
+# $env:KLZ_STARTER_CATALOG="https://example.com/starters.json"; klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
 
 # Exact verified cache only; no network request is permitted.
 klz init my-site --template https://example.com/starter-1.2.3.tgz --starter-version 1.2.3 --integrity sha256-... --offline --root-dir ./klozon-root --format json
