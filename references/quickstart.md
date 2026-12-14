@@ -111,3 +111,22 @@ klz agent register --name mcp-editor --role publisher --sites my-site --emit-tok
 ```
 
 After receiving the `mcp-editor` Token, follow [mcp.md](mcp.md) to generate the client configuration and verify connectivity.
+
+## 4. Local Development, Build, and Preview
+
+Database connection settings live in `.env` (or environment variables) via `KLZ_DB_DRIVER` and `KLZ_DB` (defaulting to local SQLite `./data/<site>.db`), not in `klozon.yaml`. Multiple environments such as `.env.test` or `.env.prod` can be created per workspace as needed and selected with `-e <env>`.
+
+```bash
+# Start both the local API (or external KLOZON_BASE_URL) and frontend dev server;
+# prints Site, Database, API URL, and Web URL.
+klz dev
+
+# Build production static artifacts into <workspace>/dist (supports -e <env>, --api-url, --no-api).
+klz build
+klz build -e prod
+
+# Preview the built <workspace>/dist output locally before release:
+klz preview
+klz preview -e prod
+klz preview --no-api   # static preview only without starting local API
+```

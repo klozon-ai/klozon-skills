@@ -13,7 +13,18 @@ site-local tier (`db:migrate:local`, or `db:migrate:local:production` in
 production mode) and applies the engine-table guard. See
 [db-permissions.md](db-permissions.md) before planning any local migration.
 
-After migration and contract validation pass, run `typecheck`, tests, and `build` using scripts from the current frontend site's `package.json`.
+After migration and contract validation pass, build the production frontend into `<workspace>/dist` and preview it before deployment:
+
+```bash
+# Build production artifacts into <workspace>/dist (inline env vars from .env or .env.<env>)
+klz build
+klz build -e prod
+
+# Preview the built <workspace>/dist output locally (or add --no-api for static-only preview)
+klz preview -e prod
+```
+
+If you need custom frontend scripts, run `typecheck`, tests, and `build` from the current frontend site's `package.json`.
 
 ```bash
 klz route check --format json
