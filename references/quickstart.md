@@ -22,13 +22,27 @@ Options include `--version vX.Y.Z` for a specific release and `--dir <path>` for
 
 ## 2. Initialize a Standalone Site Workspace
 
+Before running `klz init` for a new site, read the available Starter catalog (`starters.json`) and guide the user to select the template and industry pack so `klz init` can set up the frontend Starter, industry Schemas, database migrations, and preset in one pass:
+
+1. Run `klz starter list --format json` (add `--catalog <starters.json-url>` in restricted networks) to fetch the live curated catalog rather than hardcoding template or industry lists.
+2. Present the available Starters and ask the user to confirm:
+   - Site name and target parent directory (`--root-dir` / `KLZ_ROOT_DIR`)
+   - Starter template (`--template`, e.g., `curated:<id>`, npm/HTTPS source, or `none`)
+   - Industry content pack (`--industry`, default `corporate`)
+   - Optional overrides if relevant: `--framework` (default `astro`), `--style` (default `editorial-light`), `--database` (`sqlite|postgres|mysql`, default `sqlite`), and `--with-examples`
+3. If the catalog cannot be reached, ask whether to supply `--catalog` / `KLZ_STARTER_CATALOG`, use a verified `--offline` cache entry, or proceed with `--template none`.
+
 Run these commands from the intended parent directory. `klz init` creates `<root>/sites/<site>`; use `--root-dir` or `KLZ_ROOT_DIR` to control that root. Do not pre-create a nonempty site directory.
 
 ```bash
-# 1) Generate the complete workspace (contracts, locked frontend, database, preset)
+# 0) Inspect curated Starters from starters.json before prompting the user
+klz starter list --format json
+
+# 1) Generate the complete workspace (contracts, locked frontend, industry schemas, database, preset)
+#    Pass the user-selected template/industry flags and --non-interactive so the CLI does not block on TTY prompts.
 #    The default resolves the curated remote Starter from klozon-releases and locks it
 #    by sha256. There is no built-in frontend fallback, so a cold cache needs network.
-klz init my-site --root-dir ./klozon-root --git=false --format json
+klz init my-site --template curated:corporate-standard --industry corporate --root-dir ./klozon-root --non-interactive --git=false --format json
 
 # 2) Enter the generated workspace and bootstrap the first administrator Token.
 cd ./klozon-root/sites/my-site
@@ -37,8 +51,9 @@ klz token bootstrap-secret --secret-file ./bootstrap.secret --format json
 klz token init --secret-file ./bootstrap.secret --format json
 
 # 3) Export the Token for subsequent authenticated operations.
-#    klz init already migrated the database, exported its snapshot, and applied
-#    the Starter's corporate-showcase preset; do not repeat those steps here.
+#    klz init already migrated the database, exported db/schema.snapshot.sql, and applied
+#    the Starter's preset and industry Schemas; do not repeat db migrate or site init here
+#    unless you later add custom Schema fields or tables beyond the selected industry pack.
 # macOS / Linux (bash/zsh):
 export KLZ_TOKEN="<administrator-token-from-previous-step>"
 # Windows (PowerShell):
