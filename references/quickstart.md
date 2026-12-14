@@ -43,7 +43,7 @@ klz starter list --format json
 #    Only add --industry <pack> when explicitly supported by the selected Starter.
 #    The default resolves the curated remote Starter from klozon-releases and locks it
 #    by sha256. There is no built-in frontend fallback, so a cold cache needs network.
-klz init my-site --template curated:<starter-id> --root-dir ./klozon-root --non-interactive --git=false --format json
+klz init my-site --template curated:<starter-id> --style <style> --root-dir ./klozon-root --non-interactive --git=false --format json
 
 # 2) Enter the generated workspace and bootstrap the first administrator Token.
 cd ./klozon-root/sites/my-site
@@ -66,6 +66,8 @@ export KLZ_TOKEN="<administrator-token-from-previous-step>"
 Inspect the returned selection, required capabilities, warnings, and recovery commands. For a different preset or additional default Agents, use `klz site enable-capability` or a separate explicitly requested `klz site init`; do not silently reinitialize an existing workspace.
 
 If `klz init` fails with a bundle or industry-pack mismatch (for example `INVALID_BUNDLE: read industry.yaml`), do **not** manually download/extract Starter tarballs, recursively scan local cache directories, or patch the Starter package to work around validation. Run `klz upgrade --check --format json` once to see whether a newer `klz` release resolves it; if `klz` is already up to date, report the Starter/CLI compatibility gap clearly and ask the user whether to choose another compatible Starter from `starters.json` (such as the catalog's `default` entry) or proceed with `--template none`.
+
+If `klz init` generates the workspace and database but returns `INIT_PARTIAL` due to `ERR_PNPM_FETCH_404` on `@klozon/*` packages (when `@klozon/*` packages are not yet published on npm), do **not** re-run `klz init`. Follow [template-sdk.md#unpublished-sdk-fallback](template-sdk.md#unpublished-sdk-fallback) inside `template/` to install the pre-packed SDK tarballs, then return to the site workspace root and continue with `klz token bootstrap-secret` and `klz token init`.
 
 ## Starter Selection and Offline Setup
 
@@ -101,7 +103,7 @@ For an existing generated site, upgrade its frontend with `klz site upgrade-star
 # An invalid contract makes `klz serve` refuse to start, so run this first.
 klz route check --format json
 
-# Start the backend API service
+# Start the backend API service (choose another port such as 8081 if another local site already binds 8080, and update the frontend API URL env var to match)
 klz serve --host 127.0.0.1 --port 8080
 
 # Or register a dedicated MCP Agent for an external AI client (publisher or drafter recommended)

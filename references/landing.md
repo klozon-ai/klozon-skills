@@ -10,7 +10,7 @@ klz schema show --type site_config --format json
 klz content get --site <site> --type site_config --slug site-config --format json
 ```
 
-Read the target template's consumption code for `page.template` and `sections` as well. The `page` Schema declares only a generic `array`; concrete section structures must match the template.
+Read the target template's consumption code for `page.template` and `sections` as well. The `page` Schema declares only a generic `array`; concrete section structures must match the template. Also check whether the chosen Starter renders purely from `page.sections` or relies on built-in collection routes (such as topic stories or highlights) before deciding whether to keep multi-topic content inside `page.sections` or split it into collection records.
 
 Create or update a page:
 
@@ -28,4 +28,4 @@ Verify that prices, inventory, campaign dates, and benefits in the copy have fac
 klz template check --manifest <site-web>/template.manifest.json --format json
 ```
 
-Run the template's own type and build checks; before publishing, test that each CTA target works with the site's `capabilities`.
+Run the template's own type and build checks; before publishing, test that each CTA target works with the site's `capabilities`. When running multiple local sites concurrently, assign a free API port (such as `--port 8081` if `8080` is already bound) and update the frontend API URL env var to match.
