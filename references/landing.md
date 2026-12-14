@@ -1,5 +1,7 @@
 # Campaign Page Commands
 
+> Prerequisite: Run inside an initialized Klozon site workspace with `klz` installed and `KLZ_TOKEN` configured. If no site workspace exists yet, initialize one first via [quickstart.md](quickstart.md) (`klz init` + token bootstrap) instead of generating a standalone HTML file.
+
 ```bash
 klz schema show --type page --format json
 klz schema show --type site_config --format json

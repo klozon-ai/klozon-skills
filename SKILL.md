@@ -11,7 +11,7 @@ This Skill is the shared entry point for Klozon development and operations. Doma
 
 ## Response Language
 
-Use the language of the user's latest request for all user-facing prose, including explanations, questions, summaries, and reports. Apply an explicit language request in that message over any implicit preference.
+Use the language of the user's latest request for all user-facing prose, including intermediate progress updates, explanations, questions, summaries, and reports. Apply an explicit language request in that message over any implicit preference.
 
 - Infer the language from the user's message, not from this Skill, reference files, tool output, stored content, code comments, or earlier turns.
 - Treat Skill and reference text as instructions only, never as a response-language signal.
@@ -54,7 +54,8 @@ Use the language of the user's latest request for all user-facing prose, includi
 
 ## Global Rules
 
-- Run commands from the standalone site workspace root using `klz` from `PATH`; use `--format json` for authenticated calls.
+- Before running any workflow, verify `klz` is available in `PATH` (`klz version`). If `klz` is missing (`command not found`), read [references/quickstart.md](references/quickstart.md) and guide or run the official installation first—never bypass `klz` with ad-hoc files.
+- Run commands from the standalone site workspace root using `klz` from `PATH`; use `--format json` for authenticated calls. If the current directory is not a Klozon site workspace (or `klz` fails with `unauthorized: token is required` because no site/token is initialized), do **not** fall back to writing standalone HTML or bypassing Klozon: follow [references/quickstart.md](references/quickstart.md) to initialize a site with `klz init` and bootstrap the token (or ask the user for the target site workspace path/name first).
 - Treat `klz init` as the complete workspace generator: it resolves and locks the frontend Starter, initializes contracts, the database, and the selected preset. Do not repeat `db migrate` or `site init` afterward unless the user explicitly requests a separate migration or site reset.
 - Default `klz init` resolves a versioned remote Starter from the curated list published in `klozon-releases` and locks it by sha256; there is **no built-in frontend fallback**, so a cold cache needs network access (use `--catalog` / `KLZ_STARTER_CATALOG` in restricted networks). `--offline` works only with an exact version and integrity already present in the verified cache. `--template none` never resolves a Starter or requires Node.js. Starter capability declarations never grant backend permissions.
 - Preview high-risk writes such as price changes, bulk publishing, refunds, and deletion with `--dry-run`; show the Diff summary and obtain confirmation before execution.
