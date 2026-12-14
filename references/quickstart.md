@@ -114,12 +114,18 @@ After receiving the `mcp-editor` Token, follow [mcp.md](mcp.md) to generate the 
 
 ## 4. Local Development, Build, and Preview
 
-Database connection settings live in `.env` (or environment variables) via `KLZ_DB_DRIVER` and `KLZ_DB` (defaulting to local SQLite `./data/<site>.db`), not in `klozon.yaml`. Multiple environments such as `.env.test` or `.env.prod` can be created per workspace as needed and selected with `-e <env>`.
+Keep configuration cleanly separated between `klozon.yaml` and `.env`:
+
+- **`klozon.yaml` (committed)**: site name (`site`), dev ports (`dev.host`, `dev.apiPort`, `dev.webPort`), public URLs (`public.siteURL`, `public.mediaBaseURL`), and default locale (`public.defaultLocale`). `klz dev` and `klz build` automatically inject these into frontend env (`KLOZON_SITE`, `KLOZON_BASE_URL`, `PUBLIC_SITE_URL`, `KLOZON_DEFAULT_LOCALE`, `PUBLIC_DEFAULT_LOCALE`, etc.).
+- **`.env` / `.env.<env>` (untracked)**: database connection (`KLZ_DB_DRIVER`, `KLZ_DB`, defaulting to local SQLite `./data/<site>.db`), secrets (`KLZ_TOKEN`), and per-environment overrides selected via `-e <env>` (or `KLZ_ENV`). Do not duplicate local ports, `site`, or `KLOZON_BASE_URL` in `.env`.
 
 ```bash
-# Start both the local API (or external KLOZON_BASE_URL) and frontend dev server;
+# Start both the local API and frontend dev server by default;
 # prints Site, Database, API URL, and Web URL.
 klz dev
+klz dev --no-api                       # frontend only (uses KLOZON_BASE_URL from env/.env)
+klz dev --api-url https://api.site.com # frontend only against an explicit external API
+klz dev --no-web                       # local API only without starting the frontend
 
 # Build production static artifacts into <workspace>/dist (supports -e <env>, --api-url, --no-api).
 klz build
