@@ -68,7 +68,7 @@ Cache keys include only the parameters the endpoint actually consumes, so tracki
 
 Production release also requires production API addresses, session secrets, backups, and rollback configuration for the target platform. Make these external changes only for a user-specified platform with appropriate authorization.
 
-Enable production contract locking consistently through `--production` or `KLZ_PRODUCTION=1`. This mode loads contracts only from workspace `schemas/` and `views/`, ignores `--schema-dir`, `--views-dir`, `KLZ_SCHEMA_DIR`, and `KLZ_VIEWS_DIR`, and rejects directories/files writable by group/other users, symbolic links, and `klz init`. Before deployment, ensure contract files belong to a trusted account with restricted permissions (typically directories `0755`, files `0644`) and parent directories cannot be replaced by untrusted users. This protection does not defend against actors with database write access, database credentials, or host root privileges; deployment isolation must address those risks.
+Enable strict contract locking consistently through `--strict` or `KLZ_STRICT=true`. This mode loads contracts only from workspace `schemas/` and `views/`, ignores `--schema-dir`, `--views-dir`, `KLZ_SCHEMA_DIR`, and `KLZ_VIEWS_DIR`, and rejects directories/files writable by group/other users, symbolic links, and `klz init`. Before deployment, ensure contract files belong to a trusted account with restricted permissions (typically directories `0755`, files `0644`) and parent directories cannot be replaced by untrusted users. This protection does not defend against actors with database write access, database credentials, or host root privileges; deployment isolation must address those risks.
 
 ## Multiple Sites and Isolated Workspaces
 

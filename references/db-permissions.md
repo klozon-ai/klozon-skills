@@ -36,7 +36,7 @@ A missing capability is a blocker to report, not a problem to route around.
 | --- | --- |
 | `db:migrate` | no `--migrations-dir` (engine embedded migrations only) |
 | `db:migrate:local` | `--migrations-dir` set, non-production |
-| `db:migrate:local:production` | `--migrations-dir` set, production mode (`--production` or `KLZ_PRODUCTION=1`) |
+| `db:migrate:local:production` | `--migrations-dir` set, strict security mode (`--strict` or `KLZ_STRICT=true`) |
 
 The tiers never satisfy each other. Holding `db:migrate:local` does not
 authorize production local DDL, and holding `db:migrate` does not authorize
@@ -45,7 +45,7 @@ sufficient — there is no need to also grant the lower tier.
 
 ```bash
 klz db migrate --migrations-dir ./migrations --format json
-klz db migrate --production --migrations-dir ./migrations --format json
+klz db migrate --strict --migrations-dir ./migrations --format json
 ```
 
 In production mode `--migrations-dir` must live inside the workspace and pass

@@ -12,7 +12,7 @@ KLZ_TOKEN=<token> klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/s
 # $env:KLZ_TOKEN="<token>"; klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/schemas>
 ```
 
-- Token validation occurs at startup; invalid, expired, or revoked Tokens cause an immediate nonzero exit. Production mode (`--production`) also validates permissions on the `schemas` and `views` contract directories.
+- Token validation occurs at startup; invalid, expired, or revoked Tokens cause an immediate nonzero exit. Strict mode (`--strict` / `KLZ_STRICT=true`) also validates permissions on the `schemas` and `views` contract directories.
 - Every `tools/call` revalidates the Token and Agent state (`suspended` takes effect immediately) and records `mcp:<tool>` in `audit_logs`.
 
 ### Claude Desktop / Cursor Configuration
