@@ -28,27 +28,27 @@ Skill instructions are written in English for consistent behavior across clients
 
 | Capability | What your Agent can help with | Guide |
 | --- | --- | --- |
-| Quickstart | Install `klz`, initialize sites with curated/Other remote Starters, use offline mode, and bootstrap an administrator | [Quickstart](references/quickstart.md) |
-| Site architecture | Initialize sites, upgrade Starters safely, enable capabilities, import SQL Schemas, and export TypeScript types | [Site & Schema](references/site-schema.md) |
-| Client integration | Connect web, app, mini-program, and other HTTP clients to the same Klozon service contracts | [Client integration](references/client-integration.md) |
-| Agent governance | Register Agents, configure RBAC, sync permissions, manage Tokens, and maintain job roles with `klz role` | [Governance](references/governance.md) |
-| Agent team roles | Use the `orchestrator` / `developer` roles, dispatch and accept work through `goal` / `task`, and respect view role levels | [Agent team roles](references/agent-team-roles.md) |
-| Content authoring | Validate, create, patch, and bulk-import content; upload media | [Content](references/content-write.md) |
-| Publishing | Review drafts and publish, archive, or bulk-update content safely | [Publishing](references/publishing.md) |
-| Landing pages | Build structured campaign pages, sections, and conversion CTAs | [Landing pages](references/landing.md) |
-| MCP integration | Configure Cursor or Claude Desktop, Tool allowlists, and two-phase writes | [MCP](references/mcp.md) |
-| Named SQL views | Create and run reusable views for JOINs and complex aggregation | [Views](references/views.md) |
-| Analytics | Aggregate stats and analyze business performance or conversions | [Analytics](references/analytics.md) |
-| Cross-domain workflows | Coordinate content, AI support, lead intake, client delivery, governance, and measurement | [Platform workflows](references/platform-workflows.md) |
-| Orders | Review commerce orders and assist with fulfillment | [Orders](references/orders.md) |
-| Financial audit | Reconcile orders, payments, and audit logs in read-only workflows | [Audit](references/audit.md) |
-| Support & leads | Answer from a knowledge base and submit leads through `intake` | [Support API](references/support-api.md) |
-| AI retrieval | Retrieve AI context, configure hybrid search, and rebuild vector indexes | [AI retrieval](references/ai-retrieval.md) |
-| SEO / GEO | Manage metadata, JSON-LD, Sitemaps, and `llms.txt` | [SEO / GEO](references/seo.md) |
-| Template & SDK | Develop templates with `@klozon-ai/core`, framework adapters, and manifests | [Template SDK](references/template-sdk.md) |
-| Release operations | Migrate databases, validate builds, and configure services, storage, and Redis | [Release](references/release.md) |
-| Declarative business routes | Declare business endpoints with `routes/*.yaml` + `sql/*.sql`, validate them, and call `/api/v1/ext/{id}` | [Declarative routes](references/declarative-routes.md) |
-| Database schema changes | Run site-local migrations, apply `db:migrate` permission tiers, protect engine tables, and gate production DDL | [DB permissions](references/db-permissions.md) |
+| Quickstart | Install `klz`, initialize sites with curated/Other remote Starters, use offline mode, and bootstrap an administrator | [Quickstart](skills/klozon-product/references/quickstart.md) |
+| Site architecture | Initialize sites, upgrade Starters safely, enable capabilities, import SQL Schemas, and export TypeScript types | [Site & Schema](skills/klozon-product/references/site-schema.md) |
+| Client integration | Connect web, app, mini-program, and other HTTP clients to the same Klozon service contracts | [Client integration](skills/klozon-builder/references/client-integration.md) |
+| Agent governance | Register Agents, configure RBAC, sync permissions, manage Tokens, and maintain job roles with `klz role` | [Governance](skills/klozon-admin/references/governance.md) |
+| Agent team roles | Use the `orchestrator` / `developer` roles, dispatch and accept work through `goal` / `task`, and respect view role levels | [Agent team roles](skills/klozon-admin/references/agent-team-roles.md) |
+| Content authoring | Validate, create, patch, and bulk-import content; upload media | [Content](skills/klozon-ops/references/content-write.md) |
+| Publishing | Review drafts and publish, archive, or bulk-update content safely | [Publishing](skills/klozon-ops/references/publishing.md) |
+| Landing pages | Build structured campaign pages, sections, and conversion CTAs | [Landing pages](skills/klozon-product/references/landing.md) |
+| MCP integration | Configure Cursor or Claude Desktop, Tool allowlists, and two-phase writes | [MCP](skills/klozon-admin/references/mcp.md) |
+| Named SQL views | Create and run reusable views for JOINs and complex aggregation | [Views](skills/klozon-builder/references/views.md) |
+| Analytics | Aggregate stats and analyze business performance or conversions | [Analytics](skills/klozon-ops/references/analytics.md) |
+| Cross-domain workflows | Coordinate content, AI support, lead intake, client delivery, governance, and measurement | [Platform workflows](skills/klozon-product/references/platform-workflows.md) |
+| Orders | Review commerce orders and assist with fulfillment | [Orders](skills/klozon-ops/references/orders.md) |
+| Financial audit | Reconcile orders, payments, and audit logs in read-only workflows | [Audit](skills/klozon-ops/references/audit.md) |
+| Support & leads | Answer from a knowledge base and submit leads through `intake` | [Support API](skills/klozon-ops/references/support-api.md) |
+| AI retrieval | Retrieve AI context, configure hybrid search, and rebuild vector indexes | [AI retrieval](skills/klozon-ops/references/ai-retrieval.md) |
+| SEO / GEO | Manage metadata, JSON-LD, Sitemaps, and `llms.txt` | [SEO / GEO](skills/klozon-ops/references/seo.md) |
+| Template & SDK | Develop templates with `@klozon-ai/core`, framework adapters, and manifests | [Template SDK](skills/klozon-builder/references/template-sdk.md) |
+| Release operations | Migrate databases, validate builds, and configure services, storage, and Redis | [Release](skills/klozon-builder/references/release.md) |
+| Declarative business routes | Declare business endpoints with `routes/*.yaml` + `sql/*.sql`, validate them, and call `/api/v1/ext/{id}` | [Declarative routes](skills/klozon-builder/references/declarative-routes.md) |
+| Database schema changes | Run site-local migrations, apply `db:migrate` permission tiers, protect engine tables, and gate production DDL | [DB permissions](skills/klozon-builder/references/db-permissions.md) |
 
 ## Quick Start
 
@@ -68,18 +68,21 @@ If it is not installed:
 ### 2. Install Klozon Skills
 
 ```bash
-# Install into the current project or globally with the skills CLI
+# Install all role Skills (klozon-product, klozon-ops, klozon-builder, klozon-admin) and router
 npx skills add klozon-ai/klozon-skills
+
+# Or install only a specific role Skill
+npx skills add klozon-ai/klozon-skills --skill klozon-ops
 ```
 
-Alternatively, clone the repository and copy its root directory (the directory containing `SKILL.md`) into the client's Skill directory:
+Alternatively, clone the repository and copy the desired role Skill directory (under `skills/`) into your client's Skill directory:
 
 ```text
-~/.agents/skills/klozon/       # Global installation
-.agents/skills/klozon/         # Current-project installation
+~/.agents/skills/klozon-product/   # Global installation (per role)
+.agents/skills/klozon-ops/         # Current-project installation (per role)
 ```
 
-The installed directory must retain `SKILL.md`, `agents/`, and `references/`. The local repository directory may have any valid name; its name does not affect Skill discovery, routing, or response language.
+Each installed role directory must retain its `SKILL.md`, `agents/`, and `references/`.
 
 ### 3. Ask your Agent to build a site
 
@@ -187,35 +190,29 @@ Use this when an AI client needs access without unrestricted administrator permi
 
 ## Repository Structure
 
-The repository root is the complete Klozon Skill; there is no intermediate `skills/klozon/` directory:
+Skills are organized by role under `skills/`, with a lightweight root router in [SKILL.md](SKILL.md):
 
 ```text
 klozon-skills/
-├── SKILL.md                  # Entry point, routing, language rules, and global constraints
-├── agents/
-│   └── openai.yaml           # Agent client metadata
-└── references/               # Task-specific guides, loaded on demand
-    ├── quickstart.md
-    ├── site-schema.md
-    ├── client-integration.md
-    ├── governance.md
-    ├── agent-team-roles.md
-    ├── db-permissions.md
-    ├── declarative-routes.md
-    ├── content-write.md
-    ├── publishing.md
-    ├── landing.md
-    ├── mcp.md
-    ├── views.md
-    ├── analytics.md
-    ├── platform-workflows.md
-    ├── orders.md
-    ├── audit.md
-    ├── support-api.md
-    ├── ai-retrieval.md
-    ├── seo.md
-    ├── template-sdk.md
-    └── release.md
+├── SKILL.md                          # Lightweight role router and global baseline
+├── agents/openai.yaml
+└── skills/
+    ├── klozon-product/               # Site setup, Starters, Schema design, landing pages
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   └── references/               # quickstart, site-schema, landing, platform-workflows
+    ├── klozon-ops/                   # Content, publishing, SEO, leads, orders, analytics, audit
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   └── references/               # content-write, publishing, seo, ai-retrieval, support-api, orders, analytics, audit
+    ├── klozon-builder/               # Templates, client SDKs, declarative routes, views, DB, releases
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   └── references/               # template-sdk, client-integration, declarative-routes, views, db-permissions, release
+    └── klozon-admin/                 # Agent governance, RBAC, team orchestration, MCP
+        ├── SKILL.md
+        ├── agents/openai.yaml
+        └── references/               # governance, agent-team-roles, mcp
 ```
 
 See [SKILL.md](SKILL.md) for the complete routing table and operational rules.

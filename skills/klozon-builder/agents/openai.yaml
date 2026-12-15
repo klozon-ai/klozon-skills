@@ -1,0 +1,3 @@
+interface:
+  display_name: "Klozon Builder"
+  short_description: "Templates, client SDKs, declarative routes, views, DB, and releases"

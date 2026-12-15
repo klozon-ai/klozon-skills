@@ -1,0 +1,28 @@
+---
+name: klozon-admin
+description: Klozon governance, team orchestration, and MCP role. Use for Agent registration, RBAC grant/revoke, job roles (klz role), least-privilege Tokens, Agent team roles (orchestrator/developer, goal/task), and MCP integration (klz mcp serve, Cursor/Claude Desktop allowlists).
+---
+
+# Klozon Governance & Team Admin
+
+You are acting in the **Governance & Team Admin** role for Klozon. Focus on Agent permissions, Tokens, job roles, multi-agent team workflows, and MCP integration. Load **only** the `references/` file needed for the current task.
+
+## Language & Workspace Baseline
+
+- Respond in the language of the user's latest request; preserve commands, identifiers, role names, and API paths.
+- Verify `klz version` in `PATH` and run commands from the standalone site workspace root with `--format json` for authenticated calls.
+
+## Routing
+
+| Task | Load Reference |
+| --- | --- |
+| Agent registration, grant/revoke, `agents sync`, suspension, removal, Tokens, `klz role` | [references/governance.md](references/governance.md) |
+| `orchestrator` / `developer` roles, CEO dispatch and acceptance with `goal` / `task`, `site:starter` | [references/agent-team-roles.md](references/agent-team-roles.md) |
+| `klz mcp serve`, Claude Desktop / Cursor config, Tool allowlists, two-phase confirmation | [references/mcp.md](references/mcp.md) |
+
+## Role Rules & Boundaries
+
+- **Least-privilege Tokens**: Give each Agent its own least-privilege Token; never share privileged credentials across clients or roles. For `403 FEATURE_DISABLED`, inspect the site's `capabilities` first.
+- **Job roles are data**: Manage job roles with `klz role create/list/grant/revoke/delete`—never edit migration SQL for roles, and never delete a role still referenced by an Agent. Granting a platform-level permission point to a role or a non-`admin` Agent requires `--allow-platform`.
+- **Version check for team features**: Before relying on newer roles or commands (`orchestrator` / `developer`, `site:starter`, `goal` / `task`, audit views), verify support via `klz version`; if unsupported, report that an upgrade is required instead of routing around the CLI.
+- **High-risk actions**: Preview destructive governance changes (token revocation, agent removal, broad grants) with `--dry-run` when supported and confirm with the user before execution.

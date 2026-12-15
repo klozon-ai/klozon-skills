@@ -1,0 +1,3 @@
+interface:
+  display_name: "Klozon Admin"
+  short_description: "Agent governance, RBAC, team orchestration, and MCP setup"
