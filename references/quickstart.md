@@ -38,36 +38,41 @@ Run these commands from the intended parent directory. `klz init` creates `<root
 # 0) Inspect curated Starters from starters.json before prompting the user
 klz starter list --format json
 
-# 1) Generate the complete workspace (contracts, locked frontend, industry schemas, database, preset)
-#    Pass the user-selected template from starters.json and --non-interactive so the CLI does not block on TTY prompts.
+# 1) Generate the complete workspace and bootstrap the initial admin token in one step.
+#    For local SQLite workspaces, `klz init` bootstraps the local-admin token and writes
+#    KLZ_TOKEN + DB defaults to <workspace>/.env (mode 0600) by default (passing `--all`
+#    keeps compatibility with v0.1.9–v0.1.10; pass `--all=false` to skip).
+#    Pass --non-interactive so the CLI does not block on TTY prompts.
 #    Only add --industry <pack> when explicitly supported by the selected Starter.
 #    The default resolves the curated remote Starter from klozon-releases and locks it
-#    by sha256. There is no built-in frontend fallback, so a cold cache needs network.
-klz init my-site --template curated:<starter-id> --style <style> --root-dir ./klozon-root --non-interactive --git=false --format json
+#    by sha256; --install defaults to false so frontend dependencies are installed on demand.
+klz init my-site --template curated:<starter-id> --style <style> --root-dir ./klozon-root --all --non-interactive --git=false --format json
 
-# 2) Enter the generated workspace and bootstrap the first administrator Token.
+# 2) Enter the generated workspace.
+#    `klz` automatically reads KLZ_TOKEN from <workspace>/.env for subsequent commands,
+#    and klz init already migrated the database, exported db/schema.snapshot.sql, and applied
+#    the Starter's preset and industry Schemas; do not repeat db migrate or site init here.
 cd ./klozon-root/sites/my-site
-#    The bootstrap secret file must use mode 0600 to prevent group/other reads.
-klz token bootstrap-secret --secret-file ./bootstrap.secret --format json
-klz token init --secret-file ./bootstrap.secret --format json
 
-# 3) Export the Token for subsequent authenticated operations.
-#    klz init already migrated the database, exported db/schema.snapshot.sql, and applied
-#    the Starter's preset and industry Schemas; do not repeat db migrate or site init here
-#    unless you later add custom Schema fields or tables beyond the selected industry pack.
-#    Note: in stateless shell tools where each command runs in a fresh process, inline the
-#    token export (or pass --token) on each authenticated command without echoing the secret.
-# macOS / Linux (bash/zsh):
-export KLZ_TOKEN="<administrator-token-from-previous-step>"
-# Windows (PowerShell):
-# $env:KLZ_TOKEN="<administrator-token-from-previous-step>"
+# 3) (Optional) Install frontend dependencies on demand when ready to build or run `klz dev`:
+#    If `@klozon-ai/*` packages are not yet published on npm (ERR_PNPM_FETCH_404),
+#    follow template-sdk.md#unpublished-sdk-fallback inside `template/`.
+# pnpm --dir template install --frozen-lockfile=false
+
+# Note: For remote/manual deployments (`--all=false` or non-SQLite DB), bootstrap the admin
+# token separately and write `KLZ_TOKEN=...` into `<workspace>/.env` (mode 0600), then remove
+# `./bootstrap.secret`. Never persist raw tokens in custom files such as `.klz-token.json`,
+# which `klz` does not read and `.gitignore` does not ignore:
+#   klz token bootstrap-secret --secret-file ./bootstrap.secret --format json
+#   klz token init --secret-file ./bootstrap.secret --format json
+#   export KLZ_TOKEN="<administrator-token-from-previous-step>"
 ```
 
 Inspect the returned selection, required capabilities, warnings, and recovery commands. For a different preset or additional default Agents, use `klz site enable-capability` or a separate explicitly requested `klz site init`; do not silently reinitialize an existing workspace.
 
 If `klz init` fails with a bundle or industry-pack mismatch (for example `INVALID_BUNDLE: read industry.yaml`), do **not** manually download/extract Starter tarballs, recursively scan local cache directories, or patch the Starter package to work around validation. Run `klz upgrade --check --format json` once to see whether a newer `klz` release resolves it; if `klz` is already up to date, report the Starter/CLI compatibility gap clearly and ask the user whether to choose another compatible Starter from `starters.json` (such as the catalog's `default` entry) or proceed with `--template none`.
 
-If `klz init` generates the workspace and database but returns `INIT_PARTIAL` due to `ERR_PNPM_FETCH_404` on `@klozon-ai/*` packages (when `@klozon-ai/*` packages are not yet published on npm), do **not** re-run `klz init`. Follow [template-sdk.md#unpublished-sdk-fallback](template-sdk.md#unpublished-sdk-fallback) inside `template/` to install the pre-packed SDK tarballs, then return to the site workspace root and continue with `klz token bootstrap-secret` and `klz token init`.
+When installing frontend dependencies inside `template/` hits `ERR_PNPM_FETCH_404` on `@klozon-ai/*` packages (when `@klozon-ai/*` packages are not yet published on npm), do **not** re-run `klz init`. Follow [template-sdk.md#unpublished-sdk-fallback](template-sdk.md#unpublished-sdk-fallback) inside `template/` to install the pre-packed SDK tarballs.
 
 ## Starter Selection and Offline Setup
 
