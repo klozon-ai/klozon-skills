@@ -34,7 +34,7 @@ Use the language of the user's latest request for all user-facing prose, includi
 | Site architecture | Site setup, `klz site init`, `klz site upgrade-starter`, capability upgrades, SQL Schema import (`schema import`), Schema design, or TypeScript type export | [references/site-schema.md](references/site-schema.md) |
 | Agent governance | Agent registration, grant/revoke, `agents sync`, suspension, removal, or Tokens | [references/governance.md](references/governance.md) |
 | Agent team roles | `orchestrator` / `developer` roles, CEO dispatch and acceptance with `goal` / `task`, view role levels, or `site:starter` | [references/agent-team-roles.md](references/agent-team-roles.md) |
-| Content authoring | Source cleanup, bulk import, legacy-site migration, `content create/batch`, or media upload (`/api/v1/media/*`) | [references/content-write.md](references/content-write.md) |
+| Content authoring | Source cleanup, bulk import, legacy-site migration, `content create/batch`, or media upload/management (`klz media upload/batch/list/delete`, `/api/v1/media/*`) | [references/content-write.md](references/content-write.md) |
 | Publishing | Draft review, `set-status` publishing/archiving, or bulk status changes | [references/publishing.md](references/publishing.md) |
 | Orders | Transaction-site order checks and fulfillment | [references/orders.md](references/orders.md) |
 | Financial audit | Read-only order, payment, and audit-log reconciliation or exception reports | [references/audit.md](references/audit.md) |

@@ -28,9 +28,30 @@ klz content update --site <site> --type <type> --slug <slug> --file ./patch.json
 klz content get --site <site> --type <type> --slug <slug> --format json
 ```
 
-## Media Asset Upload (Requires `media:upload`)
+## Media Asset Management (Requires `media:upload`)
 
-Content media fields store only relative-path `key` values. Upload through the `klz serve` media endpoints with an Agent Bearer Token, then write the returned `key` into the content field:
+Content media fields store only relative-path `key` values. Prefer the direct CLI commands (no running `klz serve` required) or the HTTP endpoints, then write the returned `key` into the content field:
+
+### CLI (`klz media`, preferred for local files, URL migration, and cleanup)
+
+```bash
+# Upload a local image or fetch a remote URL directly into configured storage (local or s3)
+klz media upload --site <site> --file ./hero.png --format json
+klz media upload --site <site> --url "https://legacy.example.com/photo.jpg" --webp --format json
+
+# Batch upload/fetch from a JSON array of {id?, url|file, filename?} using a concurrent worker pool
+# Returns {total, succeeded, failed, map: {<id>: <key>}, items: [...]}
+klz media batch --site <site> --file ./media-queue.json --concurrency 4 --format json
+
+# List and delete media assets
+klz media list --site <site> --status ready --limit 50 --format json
+klz media delete --id <assetId> --format json
+klz media delete --key <key> --keep-file --format json
+```
+
+Optional overrides: `--media-storage local|s3`, `--media-dir <dir>`, `--filename <name>`, `--webp=true|false`, `--max-mb <n>` (defaults come from `KLZ_MEDIA_*` env / `config.yaml`).
+
+### HTTP (`klz serve`, for remote clients and large S3 direct uploads)
 
 - **General direct upload (`local` and `s3`, 10MB default limit)**: `POST /api/v1/media/upload` with `multipart/form-data` fields `file` and `site`. Optional `?webp=true|false` overrides the server's `--media-webp` setting.
 - **Direct object-storage upload for large files (`s3` only)**: First call `POST /api/v1/media/presign` with `{"site","filename","contentType"}` to obtain a SigV4 presigned `PUT` URL and upload directly to object storage. Then call `POST /api/v1/media/confirm` with `{"assetId","sizeBytes","width","height"}` to mark the asset `ready`.
