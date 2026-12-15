@@ -68,8 +68,11 @@ If it is not installed:
 ### 2. Install Klozon Skills
 
 ```bash
-# Install all role Skills (klozon-product, klozon-ops, klozon-builder, klozon-admin) and router
-npx skills add klozon-ai/klozon-skills
+# List all available Skills in this repository
+npx skills add klozon-ai/klozon-skills --list
+
+# Install all Skills (klozon, klozon-product, klozon-ops, klozon-builder, klozon-admin)
+npx skills add klozon-ai/klozon-skills --all
 
 # Or install only a specific role Skill
 npx skills add klozon-ai/klozon-skills --skill klozon-ops
@@ -190,13 +193,14 @@ Use this when an AI client needs access without unrestricted administrator permi
 
 ## Repository Structure
 
-Skills are organized by role under `skills/`, with a lightweight root router in [SKILL.md](SKILL.md):
+All Skills live under `skills/` (no root `SKILL.md`, so `npx skills add` discovers all Skills as a multi-skill package):
 
 ```text
 klozon-skills/
-├── SKILL.md                          # Lightweight role router and global baseline
-├── agents/openai.yaml
 └── skills/
+    ├── klozon/                       # Lightweight role router and global baseline
+    │   ├── SKILL.md
+    │   └── agents/openai.yaml
     ├── klozon-product/               # Site setup, Starters, Schema design, landing pages
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
@@ -215,7 +219,7 @@ klozon-skills/
         └── references/               # governance, agent-team-roles, mcp
 ```
 
-See [SKILL.md](SKILL.md) for the complete routing table and operational rules.
+See [skills/klozon/SKILL.md](skills/klozon/SKILL.md) for the role router and global baseline.
 
 ## Safety Notes
 

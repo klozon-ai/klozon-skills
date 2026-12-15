@@ -68,8 +68,11 @@ klz version
 ### 2. 安装 Klozon Skills
 
 ```bash
-# 使用 skills CLI 安装全部角色 Skill（klozon-product / klozon-ops / klozon-builder / klozon-admin）与总路由
-npx skills add klozon-ai/klozon-skills
+# 查看仓库内所有可安装的 Skill
+npx skills add klozon-ai/klozon-skills --list
+
+# 一键安装全部 Skill（klozon / klozon-product / klozon-ops / klozon-builder / klozon-admin）
+npx skills add klozon-ai/klozon-skills --all
 
 # 或按角色单独安装
 npx skills add klozon-ai/klozon-skills --skill klozon-ops
@@ -190,13 +193,14 @@ cd my-site-parent
 
 ## 仓库结构
 
-按团队角色拆分为 `skills/` 下的多个独立 Skill，根目录 [SKILL.md](SKILL.md) 保留为轻量总路由：
+所有 Skill 均位于 `skills/` 目录下（仓库根目录不放 `SKILL.md`，以便 `npx skills add` 识别为标准多 Skill 仓库）：
 
 ```text
 klozon-skills/
-├── SKILL.md                          # 轻量角色路由与全局基线
-├── agents/openai.yaml
 └── skills/
+    ├── klozon/                       # 轻量角色路由与全局基线
+    │   ├── SKILL.md
+    │   └── agents/openai.yaml
     ├── klozon-product/               # 站点初始化、Starter、Schema 建模、落地页规划
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
@@ -215,7 +219,7 @@ klozon-skills/
         └── references/               # governance, agent-team-roles, mcp
 ```
 
-完整的任务路由与操作规则请参阅 [SKILL.md](SKILL.md)。
+角色路由与全局基线请参阅 [skills/klozon/SKILL.md](skills/klozon/SKILL.md)。
 
 ## 安全说明
 
