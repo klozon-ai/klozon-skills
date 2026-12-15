@@ -4,9 +4,9 @@ Klozon's service API is the shared contract for website, app, mini-program, and 
 
 ## Choose the Client Path
 
-- For supported web frameworks, use the installed `@klozon/core` and framework adapter where they fit. See [template-sdk.md](template-sdk.md).
+- For supported web frameworks, use the installed `@klozon-ai/core` and framework adapter where they fit. See [template-sdk.md](template-sdk.md).
 - For native apps, mini-programs, external websites, or other HTTP clients, consume the documented `klz serve` API directly.
-- Treat `@klozon/core` as a Web Fetch API client, not as a guaranteed native mobile SDK. Verify runtime compatibility before reusing it.
+- Treat `@klozon-ai/core` as a Web Fetch API client, not as a guaranteed native mobile SDK. Verify runtime compatibility before reusing it.
 - Never connect a client directly to the database or duplicate server-side business rules in the client.
 
 ## Discover the Site Contract

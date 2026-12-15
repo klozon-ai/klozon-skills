@@ -7,7 +7,7 @@ The core package provides `createKlozonClient`, `list`, `get`, `singleton`, `sea
 ### Client Initialization
 
 ```ts
-import { createKlozonClient } from "@klozon/core";
+import { createKlozonClient } from "@klozon-ai/core";
 
 const client = createKlozonClient({
   baseUrl: process.env.KLOZON_BASE_URL!, // API base URL
@@ -68,7 +68,7 @@ const intakeRes = await client.intake("lead", {
 // 6. Media URL resolution
 const imageUrl = client.mediaUrl(detailRes.data?.coverImage);
 // Or standalone without a client instance:
-// import { resolveMediaUrl } from "@klozon/core";
+// import { resolveMediaUrl } from "@klozon-ai/core";
 // resolveMediaUrl(key, mediaBaseUrl);
 ```
 
@@ -81,7 +81,7 @@ import {
   buildArticleJsonLd,
   buildSitemapXml,
   buildLlmsTxt,
-} from "@klozon/core";
+} from "@klozon-ai/core";
 
 const productLd = buildProductJsonLd(product, {
   siteUrl: "https://example.com",
@@ -121,10 +121,10 @@ const llmsTxt = buildLlmsTxt({
 
 Use the matching adapter when building templates for a supported framework instead of reimplementing caching or `fetch` wiring:
 
-- **`@klozon/astro`**: `klozon({ baseUrl, site, mediaBaseUrl })` Astro integration and `createAstroKlozonClient(config)`.
-- **`@klozon/next`**: `createNextKlozonClient({ ...config, revalidate, tags, tagPrefix })` (auto-derives `next.tags` / `next.revalidate` on `GET` and forces `cache: "no-store"` on writes) and `buildNextMetadata({ title, description, canonical, ogImage })`.
-- **`@klozon/nuxt`**: `createNuxtKlozonClient(config)`, `createKlozonNuxtComposables(client)` (`useKlozonList`, `useKlozonGet`, `useKlozonSingleton`, `useKlozonRoute`), and `buildNitroCacheOptions({ maxAge, swr, group, name })`.
-- **`@klozon/svelte`**: `fromSvelteLoadEvent(event, config)` (forwards SvelteKit `event.fetch`) and `createSvelteKlozonClient(config, eventFetch)`.
+- **`@klozon-ai/astro`**: `klozon({ baseUrl, site, mediaBaseUrl })` Astro integration and `createAstroKlozonClient(config)`.
+- **`@klozon-ai/next`**: `createNextKlozonClient({ ...config, revalidate, tags, tagPrefix })` (auto-derives `next.tags` / `next.revalidate` on `GET` and forces `cache: "no-store"` on writes) and `buildNextMetadata({ title, description, canonical, ogImage })`.
+- **`@klozon-ai/nuxt`**: `createNuxtKlozonClient(config)`, `createKlozonNuxtComposables(client)` (`useKlozonList`, `useKlozonGet`, `useKlozonSingleton`, `useKlozonRoute`), and `buildNitroCacheOptions({ maxAge, swr, group, name })`.
+- **`@klozon-ai/svelte`**: `fromSvelteLoadEvent(event, config)` (forwards SvelteKit `event.fetch`) and `createSvelteKlozonClient(config, eventFetch)`.
 
 ### HTTP Endpoints and Fallback Rule
 
@@ -138,7 +138,7 @@ Single-record endpoints (`/api/v1/contents/<type>/<slug>` and `/api/v1/singleton
 
 A requested field or relation with no value is returned as an explicit `null` placeholder, so the response key set matches the requested selection. Do not read a missing key as "not requested".
 
-Use standard `fetch` only for engine endpoints the SDK does not cover (session-scoped commerce and auth routes). Site-declared business endpoints are covered by `route()` below. Inspect the installed `@klozon/core` and framework adapter packages (`@klozon/astro`, `@klozon/next`, `@klozon/nuxt`, or `@klozon/svelte`); do not infer missing features from an outdated list. If `@klozon/*` packages are not yet published on npm, see [Unpublished SDK Fallback](#unpublished-sdk-fallback) below.
+Use standard `fetch` only for engine endpoints the SDK does not cover (session-scoped commerce and auth routes). Site-declared business endpoints are covered by `route()` below. Inspect the installed `@klozon-ai/core` and framework adapter packages (`@klozon-ai/astro`, `@klozon-ai/next`, `@klozon-ai/nuxt`, or `@klozon-ai/svelte`); do not infer missing features from an outdated list. If `@klozon-ai/*` packages are not yet published on npm, see [Unpublished SDK Fallback](#unpublished-sdk-fallback) below.
 
 ## Typed `include`
 
@@ -176,7 +176,7 @@ const res = await client.route("createRefund", {
 res.data; // result of the route's `respond.from` step
 ```
 
-Run `klz routes export --ts --module @klozon/core` (from the site workspace) to fill the open `RouteMap` interface with each route's `method`, `params`, `body` and `result` types; without that augmentation every id and method stays permissive. Regenerate it after changing `routes/*.yaml`. See [declarative-routes.md](declarative-routes.md) for the contract, the SQL whitelist and the stable error codes.
+Run `klz routes export --ts --module @klozon-ai/core` (from the site workspace) to fill the open `RouteMap` interface with each route's `method`, `params`, `body` and `result` types; without that augmentation every id and method stays permissive. Regenerate it after changing `routes/*.yaml`. See [declarative-routes.md](declarative-routes.md) for the contract, the SQL whitelist and the stable error codes.
 
 ## AI Context
 
@@ -196,7 +196,7 @@ const aiRes = await client.getAiContext({
 
 Maintain `template.yaml`, `template.manifest.json`, the complete framework implementation, industry schemas/presets/views, styles, and engine/SDK/capabilities metadata in the independently versioned Starter package (`klozon-ai/klozon-starter`). `klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-releases`, or Other by npm package/HTTPS tarball — and locked by sha256. Use `--starter-dir` for local validation and `klz starter list` to inspect curated entries and Other; there is no built-in entry.
 
-Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), both `template.manifest.json` copies, and the curated `starters.json` entry. The curated `source` stays the version-pinned npm identifier (`npm:@klozon/starter-corporate-standard@<version>`), written even before that version resolves on npm; whichever channel serves the bytes, the digest is the same, so switching from a transitional HTTPS artifact to npm never changes what a client verifies. `pnpm --dir registry test` fails on any version or digest drift.
+Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), both `template.manifest.json` copies, and the curated `starters.json` entry. The curated `source` stays the version-pinned npm identifier (`npm:@klozon-ai/starter-corporate-standard@<version>`), written even before that version resolves on npm; whichever channel serves the bytes, the digest is the same, so switching from a transitional HTTPS artifact to npm never changes what a client verifies. `pnpm --dir registry test` fails on any version or digest drift.
 
 `template.yaml` may declare any capability and framework name: the engine validates identifiers generically and holds no whitelist, so adding one never requires rebuilding `klz`.
 
@@ -216,12 +216,12 @@ Never rely on Starter install/postinstall scripts for generation. Required capab
 
 ## Unpublished SDK Fallback
 
-Install `@klozon/core` and any framework adapter from npm first. Only when npm returns `404` because the packages are not yet published, fall back to pre-packed tarballs from `klozon-ai/klozon-sdk`:
+Install `@klozon-ai/core` and any framework adapter from npm first. Only when npm returns `404` because the packages are not yet published, fall back to pre-packed tarballs from `klozon-ai/klozon-sdk`:
 
-- **Do not** copy `klozon-sdk` source files into the website's `src/` directory or rewrite imports to relative paths — doing so breaks module augmentation generated by `klz schema export --ts --module @klozon/core` and `klz routes export --ts --module @klozon/core`.
-- **Do not** point `npm` directly at `file:../klozon-sdk/packages/<adapter>`: `klozon-sdk` is a pnpm monorepo whose `dist/` is gitignored and whose adapters declare `"@klozon/core": "workspace:*"`.
+- **Do not** copy `klozon-sdk` source files into the website's `src/` directory or rewrite imports to relative paths — doing so breaks module augmentation generated by `klz schema export --ts --module @klozon-ai/core` and `klz routes export --ts --module @klozon-ai/core`.
+- **Do not** point `npm` directly at `file:../klozon-sdk/packages/<adapter>`: `klozon-sdk` is a pnpm monorepo whose `dist/` is gitignored and whose adapters declare `"@klozon-ai/core": "workspace:*"`.
 
-If pre-packed `.tgz` assets are available on `klozon-sdk` GitHub Releases (`https://github.com/klozon-ai/klozon-sdk/releases/download/v<version>/klozon-<pkg>-<version>.tgz`, with `SHA256SUMS.txt`), verify the sha256 checksum against `SHA256SUMS.txt` and download them into `<web>/vendor/` (or reference the release URLs directly, still keeping `overrides` for `@klozon/core`). Otherwise, clone `klozon-sdk` outside the website repo, build it, and pack only the needed packages into `<web>/vendor/`:
+If pre-packed `.tgz` assets are available on `klozon-sdk` GitHub Releases (`https://github.com/klozon-ai/klozon-sdk/releases/download/v<version>/klozon-ai-<pkg>-<version>.tgz`, with `SHA256SUMS.txt`), verify the sha256 checksum against `SHA256SUMS.txt` and download them into `<web>/vendor/` (or reference the release URLs directly, still keeping `overrides` for `@klozon-ai/core`). Otherwise, clone `klozon-sdk` outside the website repo, build it, and pack only the needed packages into `<web>/vendor/`:
 
 ```bash
 git clone --depth 1 https://github.com/klozon-ai/klozon-sdk.git <temp-dir>/klozon-sdk
@@ -230,21 +230,21 @@ pnpm install --frozen-lockfile
 pnpm build
 
 mkdir -p <web>/vendor
-pnpm --filter @klozon/core pack --pack-destination <web>/vendor
-# Pack the framework adapter if needed (@klozon/astro, @klozon/next, @klozon/nuxt, or @klozon/svelte):
-pnpm --filter @klozon/astro pack --pack-destination <web>/vendor
+pnpm --filter @klozon-ai/core pack --pack-destination <web>/vendor
+# Pack the framework adapter if needed (@klozon-ai/astro, @klozon-ai/next, @klozon-ai/nuxt, or @klozon-ai/svelte):
+pnpm --filter @klozon-ai/astro pack --pack-destination <web>/vendor
 ```
 
-In `<web>/package.json`, install the packed tarballs via `file:` and pin `@klozon/core` in `overrides` (npm) so adapter transitive dependencies do not hit the npm registry. When `<web>` includes `pnpm-workspace.yaml` (the default for generated Starter templates on pnpm v10+), also set `overrides` in `pnpm-workspace.yaml` so pnpm applies the override at the workspace root:
+In `<web>/package.json`, install the packed tarballs via `file:` and pin `@klozon-ai/core` in `overrides` (npm) so adapter transitive dependencies do not hit the npm registry. When `<web>` includes `pnpm-workspace.yaml` (the default for generated Starter templates on pnpm v10+), also set `overrides` in `pnpm-workspace.yaml` so pnpm applies the override at the workspace root:
 
 ```json
 {
   "dependencies": {
-    "@klozon/core": "file:./vendor/klozon-core-<version>.tgz",
-    "@klozon/astro": "file:./vendor/klozon-astro-<version>.tgz"
+    "@klozon-ai/core": "file:./vendor/klozon-ai-core-<version>.tgz",
+    "@klozon-ai/astro": "file:./vendor/klozon-ai-astro-<version>.tgz"
   },
   "overrides": {
-    "@klozon/core": "file:./vendor/klozon-core-<version>.tgz"
+    "@klozon-ai/core": "file:./vendor/klozon-ai-core-<version>.tgz"
   }
 }
 ```
@@ -252,10 +252,10 @@ In `<web>/package.json`, install the packed tarballs via `file:` and pin `@klozo
 ```yaml
 # <web>/pnpm-workspace.yaml
 overrides:
-  "@klozon/core": "file:./vendor/klozon-core-<version>.tgz"
+  "@klozon-ai/core": "file:./vendor/klozon-ai-core-<version>.tgz"
 ```
 
-Once `@klozon/*` is published to npm, delete `<web>/vendor/`, remove the `overrides` entries from both `package.json` and `pnpm-workspace.yaml`, and switch dependencies back to semver ranges without touching application imports. For lightweight integrations that do not need the SDK, call the public HTTP endpoints directly with standard `fetch` per [client-integration.md](client-integration.md).
+Once `@klozon-ai/*` is published to npm, delete `<web>/vendor/`, remove the `overrides` entries from both `package.json` and `pnpm-workspace.yaml`, and switch dependencies back to semver ranges without touching application imports. For lightweight integrations that do not need the SDK, call the public HTTP endpoints directly with standard `fetch` per [client-integration.md](client-integration.md).
 
 ## Local Services
 
@@ -263,4 +263,4 @@ Once `@klozon/*` is published to npm, delete `<web>/vendor/`, remove the `overri
 klz serve --host 127.0.0.1 --port 8080
 ```
 
-Configure the frontend's API address and site key through environment variables, using the target template's existing variable names. Verify that disabled features do not render corresponding UI and that protected server routes return `403 FEATURE_DISABLED`. If local contract fixes inside `template/` are required to pass `typecheck` or `build` (after running `klz schema export --ts --module @klozon/core`), document them—`klz site upgrade-starter` overwrites `template/`, so re-run `typecheck` and `build` after upgrading.
+Configure the frontend's API address and site key through environment variables, using the target template's existing variable names. Verify that disabled features do not render corresponding UI and that protected server routes return `403 FEATURE_DISABLED`. If local contract fixes inside `template/` are required to pass `typecheck` or `build` (after running `klz schema export --ts --module @klozon-ai/core`), document them—`klz site upgrade-starter` overwrites `template/`, so re-run `typecheck` and `build` after upgrading.

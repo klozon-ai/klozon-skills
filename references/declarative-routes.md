@@ -169,12 +169,12 @@ These codes are part of the contract: external agents depend on them, so do not 
 klz route list [--format json]                     # registered routes, method, permission, capability
 klz route check [--format json]                    # static validation + EXPLAIN preflight; non-zero exit when invalid
 klz route run <id> --body '{...}' [--param k=v]    # same executor, same RBAC, same audit as HTTP
-klz routes export --ts [--module @klozon/core]     # RouteMap type augmentation
+klz routes export --ts [--module @klozon-ai/core]     # RouteMap type augmentation
 ```
 
 - Loading is fail fast: one invalid route makes `klz serve` refuse to start, and no partial route set is ever registered. Run `klz route check` in CI and before a deployment.
 - `klz route run` performs the route's own permission check, not a separate command-level one, so CLI and HTTP behave identically.
-- `@klozon/core` exposes one generic `client.route(id, options)`. Method union covers `GET`, `POST`, `PUT`, `PATCH`, `DELETE`; writes are never deduplicated and never cached. `klz routes export --ts --module @klozon/core` fills `RouteMap` with each route's `params`, `body` and `result` types; without the augmentation every id and method stays permissive.
+- `@klozon-ai/core` exposes one generic `client.route(id, options)`. Method union covers `GET`, `POST`, `PUT`, `PATCH`, `DELETE`; writes are never deduplicated and never cached. `klz routes export --ts --module @klozon-ai/core` fills `RouteMap` with each route's `params`, `body` and `result` types; without the augmentation every id and method stays permissive.
 
 ## Checklist for a new endpoint
 

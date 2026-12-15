@@ -67,7 +67,7 @@ Inspect the returned selection, required capabilities, warnings, and recovery co
 
 If `klz init` fails with a bundle or industry-pack mismatch (for example `INVALID_BUNDLE: read industry.yaml`), do **not** manually download/extract Starter tarballs, recursively scan local cache directories, or patch the Starter package to work around validation. Run `klz upgrade --check --format json` once to see whether a newer `klz` release resolves it; if `klz` is already up to date, report the Starter/CLI compatibility gap clearly and ask the user whether to choose another compatible Starter from `starters.json` (such as the catalog's `default` entry) or proceed with `--template none`.
 
-If `klz init` generates the workspace and database but returns `INIT_PARTIAL` due to `ERR_PNPM_FETCH_404` on `@klozon/*` packages (when `@klozon/*` packages are not yet published on npm), do **not** re-run `klz init`. Follow [template-sdk.md#unpublished-sdk-fallback](template-sdk.md#unpublished-sdk-fallback) inside `template/` to install the pre-packed SDK tarballs, then return to the site workspace root and continue with `klz token bootstrap-secret` and `klz token init`.
+If `klz init` generates the workspace and database but returns `INIT_PARTIAL` due to `ERR_PNPM_FETCH_404` on `@klozon-ai/*` packages (when `@klozon-ai/*` packages are not yet published on npm), do **not** re-run `klz init`. Follow [template-sdk.md#unpublished-sdk-fallback](template-sdk.md#unpublished-sdk-fallback) inside `template/` to install the pre-packed SDK tarballs, then return to the site workspace root and continue with `klz token bootstrap-secret` and `klz token init`.
 
 ## Starter Selection and Offline Setup
 
