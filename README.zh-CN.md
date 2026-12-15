@@ -28,7 +28,9 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 
 | 能力 | Agent 可以帮你做什么 | 操作指南 |
 | --- | --- | --- |
-| 快速开始 | 安装 `klz`、通过精选/Other 远程 Starter 初始化站点、离线生成、引导管理员 | [快速开始](skills/klozon-fullstack/references/quickstart.md) |
+| 新建站点（快速路径） | 从实时 Starter 选型、批量内容写入到一次性验证，端到端快速建站 | [新建站点](skills/klozon-fullstack/references/new-site.md) |
+| 修改已有站点 | 按最低成本层级修改文案、样式、版块或字段，避免扫描大型模板源码 | [修改站点](skills/klozon-fullstack/references/edit-site.md) |
+| 快速开始 | 安装 `klz`、使用自定义/离线 Starter 源以及本地 `klz dev` / `build` / `preview` | [快速开始](skills/klozon-fullstack/references/quickstart.md) |
 | 站点架构 | 初始化站点、安全升级 Starter、启用能力、导入 SQL Schema、导出 TypeScript 类型 | [站点与 Schema](skills/klozon-fullstack/references/site-schema.md) |
 | 客户端接入 | 让网站、App、小程序及其他 HTTP 客户端复用 Klozon 服务契约 | [客户端接入](skills/klozon-fullstack/references/client-integration.md) |
 | Agent 治理 | 注册 Agent、配置 RBAC、同步权限、管理 Token，并用 `klz role` 维护岗位角色 | [Agent 治理](skills/klozon-orchestrator/references/governance.md) |
@@ -204,7 +206,7 @@ klozon-skills/
     ├── klozon-fullstack/                   # 站点初始化、Schema、落地页、模板 SDK、路由、视图、DB 与发版
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
-    │   └── references/               # quickstart, site-schema, landing, template-sdk, client-integration, declarative-routes, views, db-permissions, release, platform-workflows
+    │   └── references/               # new-site, edit-site, troubleshooting, quickstart, site-schema, landing, template-sdk, client-integration, declarative-routes, views, db-permissions, release, platform-workflows
     ├── klozon-growth/                   # 内容、发布、SEO、拓客线索、订单、分析与财务审计
     │   ├── SKILL.md
     │   ├── agents/openai.yaml

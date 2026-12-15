@@ -1,8 +1,8 @@
 # Campaign Page Commands
 
-> Prerequisite: Run inside an initialized Klozon site workspace with `klz` installed and `KLZ_TOKEN` configured (via `.env` or environment). If no site workspace or token exists yet, do not generate a standalone HTML file or ask the user to run CLI setup manually—do only lightweight discovery (without reading template source or full content lists of unconfirmed sites), confirm with the user whether to reuse an existing workspace or initialize a new one, then run `klz init ... --all` yourself per [quickstart.md](quickstart.md).
+> Prerequisite: an initialized Klozon site workspace with `KLZ_TOKEN`. If none exists, never write standalone HTML; create one via [new-site.md](new-site.md).
 >
-> Scope note: This file covers single-page campaign/landing pages (`page` type). If the request involves a full multi-page site or custom navigation architecture, combine [quickstart.md](quickstart.md), [site-schema.md](site-schema.md), and [content-write.md](content-write.md).
+> Scope note: This file covers single-page campaign/landing pages (`page` type). If the request involves a full multi-page site or custom navigation architecture, combine [new-site.md](new-site.md), [site-schema.md](site-schema.md), and [content-write.md](content-write.md).
 
 ```bash
 klz schema show --type page --format json

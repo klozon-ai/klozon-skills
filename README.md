@@ -28,7 +28,9 @@ Skill instructions are written in English for consistent behavior across clients
 
 | Capability | What your Agent can help with | Guide |
 | --- | --- | --- |
-| Quickstart | Install `klz`, initialize sites with curated/Other remote Starters, use offline mode, and bootstrap an administrator | [Quickstart](skills/klozon-fullstack/references/quickstart.md) |
+| New site (fast path) | Create a site end-to-end with live Starter selection, bulk content import, and one-pass verification | [New site](skills/klozon-fullstack/references/new-site.md) |
+| Edit existing site | Change copy, styles, sections, or fields at the lowest-cost layer without scanning large templates | [Edit site](skills/klozon-fullstack/references/edit-site.md) |
+| Quickstart | Install `klz`, use non-default/offline Starter sources, and run `klz dev` / `build` / `preview` | [Quickstart](skills/klozon-fullstack/references/quickstart.md) |
 | Site architecture | Initialize sites, upgrade Starters safely, enable capabilities, import SQL Schemas, and export TypeScript types | [Site & Schema](skills/klozon-fullstack/references/site-schema.md) |
 | Client integration | Connect web, app, mini-program, and other HTTP clients to the same Klozon service contracts | [Client integration](skills/klozon-fullstack/references/client-integration.md) |
 | Agent governance | Register Agents, configure RBAC, sync permissions, manage Tokens, and maintain job roles with `klz role` | [Governance](skills/klozon-orchestrator/references/governance.md) |
@@ -204,7 +206,7 @@ klozon-skills/
     ├── klozon-fullstack/                   # Site init, Schema, landing, templates, routes, views, DB, releases
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
-    │   └── references/               # quickstart, site-schema, landing, template-sdk, client-integration, declarative-routes, views, db-permissions, release, platform-workflows
+    │   └── references/               # new-site, edit-site, troubleshooting, quickstart, site-schema, landing, template-sdk, client-integration, declarative-routes, views, db-permissions, release, platform-workflows
     ├── klozon-growth/                   # Content, publishing, SEO, leads, orders, analytics, audit
     │   ├── SKILL.md
     │   ├── agents/openai.yaml

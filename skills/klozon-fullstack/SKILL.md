@@ -17,7 +17,10 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 
 | Task | Load Reference |
 | --- | --- |
-| First-time `klz` install, `klz init`, Starter catalog, `--offline`, `klz dev` | [references/quickstart.md](references/quickstart.md) |
+| **Create a new site** (default for "build me a site") | [references/new-site.md](references/new-site.md) |
+| **Modify an existing site** (copy, style, sections, fields) | [references/edit-site.md](references/edit-site.md) |
+| Init/install/starter-download failures | [references/troubleshooting.md](references/troubleshooting.md) |
+| `klz` install/upgrade, non-default Starter sources, `--offline`, `klz dev/build/preview` | [references/quickstart.md](references/quickstart.md) |
 | Site setup, `klz site init`, `upgrade-starter`, capabilities, `schema import`, TS types | [references/site-schema.md](references/site-schema.md) |
 | Single-page campaign/landing pages and conversion CTAs | [references/landing.md](references/landing.md) |
 | `@klozon-ai/core`, framework adapters, or `template.manifest.json` | [references/template-sdk.md](references/template-sdk.md) |
@@ -30,8 +33,8 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 
 ## Core Engineering Rules
 
-- **Init & Starter discovery**: If the directory is not a Klozon workspace or returns `unauthorized: token is required`, do **not** fall back to standalone HTML or ask the user to run `klz init` manually. Do lightweight discovery (`klozon.yaml` / `schemas/` / `<root>/sites/`), run `klz starter list --format json` (never hardcode Starter names), confirm site/Starter/style in one pass (only pass `--industry` when supported), and run `klz init <site> ... --all --non-interactive --format json`. Default remote Starters are sha256-locked with no built-in fallback. Do not repeat `db migrate` or `site init` after `klz init`, and never save raw tokens to custom files like `.klz-token.json`.
-- **Templates & SQL context**: Read the template's `README.md` and `template.manifest.json` before scanning source files. Read `db/schema.snapshot.sql` and relevant `schemas/*.yaml` before writing SQL or `views/*.sql`.
+- **Init**: if the directory is not a Klozon workspace or returns `unauthorized: token is required`, never fall back to standalone HTML or ask the user to run `klz init`; follow [new-site.md](references/new-site.md). Pick the Starter from `klz starter list --format json` yourself, ask the user once, and never repeat `db migrate`/`site init` after init. `@klozon-ai/*` packages are public on npm: never vendor SDK tarballs.
+- **Templates & SQL context**: Read the template's `README.md` route map before scanning source files; skip large generated components. Read `db/schema.snapshot.sql` and relevant `schemas/*.yaml` before writing SQL or `views/*.sql`.
 - **DB tiers & declarative routes**: Schema changes are permission-tiered (`db:migrate`, `db:migrate:local`, `db:migrate:local:production`); site-local migrations may never touch engine tables. Declare business endpoints in `routes/*.yaml` + `sql/*.sql` at `/api/v1/ext/{id}` (never hard-code engine routes) and run `klz route check` before `klz serve`. Report an upgrade requirement if `klz` lacks `--migrations-dir`, `--allow-platform`, or `klz route`.
 - **Query & client neutrality**: Native `include` is single-level; `stats` is single-table—use `views/*.sql` for JOINs/many-to-many. Single-record endpoints accept only `site`, `fields`, and `include` (`sort`/`page`/`filter[...]` return `400 INVALID_QUERY`). Keep APIs client-neutral and never ship admin Tokens in client bundles.
 - **Config & build boundary**: Keep `site`, `dev.*`, and `public.*` in `klozon.yaml` (not duplicated in `.env`). Reserve `.env` / `.env.<name>` (`-e <name>`) for DB settings, `KLZ_TOKEN`, and Redis/S3 secrets. Keep `--strict` / `KLZ_STRICT=true` outside `.env`. Use `klz dev`, `klz build` (`<workspace>/dist`), and `klz preview`.

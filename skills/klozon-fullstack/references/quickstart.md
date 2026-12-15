@@ -1,4 +1,4 @@
-# First-Time Installation and Standalone Site Setup
+# CLI Installation, Starter Sources, and Local Services
 
 This guide targets a **standalone site workspace** that does not depend on the Klozon source repository. Run all operations through the standalone `klz` command on `PATH`.
 
@@ -20,64 +20,14 @@ irm https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.ps1
 
 Options include `--version vX.Y.Z` for a specific release and `--dir <path>` for the installation directory on Unix. Verify the installation with `klz version` (on Windows, if the current PowerShell session does not pick up the updated user `PATH` immediately, reload `PATH` from registry or call `"$env:LOCALAPPDATA\Programs\klz\klz.exe"`). Existing installations can use `klz upgrade`, or `klz upgrade --check` to check without upgrading, instead of rerunning the script. In network-restricted environments, set `KLZ_GITHUB_PROXY` to a comma-separated list of mirror prefixes.
 
-## 2. Initialize a Standalone Site Workspace
+## 2. Initialize a Site
 
-Before running `klz init` for a new site, read the live Starter catalog (`starters.json`) rather than hardcoding template lists, and keep setup confirmation concise (ideally one interaction):
-
-1. Run `klz starter list --format json` (add `--catalog <starters.json-url>` in restricted networks) to fetch the live curated catalog, including its `default` Starter and each Starter's supported `frameworks` and `styles`.
-2. Present the available Starters from the live output and ask the user to confirm in one pass:
-   - Site name and target parent directory (`--root-dir` / `KLZ_ROOT_DIR`, reusing an existing root directory when present)
-   - Starter template (`--template`, e.g., `curated:<id>` from `starters.json`, npm/HTTPS source, or `none`) and a matching `--style` from that Starter's `styles` list
-   - Mention defaults briefly (`--framework astro`, `--database sqlite`, no `--with-examples`) instead of asking separate rounds unless the user needs overrides
-   - Industry pack (`--industry`): industry packs are coupled to each Starter bundle; do **not** blindly pass `--industry corporate` to non-corporate Starters. Omit `--industry` to let the Starter use its bundled industry pack unless the catalog or user explicitly specifies a compatible pack
-3. If the catalog cannot be reached, ask whether to supply `--catalog` / `KLZ_STARTER_CATALOG`, use a verified `--offline` cache entry, or proceed with `--template none`.
-
-Run these commands from the intended parent directory. `klz init` creates `<root>/sites/<site>`; use `--root-dir` or `KLZ_ROOT_DIR` to control that root. Do not pre-create a nonempty site directory.
-
-```bash
-# 0) Inspect curated Starters from starters.json before prompting the user
-klz starter list --format json
-
-# 1) Generate the complete workspace and bootstrap the initial admin token in one step.
-#    For local SQLite workspaces, `klz init` bootstraps the local-admin token and writes
-#    KLZ_TOKEN + DB defaults to <workspace>/.env (mode 0600) by default (passing `--all`
-#    keeps compatibility with v0.1.9–v0.1.10; pass `--all=false` to skip).
-#    Pass --non-interactive so the CLI does not block on TTY prompts.
-#    Only add --industry <pack> when explicitly supported by the selected Starter.
-#    The default resolves the curated remote Starter from klozon-releases and locks it
-#    by sha256; --install defaults to false so frontend dependencies are installed on demand.
-klz init my-site --template curated:<starter-id> --style <style> --root-dir ./klozon-root --all --non-interactive --git=false --format json
-
-# 2) Enter the generated workspace.
-#    `klz` automatically reads KLZ_TOKEN from <workspace>/.env for subsequent commands,
-#    and klz init already migrated the database, exported db/schema.snapshot.sql, and applied
-#    the Starter's preset and industry Schemas; do not repeat db migrate or site init here.
-cd ./klozon-root/sites/my-site
-
-# 3) (Optional) Install frontend dependencies on demand when ready to build or run `klz dev`:
-#    If `@klozon-ai/*` packages are not yet published on npm (ERR_PNPM_FETCH_404),
-#    follow template-sdk.md#unpublished-sdk-fallback inside `template/`.
-# pnpm --dir template install --frozen-lockfile=false
-
-# Note: For remote/manual deployments (`--all=false` or non-SQLite DB), bootstrap the admin
-# token separately and write `KLZ_TOKEN=...` into `<workspace>/.env` (mode 0600), then remove
-# `./bootstrap.secret`. Never persist raw tokens in custom files such as `.klz-token.json`,
-# which `klz` does not read and `.gitignore` does not ignore:
-#   klz token bootstrap-secret --secret-file ./bootstrap.secret --format json
-#   klz token init --secret-file ./bootstrap.secret --format json
-#   export KLZ_TOKEN="<administrator-token-from-previous-step>"
-```
-
-Inspect the returned selection, required capabilities, warnings, and recovery commands. For a different preset or additional default Agents, use `klz site enable-capability` or a separate explicitly requested `klz site init`; do not silently reinitialize an existing workspace.
-
-If `klz init` fails with a bundle or industry-pack mismatch (for example `INVALID_BUNDLE: read industry.yaml`), do **not** manually download/extract Starter tarballs, recursively scan local cache directories, or patch the Starter package to work around validation. Run `klz upgrade --check --format json` once to see whether a newer `klz` release resolves it; if `klz` is already up to date, report the Starter/CLI compatibility gap clearly and ask the user whether to choose another compatible Starter from `starters.json` (such as the catalog's `default` entry) or proceed with `--template none`.
-
-When installing frontend dependencies inside `template/` hits `ERR_PNPM_FETCH_404` on `@klozon-ai/*` packages (when `@klozon-ai/*` packages are not yet published on npm), do **not** re-run `klz init`. Follow [template-sdk.md#unpublished-sdk-fallback](template-sdk.md#unpublished-sdk-fallback) inside `template/` to install the pre-packed SDK tarballs.
+Follow [new-site.md](new-site.md) (the fast path). Failures: [troubleshooting.md](troubleshooting.md).
 
 ## Starter Selection and Offline Setup
 
 ```bash
-# Curated entries and Other; there is no built-in fallback, and listing needs network.
+# Other init sources. Curated listing needs network; there is no built-in fallback.
 klz starter list
 klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
 klz init my-site --template community-starter@^1.2.0 --root-dir ./klozon-root --format json
