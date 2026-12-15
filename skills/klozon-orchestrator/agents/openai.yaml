@@ -1,0 +1,3 @@
+interface:
+  display_name: "Klozon Orchestrator"
+  short_description: "Agent orchestration, RBAC governance, Tokens, and MCP setup"

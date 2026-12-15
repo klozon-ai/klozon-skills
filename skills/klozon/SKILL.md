@@ -1,13 +1,13 @@
 ---
 name: klozon
-description: Lightweight router for Klozon's role-based Skills (klozon-product, klozon-ops, klozon-builder, klozon-admin). Use when a Klozon task spans multiple roles or when no specific role Skill is already active. Prefer invoking the matching role Skill directly.
+description: Lightweight router for Klozon's role-based Skills (klozon-fullstack, klozon-growth, klozon-orchestrator). Use when a Klozon task spans multiple roles or when no specific role Skill is already active. Prefer invoking the matching role Skill directly.
 ---
 
 # Klozon Platform Router
 
 Klozon provides a shared, Schema-driven backend and governance plane consumed by websites, apps, mini-programs, and AI clients.
 
-To keep context focused, Klozon instructions are split by **team role** into independent Skills. **Route to and load only the single role Skill (and specific `references/` file) required for the current task.**
+To keep context focused, Klozon instructions are split into three functional Skills. **Route to and load only the single Skill (and specific `references/` file) required for the current task.**
 
 ## Language Rule
 
@@ -15,17 +15,16 @@ Respond in the language of the user's latest request. Preserve commands, identif
 
 ## Role Routing
 
-| Role Skill | When to Use |
+| Skill | When to Use |
 | --- | --- |
-| `klozon-product` | `klz` install, `klz init`, Starters, Schema design/import, TS types, landing page planning, cross-domain overview |
-| `klozon-ops` | Content authoring/import, media, publishing (`--dry-run`), SEO/GEO, AI retrieval, support & leads (`intake`), orders, analytics, read-only financial audit |
-| `klozon-builder` | Templates & `@klozon-ai/core`, app/mini-program integration, declarative routes (`routes/*.yaml`), named SQL views (`views/*.sql`), DB migrations, `klz build` / `preview` / release |
-| `klozon-admin` | Agent registration, RBAC & Tokens, `klz role`, team roles (`orchestrator`/`developer`, `goal`/`task`), MCP integration |
+| `klozon-fullstack` | `klz` install, `klz init`, Starters, Schema design/import, TS types, landing pages, templates & `@klozon-ai/core`, app/mini-program integration, declarative routes (`routes/*.yaml`), named SQL views (`views/*.sql`), DB migrations, `klz build` / `preview` / release |
+| `klozon-growth` | Content authoring/import, media, publishing (`--dry-run`), SEO/GEO, AI retrieval, support & leads (`intake`), orders, analytics, read-only financial audit |
+| `klozon-orchestrator` | Agent registration, RBAC & Tokens, `klz role`, team roles (`orchestrator`/`developer`, `goal`/`task`), MCP integration |
 
 ## Global Baseline
 
 1. **Verify CLI first**: Run `klz version` before any workflow; run commands from the standalone site workspace root and use `--format json` for authenticated calls.
 2. **No DB bypass**: Never bypass `klz` to edit database files directly.
 3. **Dry-run high-risk writes**: Preview price changes, bulk publishing, refunds, and deletions with `--dry-run` and obtain confirmation before execution.
-4. **No fallback HTML on uninitialized workspaces**: If `klz` is missing or the workspace is uninitialized, switch to the `klozon-product` Skill instead of writing standalone HTML.
-5. **Respect role boundaries**: Load only the needed `references/<file>.md` inside the target role Skill.
+4. **No fallback HTML on uninitialized workspaces**: If `klz` is missing or the workspace is uninitialized, switch to `klozon-fullstack` instead of writing standalone HTML.
+5. **Respect boundaries**: Load only the needed `references/<file>.md` inside the target Skill.

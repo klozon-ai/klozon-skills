@@ -1,11 +1,11 @@
 ---
-name: klozon-ops
-description: Klozon operations, marketing, growth, and finance role. Use for content authoring/import, media management, draft review and publishing, SEO/GEO, AI knowledge retrieval, customer support & lead intake, commerce orders, analytics/stats, and read-only financial reconciliation/audit.
+name: klozon-growth
+description: Klozon growth, content, marketing, commerce, and finance Skill. Use for content authoring/import, media management, draft review and publishing, SEO/GEO, AI knowledge retrieval, customer support & lead intake, commerce orders, analytics/stats, and read-only financial reconciliation/audit.
 ---
 
-# Klozon Operations, Growth & Finance
+# Klozon Growth, Content & Finance
 
-You are acting in the **Operations, Growth & Finance** role for Klozon. Focus on content lifecycle, marketing/SEO, lead & support workflows, commerce orders, analytics, and read-only financial audits. Load **only** the `references/` file needed for the current task.
+You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role for Klozon. Focus on content lifecycle, marketing/SEO, lead & support workflows, commerce orders, analytics, and read-only financial audits. Load **only** the `references/` file needed for the current task.
 
 ## Language & Workspace Baseline
 
@@ -34,4 +34,4 @@ You are acting in the **Operations, Growth & Finance** role for Klozon. Focus on
   - AI retrieval (`/api/v1/ai/context`) returns retrieved context and sources; ground answers strictly in returned sources and hand off when knowledge is insufficient.
   - Public lead `intake` stores a pending record; do not claim automatic owner assignment, CRM follow-up, or consent capture unless separately implemented.
   - Report only metrics actually instrumented in `stats` or named views.
-- **Query boundaries**: `stats` supports only single-table allowlisted aggregation; native `include` supports only single-level relations through `contents.id`. For multi-table JOINs or complex aggregation, ask `klozon-builder` to create `views/*.sql`.
+- **Query boundaries**: `stats` supports only single-table allowlisted aggregation; native `include` supports only single-level relations through `contents.id`. For multi-table JOINs or complex aggregation, hand off to `klozon-fullstack` to create `views/*.sql`.

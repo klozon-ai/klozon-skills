@@ -1,11 +1,11 @@
 ---
-name: klozon-admin
-description: Klozon governance, team orchestration, and MCP role. Use for Agent registration, RBAC grant/revoke, job roles (klz role), least-privilege Tokens, Agent team roles (orchestrator/developer, goal/task), and MCP integration (klz mcp serve, Cursor/Claude Desktop allowlists).
+name: klozon-orchestrator
+description: Klozon Agent orchestration, governance, and MCP Skill. Use for Agent registration, RBAC grant/revoke, job roles (klz role), least-privilege Tokens, Agent team roles (orchestrator/developer, goal/task), and MCP integration (klz mcp serve, Cursor/Claude Desktop allowlists).
 ---
 
-# Klozon Governance & Team Admin
+# Klozon Orchestrator, Governance & MCP
 
-You are acting in the **Governance & Team Admin** role for Klozon. Focus on Agent permissions, Tokens, job roles, multi-agent team workflows, and MCP integration. Load **only** the `references/` file needed for the current task.
+You are acting in the **Orchestrator & Governance** role for Klozon. Focus on Agent permissions, Tokens, job roles, multi-agent team orchestration, and MCP integration. Load **only** the `references/` file needed for the current task.
 
 ## Language & Workspace Baseline
 

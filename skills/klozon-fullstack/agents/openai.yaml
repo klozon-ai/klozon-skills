@@ -1,0 +1,3 @@
+interface:
+  display_name: "Klozon Full-Stack"
+  short_description: "Site init, Schema, templates, declarative routes, views, DB, and releases"

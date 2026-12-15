@@ -28,27 +28,27 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 
 | 能力 | Agent 可以帮你做什么 | 操作指南 |
 | --- | --- | --- |
-| 快速开始 | 安装 `klz`、通过精选/Other 远程 Starter 初始化站点、离线生成、引导管理员 | [快速开始](skills/klozon-product/references/quickstart.md) |
-| 站点架构 | 初始化站点、安全升级 Starter、启用能力、导入 SQL Schema、导出 TypeScript 类型 | [站点与 Schema](skills/klozon-product/references/site-schema.md) |
-| 客户端接入 | 让网站、App、小程序及其他 HTTP 客户端复用 Klozon 服务契约 | [客户端接入](skills/klozon-builder/references/client-integration.md) |
-| Agent 治理 | 注册 Agent、配置 RBAC、同步权限、管理 Token，并用 `klz role` 维护岗位角色 | [Agent 治理](skills/klozon-admin/references/governance.md) |
-| Agent 团队角色 | 使用 `orchestrator` / `developer` 角色，通过 `goal` / `task` 派单与验收，遵守视图角色等级 | [Agent 团队角色](skills/klozon-admin/references/agent-team-roles.md) |
-| 内容创作 | 校验、创建、局部更新和批量导入内容，上传媒体 | [内容创作](skills/klozon-ops/references/content-write.md) |
-| 内容发布 | 审核草稿，安全地发布、归档或批量更新内容 | [内容发布](skills/klozon-ops/references/publishing.md) |
-| 落地页 | 构建结构化营销页面、内容区块与转化 CTA | [落地页](skills/klozon-product/references/landing.md) |
-| MCP 集成 | 配置 Cursor 或 Claude Desktop、Tool 白名单与两阶段写入 | [MCP 集成](skills/klozon-admin/references/mcp.md) |
-| 命名 SQL 视图 | 创建并运行可复用视图，处理 JOIN 和复杂聚合 | [命名视图](skills/klozon-builder/references/views.md) |
-| 数据分析 | 聚合统计数据，分析业务表现与转化 | [数据分析](skills/klozon-ops/references/analytics.md) |
-| 跨域业务工作流 | 协同内容、AI 客服、线索、客户端交付、治理与效果衡量 | [平台工作流](skills/klozon-product/references/platform-workflows.md) |
-| 订单管理 | 检查商城订单并辅助履约 | [订单管理](skills/klozon-ops/references/orders.md) |
-| 财务审计 | 以只读方式核对订单、支付与审计日志 | [财务审计](skills/klozon-ops/references/audit.md) |
-| 客服与线索 | 基于知识库回答问题，通过 `intake` 提交线索 | [客服 API](skills/klozon-ops/references/support-api.md) |
-| AI 检索 | 获取 AI 上下文、配置混合检索、重建向量索引 | [AI 检索](skills/klozon-ops/references/ai-retrieval.md) |
-| SEO / GEO | 管理元数据、JSON-LD、Sitemap 与 `llms.txt` | [SEO / GEO](skills/klozon-ops/references/seo.md) |
-| 模板与 SDK | 使用 `@klozon-ai/core`、框架适配器和 Manifest 开发模板 | [模板 SDK](skills/klozon-builder/references/template-sdk.md) |
-| 发布运维 | 迁移数据库、验证构建、配置服务、存储与 Redis | [发布运维](skills/klozon-builder/references/release.md) |
-| 声明式业务路由 | 用 `routes/*.yaml` + `sql/*.sql` 声明业务接口、校验并调用 `/api/v1/ext/{id}` | [声明式路由](skills/klozon-builder/references/declarative-routes.md) |
-| 数据库结构变更 | 执行站点本地迁移、应用 `db:migrate` 权限分档、保护引擎表、管控生产 DDL | [数据库权限](skills/klozon-builder/references/db-permissions.md) |
+| 快速开始 | 安装 `klz`、通过精选/Other 远程 Starter 初始化站点、离线生成、引导管理员 | [快速开始](skills/klozon-fullstack/references/quickstart.md) |
+| 站点架构 | 初始化站点、安全升级 Starter、启用能力、导入 SQL Schema、导出 TypeScript 类型 | [站点与 Schema](skills/klozon-fullstack/references/site-schema.md) |
+| 客户端接入 | 让网站、App、小程序及其他 HTTP 客户端复用 Klozon 服务契约 | [客户端接入](skills/klozon-fullstack/references/client-integration.md) |
+| Agent 治理 | 注册 Agent、配置 RBAC、同步权限、管理 Token，并用 `klz role` 维护岗位角色 | [Agent 治理](skills/klozon-orchestrator/references/governance.md) |
+| Agent 团队角色 | 使用 `orchestrator` / `developer` 角色，通过 `goal` / `task` 派单与验收，遵守视图角色等级 | [Agent 团队角色](skills/klozon-orchestrator/references/agent-team-roles.md) |
+| 内容创作 | 校验、创建、局部更新和批量导入内容，上传媒体 | [内容创作](skills/klozon-growth/references/content-write.md) |
+| 内容发布 | 审核草稿，安全地发布、归档或批量更新内容 | [内容发布](skills/klozon-growth/references/publishing.md) |
+| 落地页 | 构建结构化营销页面、内容区块与转化 CTA | [落地页](skills/klozon-fullstack/references/landing.md) |
+| MCP 集成 | 配置 Cursor 或 Claude Desktop、Tool 白名单与两阶段写入 | [MCP 集成](skills/klozon-orchestrator/references/mcp.md) |
+| 命名 SQL 视图 | 创建并运行可复用视图，处理 JOIN 和复杂聚合 | [命名视图](skills/klozon-fullstack/references/views.md) |
+| 数据分析 | 聚合统计数据，分析业务表现与转化 | [数据分析](skills/klozon-growth/references/analytics.md) |
+| 跨域业务工作流 | 协同内容、AI 客服、线索、客户端交付、治理与效果衡量 | [平台工作流](skills/klozon-fullstack/references/platform-workflows.md) |
+| 订单管理 | 检查商城订单并辅助履约 | [订单管理](skills/klozon-growth/references/orders.md) |
+| 财务审计 | 以只读方式核对订单、支付与审计日志 | [财务审计](skills/klozon-growth/references/audit.md) |
+| 客服与线索 | 基于知识库回答问题，通过 `intake` 提交线索 | [客服 API](skills/klozon-growth/references/support-api.md) |
+| AI 检索 | 获取 AI 上下文、配置混合检索、重建向量索引 | [AI 检索](skills/klozon-growth/references/ai-retrieval.md) |
+| SEO / GEO | 管理元数据、JSON-LD、Sitemap 与 `llms.txt` | [SEO / GEO](skills/klozon-growth/references/seo.md) |
+| 模板与 SDK | 使用 `@klozon-ai/core`、框架适配器和 Manifest 开发模板 | [模板 SDK](skills/klozon-fullstack/references/template-sdk.md) |
+| 发布运维 | 迁移数据库、验证构建、配置服务、存储与 Redis | [发布运维](skills/klozon-fullstack/references/release.md) |
+| 声明式业务路由 | 用 `routes/*.yaml` + `sql/*.sql` 声明业务接口、校验并调用 `/api/v1/ext/{id}` | [声明式路由](skills/klozon-fullstack/references/declarative-routes.md) |
+| 数据库结构变更 | 执行站点本地迁移、应用 `db:migrate` 权限分档、保护引擎表、管控生产 DDL | [数据库权限](skills/klozon-fullstack/references/db-permissions.md) |
 
 ## 快速开始
 
@@ -71,18 +71,18 @@ klz version
 # 查看仓库内所有可安装的 Skill
 npx skills add klozon-ai/klozon-skills --list
 
-# 一键安装全部 Skill（klozon / klozon-product / klozon-ops / klozon-builder / klozon-admin）
+# 一键安装全部 Skill（klozon / klozon-fullstack / klozon-growth / klozon-orchestrator）
 npx skills add klozon-ai/klozon-skills --all
 
 # 或按角色单独安装
-npx skills add klozon-ai/klozon-skills --skill klozon-ops
+npx skills add klozon-ai/klozon-skills --skill klozon-growth
 ```
 
 也可以克隆仓库，将 `skills/` 下对应的角色目录复制到客户端的 Skill 目录：
 
 ```text
-~/.agents/skills/klozon-product/   # 全局安装（按角色）
-.agents/skills/klozon-ops/         # 当前项目安装（按角色）
+~/.agents/skills/klozon-fullstack/       # 全局安装（按角色）
+.agents/skills/klozon-growth/         # 当前项目安装（按角色）
 ```
 
 每个安装的角色目录内须保留各自的 `SKILL.md`、`agents/` 和 `references/`。
@@ -201,19 +201,15 @@ klozon-skills/
     ├── klozon/                       # 轻量角色路由与全局基线
     │   ├── SKILL.md
     │   └── agents/openai.yaml
-    ├── klozon-product/               # 站点初始化、Starter、Schema 建模、落地页规划
+    ├── klozon-fullstack/                   # 站点初始化、Schema、落地页、模板 SDK、路由、视图、DB 与发版
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
-    │   └── references/               # quickstart, site-schema, landing, platform-workflows
-    ├── klozon-ops/                   # 内容、发布、SEO、拓客线索、订单、分析与财务审计
+    │   └── references/               # quickstart, site-schema, landing, template-sdk, client-integration, declarative-routes, views, db-permissions, release, platform-workflows
+    ├── klozon-growth/                   # 内容、发布、SEO、拓客线索、订单、分析与财务审计
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
     │   └── references/               # content-write, publishing, seo, ai-retrieval, support-api, orders, analytics, audit
-    ├── klozon-builder/               # 模板 SDK、多端集成、声明式路由、SQL 视图、DB 迁移与发版
-    │   ├── SKILL.md
-    │   ├── agents/openai.yaml
-    │   └── references/               # template-sdk, client-integration, declarative-routes, views, db-permissions, release
-    └── klozon-admin/                 # Agent 治理、RBAC 权限、团队调度与 MCP 集成
+    └── klozon-orchestrator/                  # Agent 团队角色、RBAC 治理、Token 与 MCP 集成
         ├── SKILL.md
         ├── agents/openai.yaml
         └── references/               # governance, agent-team-roles, mcp
