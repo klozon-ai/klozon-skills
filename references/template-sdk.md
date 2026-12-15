@@ -2,7 +2,131 @@
 
 ## Data Access and Capabilities
 
-The core package provides `list`, `get`, `singleton`, `search`, `intake`, `view`, `route`, `getAiContext`, `mediaUrl`, `buildJsonLd`, `buildProductJsonLd`, `buildArticleJsonLd`, `buildSitemapXml`, and `buildLlmsTxt`. Reuse these interfaces instead of duplicating data-access logic in adapters.
+The core package provides `createKlozonClient`, `list`, `get`, `singleton`, `search`, `intake`, `view`, `route`, `getAiContext`, `mediaUrl`, `resolveMediaUrl`, `buildJsonLd`, `buildProductJsonLd`, `buildArticleJsonLd`, `buildSitemapXml`, and `buildLlmsTxt`. Reuse these interfaces instead of duplicating data-access logic in adapters.
+
+### Client Initialization
+
+```ts
+import { createKlozonClient } from "@klozon/core";
+
+const client = createKlozonClient({
+  baseUrl: process.env.KLOZON_BASE_URL!, // API base URL
+  site: process.env.KLOZON_SITE,         // optional default site key
+  mediaBaseUrl: process.env.PUBLIC_MEDIA_BASE_URL, // optional CDN/media origin
+  timeoutMs: 8000,                       // optional request timeout
+  headers: {},                           // optional default headers
+});
+```
+
+Every client method shares one pipeline: `timeoutMs`, `headers`, `requestInitFactory`, `onError`, in-flight deduplication for reads, and `fallback` degradation.
+
+- When `fallback` is passed in per-call options and the request fails, the call resolves with `fallback` as `data` and `degraded: true` instead of throwing.
+- Without `fallback`, failures throw `KlozonClientError` (`error.code`, `error.status`). Use `isRouteError(error, code?)` to match declarative route error codes (`ROUTE_NOT_FOUND`, `INVALID_ROUTE`, `INVALID_QUERY`, `UNAUTHORIZED`, `FORBIDDEN`, `FEATURE_DISABLED`, `ENGINE_TOO_OLD`, `ROUTE_TIMEOUT`).
+
+### Core Content, Search, Intake, and Media Calls
+
+```ts
+// 1. Paginated list (fields accepts field array or "@card" / "@detail" preset)
+const listRes = await client.list("article", {
+  fields: "@card",
+  include: ["category"],
+  filter: { featured: true },
+  sort: "-published_at",
+  page: 1,
+  pageSize: 12,
+  fallback: [],
+});
+// listRes.data -> items[], listRes.meta?.pagination -> { page, pageSize, total, pageCount }
+
+// 2. Single record by slug (detail endpoints only accept site, fields, include)
+const detailRes = await client.get("article", "hello-klozon", {
+  fields: "@detail",
+  include: ["category"],
+  fallback: null,
+});
+// detailRes.data -> record | null
+
+// 3. Singleton record (e.g. site_config)
+const configRes = await client.singleton("site_config", {
+  fallback: null,
+});
+
+// 4. Full-text search across types
+const searchRes = await client.search("wireless", {
+  types: ["product", "article"],
+  page: 1,
+  pageSize: 10,
+});
+
+// 5. Public intake submission (leads, inquiries, forms)
+const intakeRes = await client.intake("lead", {
+  name: "Alice",
+  email: "alice@example.com",
+  message: "Request a quote",
+});
+
+// 6. Media URL resolution
+const imageUrl = client.mediaUrl(detailRes.data?.coverImage);
+// Or standalone without a client instance:
+// import { resolveMediaUrl } from "@klozon/core";
+// resolveMediaUrl(key, mediaBaseUrl);
+```
+
+### SEO and GEO Helpers
+
+```ts
+import {
+  buildJsonLd,
+  buildProductJsonLd,
+  buildArticleJsonLd,
+  buildSitemapXml,
+  buildLlmsTxt,
+} from "@klozon/core";
+
+const productLd = buildProductJsonLd(product, {
+  siteUrl: "https://example.com",
+  mediaBaseUrl: "https://cdn.example.com",
+  url: `https://example.com/products/${product.slug}`,
+});
+
+const articleLd = buildArticleJsonLd(article, {
+  siteUrl: "https://example.com",
+  mediaBaseUrl: "https://cdn.example.com",
+  url: `https://example.com/articles/${article.slug}`,
+});
+
+// Generic JSON-LD ("Product" | "Article" | "WebSite" | "Organization")
+const orgLd = buildJsonLd({
+  kind: "Organization",
+  siteUrl: "https://example.com",
+  mediaBaseUrl: "https://cdn.example.com",
+  data: siteConfig,
+});
+
+const sitemapXml = buildSitemapXml(
+  [{ loc: "/products/p1", lastmod: "2026-01-01", changefreq: "weekly", priority: 0.8 }],
+  "https://example.com",
+);
+
+const llmsTxt = buildLlmsTxt({
+  siteUrl: "https://example.com",
+  siteConfig,
+  sections: [
+    { heading: "Products", items: [{ title: "Item A", url: "/products/a", summary: "..." }] },
+  ],
+});
+```
+
+### Framework Adapters
+
+Use the matching adapter when building templates for a supported framework instead of reimplementing caching or `fetch` wiring:
+
+- **`@klozon/astro`**: `klozon({ baseUrl, site, mediaBaseUrl })` Astro integration and `createAstroKlozonClient(config)`.
+- **`@klozon/next`**: `createNextKlozonClient({ ...config, revalidate, tags, tagPrefix })` (auto-derives `next.tags` / `next.revalidate` on `GET` and forces `cache: "no-store"` on writes) and `buildNextMetadata({ title, description, canonical, ogImage })`.
+- **`@klozon/nuxt`**: `createNuxtKlozonClient(config)`, `createKlozonNuxtComposables(client)` (`useKlozonList`, `useKlozonGet`, `useKlozonSingleton`, `useKlozonRoute`), and `buildNitroCacheOptions({ maxAge, swr, group, name })`.
+- **`@klozon/svelte`**: `fromSvelteLoadEvent(event, config)` (forwards SvelteKit `event.fetch`) and `createSvelteKlozonClient(config, eventFetch)`.
+
+### HTTP Endpoints and Fallback Rule
 
 ```http
 GET /api/v1/singletons/site_config?site=<site>
@@ -57,6 +181,16 @@ Run `klz routes export --ts --module @klozon/core` (from the site workspace) to 
 ## AI Context
 
 `getAiContext()` returns `meta.mode` exactly as the server reports it — `"fts"` or `"hybrid"` — without rewriting it. Callers do not need to branch on the mode; see [ai-retrieval.md](ai-retrieval.md).
+
+```ts
+const aiRes = await client.getAiContext({
+  query: "warranty policy",
+  types: ["article", "faq"],
+  limit: 5,
+  maxChars: 2000,
+});
+// aiRes.data.contextText, aiRes.data.sources, aiRes.data.meta.mode
+```
 
 ## Manifest and Validation
 
