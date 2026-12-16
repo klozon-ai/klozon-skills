@@ -79,17 +79,22 @@ Keep configuration cleanly separated between `klozon.yaml` and `.env`:
 ```bash
 # Start both the local API and frontend dev server by default;
 # prints Site, Database, API URL, and Web URL.
+# In a standalone template directory (template.yaml, no klozon.yaml), runs frontend-only
+# and defaults to the astro directory when present; use --dir to target another framework/directory.
 klz dev
+klz dev --dir ./nextjs                 # target a specific framework or workspace directory
 klz dev --no-api                       # frontend only (uses KLOZON_BASE_URL from env/.env)
 klz dev --api-url https://api.site.com # frontend only against an explicit external API
 klz dev --no-web                       # local API only without starting the frontend
 
-# Build production static artifacts into <workspace>/dist (supports -e <env>, --api-url, --no-api).
+# Build production static artifacts into <workspace>/dist (supports --dir, -e <env>, --api-url, --no-api).
 klz build
+klz build --dir ./nextjs
 klz build -e prod
 
-# Preview the built <workspace>/dist output locally before release:
+# Preview the built <workspace>/dist output or a project/framework directory locally before release:
 klz preview
+klz preview --dir ./nextjs             # project/framework directory (or --dir ./static-dist for static HTML)
 klz preview -e prod
 klz preview --no-api   # static preview only without starting local API
 

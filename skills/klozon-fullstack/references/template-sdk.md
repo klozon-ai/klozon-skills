@@ -215,9 +215,13 @@ klz template style apply --dir ./my-brand --style default --accent #2563eb --out
 # 3. Validate template.yaml, styles/*.yaml, referenced templates, and template.manifest.json
 klz template check --dir ./my-brand --format json
 
-# 4. Preview framework templates (package.json) or pure static directories (index.html, no DB/token required)
+# 4. Develop, build, and preview standalone templates (template.yaml, no klozon.yaml/DB/KLZ_TOKEN required)
+# Without --dir, defaults to the astro directory when declared (else first existing framework).
+klz dev
+klz dev --dir ./nextjs                 # switch to another framework directory (e.g. nextjs)
+klz build --dir ./nextjs
+klz preview --dir ./nextjs             # preview a framework directory (or --dir ./static-dist for static HTML)
 klz template preview ./my-brand --no-api
-klz preview --dir ./static-dist
 ```
 
 Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), both `template.manifest.json` copies, and the curated `starters.json` entry. The curated `source` stays the version-pinned npm identifier (`npm:@klozon-ai/starter-corporate-standard@<version>`), written even before that version resolves on npm; whichever channel serves the bytes, the digest is the same, so switching from a transitional HTTPS artifact to npm never changes what a client verifies. `pnpm --dir registry test` fails on any version or digest drift.
