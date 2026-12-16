@@ -194,7 +194,31 @@ const aiRes = await client.getAiContext({
 
 ## Manifest and Validation
 
-Maintain `template.yaml`, `template.manifest.json`, the complete framework implementation, industry schemas/presets/views, styles, and engine/SDK/capabilities metadata in the independently versioned Starter package (`klozon-ai/klozon-starter`). `klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-releases`, or Other by npm package/HTTPS tarball — and locked by sha256. Use `--starter-dir` for local validation and `klz starter list` to inspect curated entries and Other; there is no built-in entry.
+Two companion repositories separate industry starters from the minimal AI base template:
+- **`klozon-ai/klozon-templates`**: Industry templates organized by morphology (`web/`, `app/`, `miniprogram/`), published to `klozon-releases` (`starters.json`) or npm and locked by sha256.
+- **`klozon-ai/klozon-starter`**: Minimal `npx`-capable AI base dev template (Astro + React + Tailwind + Lucide + ZH/EN i18n + SEO/GEO baseline) for AI-driven custom sites and bootstrapping new templates.
+
+`klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-releases`, or Other by npm package/HTTPS tarball — and locked by sha256. Use `--starter-dir` for local validation and `klz template list` to inspect published industry templates; there is no built-in entry.
+
+## Template Authoring Workflow (`klz starter` & `klz template`)
+
+Use `klz starter` and `klz template` strictly for developing standalone templates (they never create or mutate `.klozon/` or `klozon.db`):
+
+```bash
+# 1. Bootstrap a standalone starter from klozon-starter (or --from / --from-dir)
+klz starter init my-brand --out ./my-brand
+
+# 2. Preview or apply style tokens from styles/*.yaml (optional --accent #hex, --out <css>)
+klz template style preview --dir ./my-brand --style default --accent #2563eb
+klz template style apply --dir ./my-brand --style default --accent #2563eb --out ./my-brand/astro/src/styles/tokens.css
+
+# 3. Validate template.yaml, styles/*.yaml, referenced templates, and template.manifest.json
+klz template check --dir ./my-brand --format json
+
+# 4. Preview framework templates (package.json) or pure static directories (index.html, no DB/token required)
+klz template preview ./my-brand --no-api
+klz preview --dir ./static-dist
+```
 
 Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), both `template.manifest.json` copies, and the curated `starters.json` entry. The curated `source` stays the version-pinned npm identifier (`npm:@klozon-ai/starter-corporate-standard@<version>`), written even before that version resolves on npm; whichever channel serves the bytes, the digest is the same, so switching from a transitional HTTPS artifact to npm never changes what a client verifies. `pnpm --dir registry test` fails on any version or digest drift.
 

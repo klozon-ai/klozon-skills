@@ -5,7 +5,7 @@ Goal: a running site in ~8 tool calls. `@klozon-ai/core` and `@klozon-ai/astro` 
 ## 1. Preflight (one call)
 
 ```bash
-klz version && klz starter list --format json
+klz version && klz template list --format json
 ```
 
 If `klz` is missing, install it per [quickstart.md](quickstart.md). If the catalog returns an HTTP error, see [troubleshooting.md](troubleshooting.md).
@@ -18,6 +18,8 @@ Ask a single question covering only what you cannot infer: site name, purpose/in
 
 ```bash
 klz init <site> --template curated:<id> --style <style> --root-dir <root> --all --non-interactive --git=false --format json
+# Or for an AI-customized site starting from klozon-starter:
+# klz init <site> --starter --root-dir <root> --all --non-interactive --git=false --format json
 cd <root>/sites/<site>
 ```
 

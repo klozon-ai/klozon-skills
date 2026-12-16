@@ -28,13 +28,14 @@ Follow [new-site.md](new-site.md) (the fast path). Failures: [troubleshooting.md
 
 ```bash
 # Other init sources. Curated listing needs network; there is no built-in fallback.
-klz starter list
+klz template list
 klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
+klz init my-site --starter --root-dir ./klozon-root --format json
 klz init my-site --template community-starter@^1.2.0 --root-dir ./klozon-root --format json
 
-# Restricted networks: point at a reachable catalog. `starter list` takes --catalog;
+# Restricted networks: point at a reachable catalog. `template list` takes --catalog;
 # `klz init` reads the same value from KLZ_STARTER_CATALOG (it has no --catalog flag).
-klz starter list --catalog https://example.com/starters.json
+klz template list --catalog https://example.com/templates.json
 KLZ_STARTER_CATALOG=https://example.com/starters.json klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
 # Windows (PowerShell):
 # $env:KLZ_STARTER_CATALOG="https://example.com/starters.json"; klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
@@ -91,4 +92,8 @@ klz build -e prod
 klz preview
 klz preview -e prod
 klz preview --no-api   # static preview only without starting local API
+
+# Export default runtime config.yaml (mirrors, ports, timeouts) and load via KLZ_CONFIG:
+klz config export --out ./config.yaml
+KLZ_CONFIG=./config.yaml klz config show
 ```
