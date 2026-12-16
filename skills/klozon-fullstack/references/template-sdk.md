@@ -242,7 +242,7 @@ Version every declaration together: `package.json`, `template.yaml` (both the st
 
 ```bash
 klz template check --manifest ./template.manifest.json --format json
-klz init starter-check --starter-dir <package-directory> --root-dir <temporary-root> --git=false --install=false --format json
+klz template init starter-check --starter-dir <package-directory> --root-dir <temporary-root> --git=false --install=false --format json
 ```
 
 Run the template workspace's actual `typecheck`, `test`, and `build` scripts; read `package.json` first instead of assuming all templates share a package name.

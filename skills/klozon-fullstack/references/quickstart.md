@@ -29,25 +29,26 @@ Follow [new-site.md](new-site.md) (the fast path). Failures: [troubleshooting.md
 ```bash
 # Other init sources. Curated listing needs network; there is no built-in fallback.
 klz template list
-klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
-klz init my-site --starter --root-dir ./klozon-root --format json
-klz init my-site --template community-starter@^1.2.0 --root-dir ./klozon-root --format json
+klz template init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
+# Custom AI starter (frontend-first, then `klz starter setup` in-place for backend):
+klz starter init my-site --out ./my-site/template --format json
+klz template init my-site --template community-starter@^1.2.0 --root-dir ./klozon-root --format json
 
 # Restricted networks: point at a reachable catalog. `template list` takes --catalog;
-# `klz init` reads the same value from KLZ_STARTER_CATALOG (it has no --catalog flag).
+# `klz template init` reads the same value from KLZ_STARTER_CATALOG (it has no --catalog flag).
 klz template list --catalog https://example.com/templates.json
-KLZ_STARTER_CATALOG=https://example.com/starters.json klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
+KLZ_STARTER_CATALOG=https://example.com/starters.json klz template init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
 # Windows (PowerShell):
-# $env:KLZ_STARTER_CATALOG="https://example.com/starters.json"; klz init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
+# $env:KLZ_STARTER_CATALOG="https://example.com/starters.json"; klz template init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
 
 # Exact verified cache only; no network request is permitted.
-klz init my-site --template https://example.com/starter-1.2.3.tgz --starter-version 1.2.3 --integrity sha256-... --offline --root-dir ./klozon-root --format json
+klz template init my-site --template https://example.com/starter-1.2.3.tgz --starter-version 1.2.3 --integrity sha256-... --offline --root-dir ./klozon-root --format json
 
 # Local package development, with the same manifest and compatibility checks.
-klz init my-site --starter-dir ../starter-package --root-dir ./klozon-root --format json
+klz template init my-site --starter-dir ../starter-package --root-dir ./klozon-root --format json
 
 # No frontend, no registry access, and no Node.js requirement.
-klz init my-site --template none --root-dir ./klozon-root --git=false --format json
+klz template init my-site --template none --root-dir ./klozon-root --git=false --format json
 ```
 
 For an existing generated site, upgrade its frontend with `klz site upgrade-template --to <exact-version>`. Do not modify the lock manually or overwrite `template/` directly. See [site-schema.md](site-schema.md).
@@ -74,7 +75,7 @@ Keep configuration cleanly separated between `klozon.yaml` and `.env`:
 
 - **`klozon.yaml` (committed)**: site name (`site`), dev ports (`dev.host`, `dev.apiPort`, `dev.webPort`), public URLs (`public.siteURL`, `public.mediaBaseURL`), and default locale (`public.defaultLocale`). `klz dev` and `klz build` automatically inject these into frontend env (`KLOZON_SITE`, `KLOZON_BASE_URL`, `PUBLIC_SITE_URL`, `KLOZON_DEFAULT_LOCALE`, `PUBLIC_DEFAULT_LOCALE`, etc.).
 - **`.env` / `.env.<env>` (untracked)**: database connection (`KLZ_DB_DRIVER`, `KLZ_DB`, defaulting to local SQLite `./data/<site>.db`), secrets (`KLZ_TOKEN`), infrastructure credentials (Redis, S3/R2, Embedding), and per-environment overrides selected via `-e <env>` (or `KLZ_ENV`). Do not duplicate local ports, `site`, or `KLOZON_BASE_URL` in `.env`.
-- **Strict security locking (`--strict` / `KLZ_STRICT=true`)**: read only from CLI flag or process environment (never from `.env`); locks contract directories, blocks `klz init`, and enforces `db:migrate:local:production`.
+- **Strict security locking (`--strict` / `KLZ_STRICT=true`)**: read only from CLI flag or process environment (never from `.env`); locks contract directories, blocks `klz template init`, and enforces `db:migrate:local:production`.
 
 ```bash
 # Start both the local API and frontend dev server by default;

@@ -4,10 +4,10 @@ Run commands from the standalone site workspace root using `klz` from `PATH`; us
 
 ## Initialization
 
-For a new site, first run `klz init <site> --root-dir <root> --format json`. It creates the complete workspace, initializes the database, and applies the Starter's preset. Do not run `db migrate` or `site init` again as a default follow-up. The legacy `klz init --dir` form only copies contracts and is deprecated; do not use it for new sites.
+For a new site, first run `klz template init <site> --root-dir <root> --format json` (or `klz starter init` + `klz starter setup`). It creates the complete workspace, initializes the database, and applies the Starter's preset. Do not run `db migrate` or `site init` again as a default follow-up.
 
 ```bash
-klz init <site> --root-dir <root> --format json
+klz template init <site> --root-dir <root> --format json
 ```
 
 Inspect the generated `site_config`, including `siteType`, `capabilities`, navigation, and default Agents. Select `corporate-showcase`, `commerce-store`, or `member-portal` only when the Starter/preset combination supports the actual requirement; never enable extra capabilities just to bypass authorization.
