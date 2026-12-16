@@ -202,7 +202,7 @@ Two companion repositories separate industry starters from the minimal AI base t
 
 ## Template Authoring Workflow (`klz starter` & `klz template`)
 
-Use `klz starter` and `klz template` strictly for developing standalone templates (they never create or mutate `.klozon/` or `klozon.db`):
+Use `klz starter` and `klz template` for developing standalone templates, and `klz starter setup` when ready to upgrade a starter project in-place into a full server-backed workspace:
 
 ```bash
 # 1. Bootstrap a standalone starter from klozon-starter (or --from / --from-dir)
@@ -222,6 +222,13 @@ klz dev --dir ./nextjs                 # switch to another framework directory (
 klz build --dir ./nextjs
 klz preview --dir ./nextjs             # preview a framework directory (or --dir ./static-dist for static HTML)
 klz template preview ./my-brand --no-api
+
+# 5. Upgrade the existing starter project in-place with Klozon server-side capabilities
+# (preserves ./template and user files; creates klozon.yaml pointing to ./template/<framework>,
+# schemas/, presets/, SQLite DB, and .env admin token)
+cd ./my-brand
+klz starter setup --format json
+klz dev
 ```
 
 Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), both `template.manifest.json` copies, and the curated `templates.json` entry. Curated entries in `templates.json` normally pin an HTTPS `.tgz` URL with a `sha256-...` digest (for example `https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/corporate-standard-<version>.tgz`); version-pinned `npm:` identifiers (such as `npm:@klozon-ai/starter@<version>`) are also accepted by the resolver, while `@latest` (e.g. `@klozon-ai/starter@latest`) resolves dynamically to an exact version and sha256 digest. `pnpm --dir registry test` fails on any version or digest drift.

@@ -21,6 +21,10 @@ klz init <site> --template curated:<id> --style <style> --root-dir <root> --all 
 # Or for an AI-customized site starting from klozon-starter:
 # klz init <site> --starter --root-dir <root> --all --non-interactive --git=false --format json
 cd <root>/sites/<site>
+
+# If already inside a standalone starter project (./template/template.yaml, no klozon.yaml),
+# upgrade it in-place with server-side capabilities instead of running klz init:
+# klz starter setup --format json
 ```
 
 `--all` and `--install` default to true for local SQLite workspaces, so `klz init` bootstraps the admin token into `.env`, installs frontend dependencies, migrates the DB, and applies the preset/industry schemas. Do **not** repeat `db migrate`, `site init`, or `pnpm install`. Omit `--industry` unless the catalog says a pack is compatible. Keep `<root>` outside the Klozon source repository so its `AGENTS.md` is not loaded.
