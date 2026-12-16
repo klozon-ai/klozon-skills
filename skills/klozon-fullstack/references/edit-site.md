@@ -14,13 +14,22 @@ Start from the cheapest layer that satisfies the request. Do not read the whole 
 | New field shown on the page | `schemas/*.yaml` → export types → template | `klz schema export --ts ...`, then typecheck |
 | Ranking / join / aggregate | `views/*.sql` | see [views.md](views.md) |
 | Write endpoint (form, refund, state change) | `routes/*.yaml` + `sql/*.sql` | see [declarative-routes.md](declarative-routes.md) |
+| New page/feature on an AI starter site | Compose from `template/DESIGN.md` patterns | read `DESIGN.md` first, then edit only the new files |
+
+## Style consistency (AI starter sites)
+
+When `template/DESIGN.md` exists, the site was built style-first ([new-site.md](new-site.md) Path B). Read it before any page or feature work, and keep every change inside its contract:
+
+- Use only the tokens in `tokens.css` / `global.css` (CSS variables or Tailwind theme). No hard-coded hex colors, px font sizes, or ad-hoc shadows or radii.
+- Build new UI from the listed section patterns and primitives. If a new primitive is truly needed, add it once and record it in `DESIGN.md`.
+- To change the whole look, re-run `klz template style apply --out .../styles/tokens.css` (never target `global.css` directly, as `style apply` overwrites the whole file) and update `DESIGN.md`. Do not restyle pages one by one.
 
 ## Rules to save tokens
 
 - Start unfamiliar workspaces with one `klz site describe --format json` call to get `siteConfig`, schema summaries, `routes`, `editMap`, and `generated` files to skip.
 - **Never** read or grep files listed in `template.generated` or large generated components in `template/src/components/` (over ~20KB, e.g. hero rigs, `*-body.txt`, `i18n.ts`). Open only the single file mapped to the target route.
 - Fetch one record, not full lists: `content get --slug <slug>`; when listing, always project fields: `klz content list --type <t> --fields slug,title,status --limit 10 --format json`.
-- Batch multi-record or multi-type edits with `klz content apply --dir ./.drafts --dry-run` then `klz content apply --dir ./.drafts`.
+- Batch multi-record or multi-type edits with `klz content apply --dir ./.drafts --dry-run` then `klz content apply --dir ./.drafts`. Put independent commands in one call.
 - Content edits take effect without a rebuild in `klz dev`; run `klz check` only after touching `template/`, `routes/`, or `schemas/`.
 - Copy or visual tweaks never need `schema show`, `template check`, or `db migrate`.
 

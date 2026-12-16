@@ -1,71 +1,127 @@
 # Create a New Site (Fast Path)
 
-Goal: a running site in ~8 tool calls. `@klozon-ai/core` and `@klozon-ai/astro` are public on npm, so a plain `pnpm install` works — never vendor or pack SDK tarballs.
+Goal: a local site running the user's real content in **≤5 minutes** (Path A) or **~8–12 minutes** with a locked custom design system (Path B). `@klozon-ai/*` packages are public on npm: never vendor or pack SDK tarballs.
 
-## 1. Preflight (one call)
+## Speed Rules (both paths)
+
+- **Batch independent commands into one tool call**; every extra LLM round-trip costs 5–15s.
+- **Do not ask when materials already answer it.** Infer site name, industry, brand color, and contact info from the user's materials. Ask once, in a single message, only for what is truly missing.
+- **Facts come only from the materials.** Never invent prices, certifications, cases, or contact data. Omit unknown optional fields instead of writing placeholders.
+- **Overlap slow work with LLM work.** Pass `--install=false` where helpful and run `pnpm install` (and later `klz dev`) in the background while you generate schemas, pages, or content.
+- **Write all content in one pass.** Put one `.drafts/<type>.json` per type and run one `klz content apply`. Upsert is idempotent, so skip `--dry-run` on a fresh local site: fix any reported errors and re-run.
+- **Drafts preview directly in `klz dev`.** Both pure-frontend and API-backed sites preview drafts via `klz dev` — do **not** ask the user to `--publish` just to preview.
+- **Verify at the smallest level.** Content-only changes need no `klz check`.
+
+## 1. Preflight + Path Choice (one call)
 
 ```bash
 klz version && klz template list --format json
 ```
 
-If `klz` is missing, install it per [quickstart.md](quickstart.md). If the catalog returns an HTTP error, see [troubleshooting.md](troubleshooting.md).
+Requires `klz >= v0.1.17` for `klz template init`. If `klz` is missing or older, install/upgrade per [quickstart.md](quickstart.md). For catalog HTTP errors, see [troubleshooting.md](troubleshooting.md).
 
-## 2. Ask the user once
+| Path | Choose when | Style control |
+| --- | --- | --- |
+| **A — Industry template** | A catalog entry matches the industry and the user accepts its layout | Pick a catalog `styles` entry plus `--accent-color`. Overall layout stays fixed. |
+| **B — AI starter** | The user wants a distinctive brand look, no template fits, or the site will keep growing with new features | Lock the design system first. Every later page and feature inherits it. |
 
-Ask a single question covering only what you cannot infer: site name, purpose/industry, and (optionally) style. Pick the Starter yourself from the live catalog by matching the purpose to the Starter `id`/description; use the catalog `default` when unsure. Pick a `--style` from that Starter's `styles`. Do not ask about framework, database, industry, or directory — use defaults.
+If the user did not state a preference: use A when a template matches and speed matters most; use B when the user stresses custom brand style or future extensibility.
 
-## 3. Create Workspace (choose one path)
+## 2. Prepare Materials (in parallel with init)
 
-### Path A — Industry Template (`klz template`)
+While init/install runs, extract the user's materials into a fact sheet: brand name, slogan, accent color (hex from logo or brand guide), services/products, cases, team, FAQ, and contact details. List any local image files/URLs for a single `klz media batch` upload.
 
-Use when an entry in `klz template list --format json` matches the user's industry:
+---
 
-```bash
-klz template init <site> --template curated:<id> --style <style> --root-dir <root> --all --non-interactive --git=false --format json
-cd <root>/sites/<site>
-```
+## Path A — Industry Template (~6 tool calls)
 
-`--all` and `--install` default to true for local SQLite workspaces, so `klz template init` bootstraps the admin token into `.env`, installs frontend dependencies, migrates the DB, and applies the preset/industry schemas. Do **not** repeat `db migrate`, `site init`, or `pnpm install`. Omit `--industry` unless the catalog says a pack is compatible. Keep `<root>` outside the Klozon source repository so its `AGENTS.md` is not loaded.
-
-### Path B — Custom AI Site (`klz starter`)
-
-Use when no curated template fits, or when building a custom frontend first:
+### A1. Init (one call)
 
 ```bash
-# 1. Bootstrap standalone starter into <dir>/template/ (no npx needed)
-klz starter init <site> --out <dir>/template --format json
-cd <dir>
-
-# 2. (Optional) Customize template/astro frontend & schemas, then add backend in-place:
-klz starter setup --format json
+klz template init <site> --template curated:<id> --style <style> --accent-color <#hex> --with-examples --root-dir <root> --all --non-interactive --git=false --format json
 ```
 
-If already inside a standalone starter project (`./template/template.yaml` present, no `klozon.yaml`), skip `klz starter init` and run `klz starter setup --format json` directly (or pass `--template-dir .` if `template.yaml` is at the current root).
+- `--all` and `--install` default to true for local SQLite. This one call writes the admin token to `.env`, installs dependencies, migrates the DB, and applies the preset/industry schemas. Do **not** repeat `db migrate`, `site init`, or `pnpm install`.
+- `--with-examples` seeds every type with valid records so you patch them instead of writing from scratch.
+- Omit `--industry` unless the catalog marks a pack as compatible. Keep `<root>` outside the Klozon source repository.
 
-## 4. Learn the site (one call)
+### A2. Learn + Media + Preview (from `<root>/sites/<site>`)
 
 ```bash
 klz site describe --format json
+klz media batch --file ./.drafts/media.json --webp --format json   # only when the user supplied images
 ```
 
-This single call returns `siteConfig` (including `capabilities`), compact summaries of all schemas, content counts, and the template's `routes` / `editMap` / `generated` list. Call `klz schema show --type <t>` only when you need detailed constraints for a specific type.
+Start `klz dev` in the background now so the preview is ready when content lands. `site describe` returns `siteConfig`, schema summaries, content counts, `routes`, `editMap`, and the `generated` list. Call `klz schema show --type <t>` only when a field constraint is unclear.
 
-## 5. Write content in bulk (upsert)
+`media.json` is a JSON array of `{id, file|url, filename?}`. Map each returned `key` into the media fields of the drafts.
 
-Put one JSON file per type in `./.drafts/` (named `<type>.json`, object or array), then apply across all types at once:
+### A3. Write Content (one call)
+
+Write `.drafts/<type>.json` for every type the template renders (`site_config`, `home`, and collections). Reuse example slugs to overwrite demo content. Archive any example record you have no facts to replace with `klz content set-status --type <t> --slug <s> --to archived --format json`, chaining those commands into the same call:
 
 ```bash
-klz content apply --dir ./.drafts --dry-run --format json
 klz content apply --dir ./.drafts --format json
 ```
 
-`content apply` validates and upserts (creates missing slugs, merges patches into existing ones such as `site_config` or `home`). Add `--publish` only after the user approves publishing. Prefer `--with-examples` at init and patch over writing every record from scratch.
+### A4. Report
 
-## 6. Verify once
+Content-only changes need no `klz check` or rebuild. Report the Site, API URL, and Web URL from `klz dev`.
+
+---
+
+## Path B — AI Starter (Style-First)
+
+The value of this path is a **design system locked before any page is written**, so later pages and features stay visually consistent.
+
+### B1. Init + Workspace Setup + Background Install
 
 ```bash
-klz check --format json
-klz dev
+klz starter init <site> --out <dir>/template --format json
+cd <dir>
+klz starter setup --install=false --git=false --format json
 ```
 
-`klz check` runs `schema export --ts`, `template check`, `route check`, `typecheck`, and `build` in one call with compact output. Report only the Site, API URL, and Web URL from `klz dev`.
+- `klz starter setup` runs in <100ms when `--install=false` and creates the standard workspace layout in place (`klozon.yaml`, `.env`, `./schemas/`, `./presets/`, `./views/`, `./data/`, `./media/`). Do **not** repeat `db migrate` or `site init`.
+- Start `pnpm install` inside `<dir>/template/astro` as a background process right away so it overlaps with design and schema work.
+- If the user explicitly wants a **pure frontend site** without a backend API, skip `klz starter setup` (edit `template/astro/src/mock-data.json` and run `klz dev` directly; you can run `klz starter setup` in-place later whenever backend capabilities are needed).
+- If already inside a standalone starter (`./template/template.yaml` present, no `klozon.yaml`), skip `klz starter init` (pass `--template-dir .` to `klz starter setup` if `template.yaml` is at the current root).
+
+### B2. Lock the Design System (before any page work)
+
+Generate the base CSS variables into a **separate** `tokens.css` file — never pass `global.css` to `--out`, because `style apply` overwrites the entire target file and would strip `@import "tailwindcss"` and `.dark` rules:
+
+```bash
+klz template style apply --dir <dir>/template --style <style> --accent <#hex> --out <dir>/template/astro/src/styles/tokens.css
+```
+
+Import `./tokens.css` in `template/astro/src/styles/global.css` (and adjust `.dark` tokens there if needed). Then write `<dir>/template/DESIGN.md` (≤40 lines) as the contract every later edit reads first:
+
+- **Identity**: style name, accent hex, tone (e.g. "industrial, calm, high-contrast").
+- **Tokens**: the color, font, radius, spacing, and shadow CSS variables from `tokens.css` / `global.css`. Components use **only** these (via CSS variables or Tailwind theme) — never hard-code hex colors, px font sizes, or ad-hoc shadows.
+- **Section patterns**: reusable sections (hero, feature grid, case cards, CTA band, FAQ, contact) and their component files.
+- **Component inventory**: UI primitives (button, card, badge, section header). Compose new pages from these; add a primitive only when none fits, and record it here.
+
+### B3. Schemas + Pages + Content (only what the materials need)
+
+- Add or edit content models directly in `./schemas/*.yaml` (single source of truth in a set-up workspace; no DB DDL migration needed for new content types). Export TS types with:
+  ```bash
+  klz schema export --ts --module @klozon-ai/core --out ./template/astro/src/klozon-types.ts --format json
+  ```
+- Update `template/astro/src/lib/klozon.ts` to read your content types via `@klozon-ai/core` (see [template-sdk.md](template-sdk.md)) instead of hard-coding copy, so future text edits remain content-only.
+- Build pages by composing the section patterns from `DESIGN.md`. Keep the page count minimal: home + one page per real business section in the materials.
+- Upload user images and apply all content in one call:
+  ```bash
+  klz media batch --file ./.drafts/media.json --webp --format json   # only when the user supplied images
+  klz content apply --dir ./.drafts --format json
+  ```
+
+### B4. Verify + Report
+
+Wait for the background `pnpm install` to finish, then run fast verification and start preview:
+
+```bash
+klz check --skip-build --format json
+```
+
+Start `klz dev` in the background (run full `klz check` with build before release). Report the Site, API URL, and Web URL.
