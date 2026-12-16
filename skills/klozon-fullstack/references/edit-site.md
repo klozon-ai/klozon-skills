@@ -9,7 +9,7 @@ Start from the cheapest layer that satisfies the request. Do not read the whole 
 | Copy, prices, FAQ, nav, SEO text, hero text | Content (database) | `klz content get` → patch JSON → `content update --dry-run` → `content update` |
 | Brand name, logo, header/footer nav, locale | `site_config` record | same as above, `--type site_config --slug site-config` |
 | Colors, fonts, radius, dark/light | `template/src/styles/tokens.css` (then `global.css`) | edit; no schema or type changes |
-| Whole visual preset | Starter style | `klz site upgrade-starter` / re-init with another `--style` only if the user accepts template replacement |
+| Whole visual preset | Starter style | `klz site upgrade-template` / re-init with another `--style` only if the user accepts template replacement |
 | New/changed section layout | The one page/component named in `template/README.md` route table | edit that file only |
 | New field shown on the page | `schemas/*.yaml` → export types → template | `klz schema export --ts ...`, then typecheck |
 | Ranking / join / aggregate | `views/*.sql` | see [views.md](views.md) |

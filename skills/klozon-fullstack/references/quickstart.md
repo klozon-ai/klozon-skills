@@ -50,7 +50,7 @@ klz init my-site --starter-dir ../starter-package --root-dir ./klozon-root --for
 klz init my-site --template none --root-dir ./klozon-root --git=false --format json
 ```
 
-For an existing generated site, upgrade its frontend with `klz site upgrade-starter --to <exact-version>`. Do not modify the lock manually or overwrite `template/` directly. See [site-schema.md](site-schema.md).
+For an existing generated site, upgrade its frontend with `klz site upgrade-template --to <exact-version>`. Do not modify the lock manually or overwrite `template/` directly. See [site-schema.md](site-schema.md).
 
 ## 3. Verify Local Services and MCP
 

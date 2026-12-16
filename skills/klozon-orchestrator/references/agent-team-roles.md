@@ -8,7 +8,7 @@ serve it. Roles are stored in `rbac_roles`; each Agent holds its own Token.
 
 Run `klz version` before relying on any role, permission point, or command that
 may be newer than the installed binary. Check for `orchestrator` / `developer`
-in `klz role list`, `site:starter` on `site upgrade-starter`, and the `goal` /
+in `klz role list`, `site:starter` on `site upgrade-template`, and the `goal` /
 `task` schemas plus `audit_trail` / `task_board` views in the Starter. If the
 binary or Starter does not support them, say plainly that an upgrade is
 required. Do not emulate the missing capability by sharing an `admin` Token,
@@ -32,7 +32,7 @@ existing sites run `klz db migrate` to obtain them; no existing Agent is
 granted either role automatically.
 
 `site init` and `site enable-capability` require `site:manage`;
-`site upgrade-starter` requires only `site:starter`. The two points do not
+`site upgrade-template` requires only `site:starter`. The two points do not
 imply each other. An existing non-`admin` Agent explicitly holding
 `site:manage` must be granted `site:starter` separately before it can upgrade
 a Starter.
@@ -78,7 +78,7 @@ permissions, not by an RBAC point. The developer Agent's CLI surface is:
 ```bash
 klz schema export --ts --out <path>      # schema:write, sync frontend types
 klz template check                       # template:read, validate contract
-klz site upgrade-starter --to <version>  # site:starter, locked template upgrade
+klz site upgrade-template --to <version>  # site:starter, locked template upgrade
 klz db migrate --migrations-dir <dir>    # db:migrate:local, non-production
 ```
 

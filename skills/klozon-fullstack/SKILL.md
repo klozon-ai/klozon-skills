@@ -21,7 +21,7 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 | **Modify an existing site** (copy, style, sections, fields) | [references/edit-site.md](references/edit-site.md) |
 | Init/install/starter-download failures | [references/troubleshooting.md](references/troubleshooting.md) |
 | `klz` install/upgrade, non-default Starter sources, `--offline`, `klz dev/build/preview` | [references/quickstart.md](references/quickstart.md) |
-| Site setup, `klz site init`, `upgrade-starter`, capabilities, `schema import`, TS types | [references/site-schema.md](references/site-schema.md) |
+| Site setup, `klz site init`, `upgrade-template`, capabilities, `schema import`, TS types | [references/site-schema.md](references/site-schema.md) |
 | Single-page campaign/landing pages and conversion CTAs | [references/landing.md](references/landing.md) |
 | `@klozon-ai/core`, framework adapters, `klz template` authoring, or `template.manifest.json` | [references/template-sdk.md](references/template-sdk.md) |
 | Connecting an app, mini-program, external website, or non-Web client | [references/client-integration.md](references/client-integration.md) |

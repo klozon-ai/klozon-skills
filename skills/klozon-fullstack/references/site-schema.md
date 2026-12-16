@@ -29,9 +29,9 @@ Capability and framework names are data, not an engine whitelist: the engine val
 ## Starter Upgrades
 
 ```bash
-klz site upgrade-starter --to <exact-version> --format json
+klz site upgrade-template --to <exact-version> --format json
 # Explicitly permit replacement of locally modified frontend files only.
-klz site upgrade-starter --to <exact-version> --force-template --format json
+klz site upgrade-template --to <exact-version> --force-template --format json
 ```
 
 For a workspace originally locked to a direct HTTPS tarball, also pass `--starter-source <new-tarball-url>` and `--integrity sha256-...`. Use `--offline` only when both installed and target artifacts are already in the verified cache.
