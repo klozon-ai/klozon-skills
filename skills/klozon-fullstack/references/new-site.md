@@ -27,7 +27,11 @@ Requires `klz >= v0.1.17` for `klz template init`. If `klz` is missing or older,
 
 If the user did not state a preference: use A when a template matches and speed matters most; use B when the user stresses custom brand style or future extensibility.
 
-## 2. Prepare Materials (in parallel with init)
+## 2. Target Directory + Materials (in parallel with init)
+
+Choose `<dir>` cleanly without `klozon-root/sites/<site>` nesting:
+- **Empty repo / existing project directory** (empty or only `.git`, `README*`, `.gitignore`, `LICENSE`): `<dir>` is `.` (files live directly in the current directory).
+- **Parent / workspace / drive root** (contains other projects or is a multi-project root): `<dir>` is `./<site>` (one folder for the project).
 
 While init/install runs, extract the user's materials into a fact sheet: brand name, slogan, accent color (hex from logo or brand guide), services/products, cases, team, FAQ, and contact details. List any local image files/URLs for a single `klz media batch` upload.
 
@@ -35,17 +39,21 @@ While init/install runs, extract the user's materials into a fact sheet: brand n
 
 ## Path A — Industry Template (~6 tool calls)
 
-### A1. Init (one call)
+### A1. Init (into `<dir>`)
+
+`klz template init` always nests output under `<root>/sites/<site>`. To keep the workspace flat at `<dir>` (`.` or `./<site>`), initialize into a temporary root and move the contents into `<dir>`:
 
 ```bash
-klz template init <site> --template curated:<id> --style <style> --accent-color <#hex> --with-examples --root-dir <root> --all --non-interactive --git=false --format json
+klz template init <site> --template curated:<id> --style <style> --accent-color <#hex> --with-examples --root-dir <tmp-root> --all --non-interactive --git=false --format json
 ```
+
+Move all files (including dotfiles such as `.env` and `.gitignore`) from `<tmp-root>/sites/<site>/` into `<dir>/`, then delete `<tmp-root>`.
 
 - `--all` and `--install` default to true for local SQLite. This one call writes the admin token to `.env`, installs dependencies, migrates the DB, and applies the preset/industry schemas. Do **not** repeat `db migrate`, `site init`, or `pnpm install`.
 - `--with-examples` seeds every type with valid records so you patch them instead of writing from scratch.
-- Omit `--industry` unless the catalog marks a pack as compatible. Keep `<root>` outside the Klozon source repository.
+- Omit `--industry` unless the catalog marks a pack as compatible. Keep `<dir>` outside the Klozon source repository.
 
-### A2. Learn + Media + Preview (from `<root>/sites/<site>`)
+### A2. Learn + Media + Preview (from `<dir>`)
 
 ```bash
 klz site describe --format json

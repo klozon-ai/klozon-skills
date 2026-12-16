@@ -91,16 +91,16 @@ Each installed role directory must retain its `SKILL.md`, `agents/`, and `refere
 
 ### 3. Ask your Agent to build a site
 
-Open an empty parent directory and send the following requests in order. Equivalent requests in other languages work as well. The CLI creates the actual workspace at `klozon-root/sites/my-site`.
+Open an empty project directory (or a parent workspace directory) and send the following requests in order. Equivalent requests in other languages work as well. If the current directory is empty, the workspace is initialized directly in `.`; if in a parent directory, it is created in `./my-site`.
 
 ```bash
-mkdir my-site-parent
-cd my-site-parent
+mkdir my-site
+cd my-site
 ```
 
 **Initialize the site and database**
 
-> Use the `klozon` Skill to initialize a standalone site under `klozon-root/sites/my-site` with the default `corporate-showcase` Starter. Complete administrator bootstrap and necessary Agent setup without repeating migration or preset initialization already performed by `klz init`, then explain how to start the local preview.
+> Use the `klozon` Skill to initialize a standalone site in the current directory with the default `corporate-showcase` Starter. Complete administrator bootstrap and necessary Agent setup without repeating migration or preset initialization already performed by `klz init`, then explain how to start the local preview.
 
 **What you get:** Site scaffolding and configuration, a migrated database, initial administrator credentials, default Agents, and local preview instructions.
 

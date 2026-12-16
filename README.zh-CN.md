@@ -91,16 +91,16 @@ npx skills add klozon-ai/klozon-skills --skill klozon-growth
 
 ### 3. 让 Agent 开始建站
 
-打开一个空的父目录，按顺序发送以下请求。也可以使用其他语言表达同样的需求。实际工作区由 CLI 创建在 `klozon-root/sites/my-site`。
+打开一个空的站点项目目录（或工作区父目录），按顺序发送以下请求。也可以使用其他语言表达同样的需求。当前目录为空时，直接在当前目录 `.` 初始化；在父目录时，仅创建一层 `./my-site` 项目目录。
 
 ```bash
-mkdir my-site-parent
-cd my-site-parent
+mkdir my-site
+cd my-site
 ```
 
 **初始化站点与数据库**
 
-> 请使用 `klozon` Skill，在 `klozon-root/sites/my-site` 初始化一个使用默认 `corporate-showcase` Starter 的独立站点。完成管理员引导和必要的默认 Agent 配置，不要重复执行 `klz init` 已完成的数据库迁移和 preset 初始化，然后告诉我如何启动本地预览。
+> 请使用 `klozon` Skill，在当前目录初始化一个使用默认 `corporate-showcase` Starter 的独立站点。完成管理员引导和必要的默认 Agent 配置，不要重复执行 `klz init` 已完成的数据库迁移和 preset 初始化，然后告诉我如何启动本地预览。
 
 **你将获得：** 站点脚手架与配置、已迁移的数据库、初始管理员凭证、默认 Agent，以及本地预览方法。
 

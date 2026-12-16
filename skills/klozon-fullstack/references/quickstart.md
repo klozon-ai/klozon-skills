@@ -29,26 +29,27 @@ Follow [new-site.md](new-site.md) (the fast path). Failures: [troubleshooting.md
 ```bash
 # Other init sources. Curated listing needs network; there is no built-in fallback.
 klz template list
-klz template init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
+# Note: `klz template init` nests output under `<root>/sites/<site>`; see new-site.md to flatten into `.` or `./<site>`.
+klz template init my-site --template curated:corporate-standard --root-dir <tmp-root> --format json
 # Custom AI starter (frontend-first, then `klz starter setup` in-place for backend):
 klz starter init my-site --out ./my-site/template --format json
-klz template init my-site --template community-starter@^1.2.0 --root-dir ./klozon-root --format json
+klz template init my-site --template community-starter@^1.2.0 --root-dir <tmp-root> --format json
 
 # Restricted networks: point at a reachable catalog. `template list` takes --catalog;
 # `klz template init` reads the same value from KLZ_STARTER_CATALOG (it has no --catalog flag).
 klz template list --catalog https://example.com/templates.json
-KLZ_STARTER_CATALOG=https://example.com/starters.json klz template init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
+KLZ_STARTER_CATALOG=https://example.com/starters.json klz template init my-site --template curated:corporate-standard --root-dir <tmp-root> --format json
 # Windows (PowerShell):
-# $env:KLZ_STARTER_CATALOG="https://example.com/starters.json"; klz template init my-site --template curated:corporate-standard --root-dir ./klozon-root --format json
+# $env:KLZ_STARTER_CATALOG="https://example.com/starters.json"; klz template init my-site --template curated:corporate-standard --root-dir <tmp-root> --format json
 
 # Exact verified cache only; no network request is permitted.
-klz template init my-site --template https://example.com/starter-1.2.3.tgz --starter-version 1.2.3 --integrity sha256-... --offline --root-dir ./klozon-root --format json
+klz template init my-site --template https://example.com/starter-1.2.3.tgz --starter-version 1.2.3 --integrity sha256-... --offline --root-dir <tmp-root> --format json
 
 # Local package development, with the same manifest and compatibility checks.
-klz template init my-site --starter-dir ../starter-package --root-dir ./klozon-root --format json
+klz template init my-site --starter-dir ../starter-package --root-dir <tmp-root> --format json
 
 # No frontend, no registry access, and no Node.js requirement.
-klz template init my-site --template none --root-dir ./klozon-root --git=false --format json
+klz template init my-site --template none --root-dir <tmp-root> --git=false --format json
 ```
 
 For an existing generated site, upgrade its frontend with `klz site upgrade-template --to <exact-version>`. Do not modify the lock manually or overwrite `template/` directly. See [site-schema.md](site-schema.md).
