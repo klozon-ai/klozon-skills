@@ -195,10 +195,10 @@ const aiRes = await client.getAiContext({
 ## Manifest and Validation
 
 Two companion repositories separate industry starters from the minimal AI base template:
-- **`klozon-ai/klozon-templates`**: Industry templates organized by morphology (`web/`, `app/`, `miniprogram/`), published to `klozon-releases` (`starters.json`) or npm and locked by sha256.
+- **`klozon-ai/klozon-templates`**: Industry templates organized by morphology (`web/`, `app/`, `miniprogram/`), published via `templates.json` + versioned `.tgz` artifacts (or npm) and locked by sha256.
 - **`klozon-ai/klozon-starter`**: Minimal `npx`-capable AI base dev template (Astro + React + Tailwind + Lucide + ZH/EN i18n + SEO/GEO baseline) for AI-driven custom sites and bootstrapping new templates.
 
-`klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-releases`, or Other by npm package/HTTPS tarball — and locked by sha256. Use `--starter-dir` for local validation and `klz template list` to inspect published industry templates; there is no built-in entry.
+`klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-templates` (`templates.json`), or Other by npm package (such as `@klozon-ai/starter@latest`) / HTTPS tarball — and locked by sha256. Use `--starter-dir` for local validation and `klz template list` to inspect published industry templates; there is no built-in entry.
 
 ## Template Authoring Workflow (`klz starter` & `klz template`)
 
@@ -224,7 +224,7 @@ klz preview --dir ./nextjs             # preview a framework directory (or --dir
 klz template preview ./my-brand --no-api
 ```
 
-Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), both `template.manifest.json` copies, and the curated `starters.json` entry. The curated `source` stays the version-pinned npm identifier (`npm:@klozon-ai/starter-corporate-standard@<version>`), written even before that version resolves on npm; whichever channel serves the bytes, the digest is the same, so switching from a transitional HTTPS artifact to npm never changes what a client verifies. `pnpm --dir registry test` fails on any version or digest drift.
+Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), both `template.manifest.json` copies, and the curated `templates.json` entry. Curated entries in `templates.json` normally pin an HTTPS `.tgz` URL with a `sha256-...` digest (for example `https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/corporate-standard-<version>.tgz`); version-pinned `npm:` identifiers (such as `npm:@klozon-ai/starter@<version>`) are also accepted by the resolver, while `@latest` (e.g. `@klozon-ai/starter@latest`) resolves dynamically to an exact version and sha256 digest. `pnpm --dir registry test` fails on any version or digest drift.
 
 `template.yaml` may declare any capability and framework name: the engine validates identifiers generically and holds no whitelist, so adding one never requires rebuilding `klz`.
 
