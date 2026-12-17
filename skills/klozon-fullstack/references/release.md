@@ -94,14 +94,18 @@ klz deploy export -e prod --mode pm2 --target-dir /opt/sites/<site> --domain exa
 klz deploy bundle -e test --archive --force
 klz deploy bundle -e prod --archive --force
 
+# 3. On the target server, initialize DB/migrations and issue KLZ_TOKEN into .env.<env>.local (idempotent)
+klz deploy bootstrap --dir /opt/sites/<site> -e prod
+
 # Export raw embedded templates to customize for newer PM2/Caddy/Docker versions or custom runners
 klz deploy templates --out ./my-deploy-templates
 klz deploy export --mode pm2 --template-dir ./my-deploy-templates --out ./deploy-out
 ```
 
 Key behaviors:
-- `klozon.yaml` precedence: `CLI flags > deploy.envs.<env> > deploy.* > dev.*`. Newly initialized workspaces pre-populate `deploy` (`mode: pm2`, `apiPort: 8080`, `webPort: 4321`) and `deploy.envs.test` / `deploy.envs.prod` (`outDir: ./deploy-out-test` / `./deploy-out-prod`); passing `-e <env>` loads `.env.<env>` during `klz deploy bundle` and falls back to `deploy-<mode>-<env>` when `outDir` is unset.
-- `klz deploy bundle` runs `klz build` (skip with `--skip-build`) and copies configs, `DEPLOY.md`, `.env.example`, `klozon.yaml`, `schemas/`, `views/`, `routes/`, `sql/`, `presets/`, and built frontend `dist/`, while **excluding** local `data/*.db`, `.env` secrets, `node_modules/`, and `.logs/` so the output directory or `.tar.gz` (`--archive`) can be uploaded safely by `opsvault`, Jenkins, or `rsync`. Pass `--with-env` only when you explicitly want `.env.<env>` (or `.env`) bundled as `.env` (`0600`).
+- `klozon.yaml` precedence: `CLI flags > deploy.envs.<env> > deploy.* > dev.*`. Newly initialized workspaces pre-populate `deploy` (`mode: pm2`, `apiPort: 8080`, `webPort: 4321`) and `deploy.envs.test` / `deploy.envs.prod` (`outDir: ./deploy-out-test` / `./deploy-out-prod`); passing `-e <env>` loads `.env` → `.env.local` → `.env.<env>` → `.env.<env>.local` and falls back to `deploy-<mode>-<env>` when `outDir` is unset.
+- `klz deploy bundle` runs `klz build` (skip with `--skip-build`) and copies configs, `DEPLOY.md`, `.env.example`, `klozon.yaml`, `schemas/`, `views/`, `routes/`, `sql/`, `presets/`, and built frontend `dist/`, while **excluding** local `data/*.db`, `.env*` secrets, `node_modules/`, and `.logs/` so the output directory or `.tar.gz` (`--archive`) can be uploaded safely by `opsvault`, Jenkins, or `rsync`. Pass `--with-env` when you want `.env.<env>` (or `.env`) bundled preserving its filename (`0600`); `*.local` files are never bundled.
+- `klz deploy bootstrap -e <env>` is idempotent on the server: it reads `.env*` overlays, initializes/migrates the database, and writes the issued `KLZ_TOKEN` (plus missing DB keys) into `.env.<env>.local` (`.env.local` when `-e` is omitted, `0600`), never modifying `.env.<env>` or overwriting an existing `KLZ_TOKEN`.
 - `--target-dir` (default `--dir`): remote/server directory written in POSIX `/` form; when set, `--bin` defaults to `klz` (or `/usr/local/bin/klz` for `systemd-caddy`).
 - `--template-dir`: overrides embedded templates; any subdirectory name is accepted as `--mode` (include `NEXT_STEPS.tmpl` to customize the returned startup instructions).
 

@@ -32,6 +32,7 @@ When `template/DESIGN.md` exists, the site was built style-first ([new-site.md](
 - Fetch one record, not full lists: `content get --slug <slug>`; when listing, always project fields: `klz content list --type <t> --fields slug,title,status --limit 10 --format json`.
 - Batch multi-record or multi-type edits with `klz content apply --dir ./.drafts --dry-run` then `klz content apply --dir ./.drafts`. Put independent commands in one call.
 - Content edits take effect without a rebuild in `klz dev`; run `klz check` only after touching `template/`, `routes/`, or `schemas/`.
+- **Prefer `klz dev` / `klz check` over raw `pnpm`/`npm` commands** when editing frontend code so the local API and `KLOZON_*` env injection stay connected; only run `pnpm` directly when strictly debugging isolated static UI/styles without data.
 - Copy or visual tweaks never need `schema show`, `template check`, or `db migrate`.
 
 ## Verify (pick the smallest that applies)
