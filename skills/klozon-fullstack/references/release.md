@@ -78,6 +78,33 @@ Enable strict contract locking consistently through `--strict` or `KLZ_STRICT=tr
   ```
 - **Reverse proxy and process management**: Manage `klz serve` in production with `systemd`, `pm2`, or `docker`, behind an Nginx/Caddy reverse proxy. Never expose `*.db`, `data/`, or `schemas/` beneath a static site root.
 
+## Production Deployment Configs & Bundles (`klz deploy`)
+
+Persist per-environment deployment settings in `klozon.yaml` (`deploy:` and `deploy.envs.<env>`) via `--save`, and reuse `-e <env>` for staging/test vs production builds and bundles:
+
+```bash
+# 0. Existing workspaces without a deploy section in klozon.yaml can initialize the skeleton first:
+klz deploy init --dir . --mode pm2
+
+# 1. First-time setup: save test & prod profiles into klozon.yaml (pass --target-dir for Linux paths)
+klz deploy export -e test --mode pm2 --target-dir /opt/sites/<site>-test --domain test.example.com --save
+klz deploy export -e prod --mode pm2 --target-dir /opt/sites/<site> --domain example.com --save
+
+# 2. Build frontend + package configs, contracts (schemas/views/routes/sql), and dist into a clean artifact
+klz deploy bundle -e test --archive --force
+klz deploy bundle -e prod --archive --force
+
+# Export raw embedded templates to customize for newer PM2/Caddy/Docker versions or custom runners
+klz deploy templates --out ./my-deploy-templates
+klz deploy export --mode pm2 --template-dir ./my-deploy-templates --out ./deploy-out
+```
+
+Key behaviors:
+- `klozon.yaml` precedence: `CLI flags > deploy.envs.<env> > deploy.* > dev.*`. Newly initialized workspaces pre-populate `deploy` (`mode: pm2`, `apiPort: 8080`, `webPort: 4321`) and `deploy.envs.test` / `deploy.envs.prod` (`outDir: ./deploy-out-test` / `./deploy-out-prod`); passing `-e <env>` loads `.env.<env>` during `klz deploy bundle` and falls back to `deploy-<mode>-<env>` when `outDir` is unset.
+- `klz deploy bundle` runs `klz build` (skip with `--skip-build`) and copies configs, `DEPLOY.md`, `.env.example`, `klozon.yaml`, `schemas/`, `views/`, `routes/`, `sql/`, `presets/`, and built frontend `dist/`, while **excluding** local `data/*.db`, `.env` secrets, `node_modules/`, and `.logs/` so the output directory or `.tar.gz` (`--archive`) can be uploaded safely by `opsvault`, Jenkins, or `rsync`. Pass `--with-env` only when you explicitly want `.env.<env>` (or `.env`) bundled as `.env` (`0600`).
+- `--target-dir` (default `--dir`): remote/server directory written in POSIX `/` form; when set, `--bin` defaults to `klz` (or `/usr/local/bin/klz` for `systemd-caddy`).
+- `--template-dir`: overrides embedded templates; any subdirectory name is accepted as `--mode` (include `NEXT_STEPS.tmpl` to customize the returned startup instructions).
+
 ## Outbox Event Dispatch and Webhooks
 
 After startup, `klz serve` automatically polls `events_outbox` in the background (2s default interval), triggering query-cache invalidation (in-memory by default, or distributed Redis/Valkey cache with `content.*` / `site.*`) and Webhook delivery. On `SIGINT` or `SIGTERM`, it waits for the current batch before closing the database.

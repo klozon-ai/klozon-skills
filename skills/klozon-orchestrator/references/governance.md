@@ -11,7 +11,7 @@ klz token create --agent <agent_name> --ttl 24h --format json
 klz token revoke --id <token_id_or_prefix> --format json
 ```
 
-Omitting `--sites` or `--types` defaults them to `*`, so production Agents must set both explicitly. A raw Token appears only in the creation response; when storing it in `.env` or a secret manager, prevent exposure through shell echo, patches, and public logs.
+Omitting `--sites` or `--types` defaults them to `*`, so production Agents must set both explicitly. A raw Token appears only in the creation response; when storing it in `.env` or a secret manager, prevent exposure through shell echo, patches, and public logs. For non-admin Agents sharing a host or workspace, pin `KLZ_AGENT=<agent_name>` (or `--as-agent <agent_name>`) in their runtime environment so `klz` refuses mismatched Tokens (such as an inherited workspace `.env` admin Token); `KLZ_AGENT` is never read from `.env`.
 
 Platform-level permission points (`db:migrate`, `db:migrate:local`, `db:migrate:local:production`, `agent:manage`, `token:manage`, `role:manage`, `site:manage`, `site:starter`, `system:admin`, and wildcards that satisfy them such as `db:*` and `*`) cover the whole database rather than one site. `site:manage` covers `site init` / `site enable-capability`; `site:starter` covers only `site upgrade-template`. Granting one to a non-`admin` Agent requires an explicit `--allow-platform`; without it the command refuses, names the permission point, and changes nothing. A successful grant is written to `audit_logs`. `revoke-perm` is never gated. See [db-permissions.md](db-permissions.md) and [agent-team-roles.md](agent-team-roles.md).
 

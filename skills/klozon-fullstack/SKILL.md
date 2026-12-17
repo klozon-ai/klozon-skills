@@ -1,6 +1,6 @@
 ---
 name: klozon-fullstack
-description: Klozon full-stack engineering & site-building Skill. Use for klz installation, klz template init & klz starter, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/release operations.
+description: Klozon full-stack engineering & site-building Skill. Use for klz installation, klz template init & klz starter, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/deploy/release operations.
 ---
 
 # Klozon Full-Stack Engineering & Site Building
@@ -28,7 +28,7 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 | Declarative routes (`routes/*.yaml` + `sql/*.sql`, `klz route check/run`, `/api/v1/ext/{id}`) | [references/declarative-routes.md](references/declarative-routes.md) |
 | Named SQL views (`views/*.sql`, cross-table JOINs / complex aggregation) | [references/views.md](references/views.md) |
 | Site-local migrations, `--migrations-dir`, `db:migrate` tiers, production DDL | [references/db-permissions.md](references/db-permissions.md) |
-| `db migrate`, `klz build`, `klz preview`, S3/Redis config, capability checks, `klz events` | [references/release.md](references/release.md) |
+| `db migrate`, `klz build`, `klz preview`, `klz deploy` (systemd/PM2/Docker), S3/Redis config, capability checks, `klz events` | [references/release.md](references/release.md) |
 | Cross-domain platform coordination overview | [references/platform-workflows.md](references/platform-workflows.md) |
 
 ## Core Engineering Rules
@@ -40,4 +40,4 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 - **Templates & SQL context**: Read the template's `README.md` route map before scanning source files; skip large generated components. Read `db/schema.snapshot.sql` and relevant `schemas/*.yaml` before writing SQL or `views/*.sql`.
 - **DB tiers & declarative routes**: Schema changes are permission-tiered (`db:migrate`, `db:migrate:local`, `db:migrate:local:production`); site-local migrations may never touch engine tables. Declare business endpoints in `routes/*.yaml` + `sql/*.sql` at `/api/v1/ext/{id}` (never hard-code engine routes) and run `klz route check` before `klz serve`. Report an upgrade requirement if `klz` lacks `--migrations-dir`, `--allow-platform`, or `klz route`.
 - **Query & client neutrality**: Native `include` is single-level; `stats` is single-table—use `views/*.sql` for JOINs/many-to-many. Single-record endpoints accept only `site`, `fields`, and `include` (`sort`/`page`/`filter[...]` return `400 INVALID_QUERY`). Keep APIs client-neutral and never ship admin Tokens in client bundles.
-- **Config & build boundary**: Keep `site`, `dev.*`, and `public.*` in `klozon.yaml` (not duplicated in `.env`). Reserve `.env` / `.env.<name>` (`-e <name>`) for DB settings, `KLZ_TOKEN`, and Redis/S3 secrets. Keep `--strict` / `KLZ_STRICT=true` outside `.env`. Use `klz dev`, `klz build` (`<workspace>/dist`), and `klz preview`.
+- **Config & build boundary**: Keep `site`, `dev.*`, `public.*`, and `deploy.*` in `klozon.yaml` (not duplicated in `.env`). Reserve `.env` / `.env.<name>` (`-e <name>`) for DB settings, `KLZ_TOKEN`, and Redis/S3 secrets. Keep `--strict` / `KLZ_STRICT=true` outside `.env`. Use `klz dev`, `klz build` (`<workspace>/dist`), `klz preview`, and `klz deploy export/bundle`.
