@@ -41,13 +41,12 @@ While init/install runs, extract the user's materials into a fact sheet: brand n
 
 ### A1. Init (into `<dir>`)
 
-`klz template init` always nests output under `<root>/sites/<site>`. To keep the workspace flat at `<dir>` (`.` or `./<site>`), initialize into a temporary root and move the contents into `<dir>`:
+By default `klz template init <site>` initializes into `./<site>` in the current working directory (or `--dir <dir>` for `.` / a custom path), and **requires the target directory to already exist and be empty** (use `--root-dir <root>` only when you explicitly want the multi-site `<root>/sites/<site>` layout):
 
 ```bash
-klz template init <site> --template curated:<id> --style <style> --accent-color <#hex> --with-examples --root-dir <tmp-root> --all --non-interactive --git=false --format json
+mkdir -p <dir>
+klz template init <site> --dir <dir> --template curated:<id> --style <style> --accent-color <#hex> --with-examples --all --non-interactive --git=false --format json
 ```
-
-Move all files (including dotfiles such as `.env` and `.gitignore`) from `<tmp-root>/sites/<site>/` into `<dir>/`, then delete `<tmp-root>`.
 
 - `--all` and `--install` default to true for local SQLite. This one call writes the admin token to `.env`, installs dependencies, migrates the DB, and applies the preset/industry schemas. Do **not** repeat `db migrate`, `site init`, or `pnpm install`.
 - `--with-examples` seeds every type with valid records so you patch them instead of writing from scratch.
