@@ -196,7 +196,7 @@ const aiRes = await client.getAiContext({
 
 Two companion repositories separate industry starters from the minimal AI base template:
 - **`klozon-ai/klozon-templates`**: Industry templates organized by morphology (`web/`, `app/`, `miniprogram/`), published via `templates.json` + versioned `.tgz` artifacts (or npm) and locked by sha256.
-- **`klozon-ai/klozon-starter`**: Minimal `npx`-capable AI base dev template (Astro + React + Tailwind + Lucide + ZH/EN i18n + SEO/GEO baseline) for AI-driven custom sites and bootstrapping new templates.
+- **`klozon-ai/klozon-starter`**: Minimal `npx`-capable AI dev starter (Astro + React + Tailwind + ZH/EN i18n + SEO/GEO baseline) with two variants: `base` (default styled starter) and `blank` (`npx @klozon-ai/starter@latest <dir> --template blank`, unstyled with only `@import "tailwindcss";` and a clean `BaseLayout`, avoiding any global CSS or layout overrides).
 
 `klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-templates` (`templates.json`), or Other by npm package (such as `@klozon-ai/starter@latest`) / HTTPS tarball — and locked by sha256. Use `--starter-dir` for local validation and `klz template list` to inspect published industry templates; there is no built-in entry.
 

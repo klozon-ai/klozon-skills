@@ -94,6 +94,7 @@ klz starter setup --install=false --git=false --format json
 - Start `pnpm install` inside `<dir>/template/astro` as a background process right away so it overlaps with design and schema work.
 - If the user explicitly wants a **pure frontend site** without a backend API, skip `klz starter setup` (edit `template/astro/src/mock-data.json` and run `klz dev` directly; you can run `klz starter setup` in-place later whenever backend capabilities are needed).
 - If already inside a standalone starter (`./template/template.yaml` present, no `klozon.yaml`), skip `klz starter init` (pass `--template-dir .` to `klz starter setup` if `template.yaml` is at the current root).
+- **Unstyled blank slate (no preset CSS/Header/Footer)**: when building a fully custom visual design and you want to avoid any starter global CSS or layout overrides, scaffold with `npx @klozon-ai/starter@latest <dir> --template blank --name <site>`, then run `cd <dir> && klz starter setup --install=false --git=false --format json`.
 
 ### B2. Lock the Design System (before any page work)
 
