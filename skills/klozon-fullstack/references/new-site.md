@@ -107,6 +107,7 @@ Import `./tokens.css` in `template/astro/src/styles/global.css` (and adjust `.da
 
 - **Identity**: style name, accent hex, tone (e.g. "industrial, calm, high-contrast").
 - **Tokens**: the color, font, radius, spacing, and shadow CSS variables from `tokens.css` / `global.css`. Components use **only** these (via CSS variables or Tailwind theme) — never hard-code hex colors, px font sizes, or ad-hoc shadows.
+- **Tailwind-first styling**: For Astro/React + Tailwind projects, use Tailwind CSS utility classes (with `tokens.css` / `@theme` variables) for layout, spacing, typography, and states. Avoid creating extra `.css` files, component `<style>` blocks, or inline `style` attributes except for `tokens.css` / `global.css` theme rules, complex `@keyframes`, rich-text `.prose` styles, or runtime-computed values (e.g. coordinates, progress).
 - **Section patterns**: reusable sections (hero, feature grid, case cards, CTA band, FAQ, contact) and their component files.
 - **Component inventory**: UI primitives (button, card, badge, section header). Compose new pages from these; add a primitive only when none fits, and record it here.
 

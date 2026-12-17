@@ -21,6 +21,7 @@ Start from the cheapest layer that satisfies the request. Do not read the whole 
 When `template/DESIGN.md` exists, the site was built style-first ([new-site.md](new-site.md) Path B). Read it before any page or feature work, and keep every change inside its contract:
 
 - Use only the tokens in `tokens.css` / `global.css` (CSS variables or Tailwind theme). No hard-coded hex colors, px font sizes, or ad-hoc shadows or radii.
+- In Astro/React + Tailwind projects, prefer Tailwind CSS utility classes over custom `.css` files, component `<style>` blocks, or inline `style` attributes (reserve custom CSS/inline styles for `tokens.css` / `global.css` theme rules, complex `@keyframes`, `.prose` overrides, or runtime-computed values).
 - Build new UI from the listed section patterns and primitives. If a new primitive is truly needed, add it once and record it in `DESIGN.md`.
 - To change the whole look, re-run `klz template style apply --out .../styles/tokens.css` (never target `global.css` directly, as `style apply` overwrites the whole file) and update `DESIGN.md`. Do not restyle pages one by one.
 
