@@ -2,7 +2,7 @@
 
 ## Available APIs
 
-These endpoints require `capabilities.commerce`. Order and cart endpoints use the end user's `Authorization: Bearer <session-token>`, not an administrative Agent Token.
+These endpoints require `capabilities.commerce`. Order and cart endpoints are authenticated by the end-user storefront/BFF session (never an administrative Agent Token, and never pass raw user session tokens through the AI agent context).
 
 ```http
 GET /api/v1/orders/status?site=<site>

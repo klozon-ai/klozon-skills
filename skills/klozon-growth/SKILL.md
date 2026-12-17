@@ -27,8 +27,8 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 
 ## Role Rules & Boundaries
 
-- **Dry-run before high-risk writes**: Always preview price changes, bulk publishing/archiving, refunds, and deletions with `--dry-run`, show the Diff summary, and obtain explicit user confirmation before executing.
-- **Read-only financial audit**: When performing financial reconciliation or audit workflows per [references/audit.md](references/audit.md), remain strictly read-only—never mutate orders, payments, or audit logs.
+- **Dry-run before high-risk writes**: Always preview price changes, bulk publishing/archiving, and deletions with `--dry-run`, show the Diff summary, and obtain explicit user confirmation before executing.
+- **Read-only financial audit**: When performing financial reconciliation or audit workflows per [references/audit.md](references/audit.md), remain strictly read-only—never mutate orders, payments, or audit logs (refunds and payment mutations are not supported).
 - **No fabricated facts or side effects**:
   - Do not guess missing business/product facts during content import.
   - AI retrieval (`/api/v1/ai/context`) returns retrieved context and sources; ground answers strictly in returned sources and hand off when knowledge is insufficient.

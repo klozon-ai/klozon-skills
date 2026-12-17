@@ -4,14 +4,13 @@
 
 ```bash
 klz agent list --format json
-klz agent register --name <agent_name> --role <role> --sites <site> --types <type1,type2> --emit-token --ttl 24h --format json
+klz agent register --name <agent_name> --role <role> --sites <site> --types <type1,type2> --format json
 klz agent grant --name <agent_name> --perm <permission> --format json
 klz agent revoke-perm --name <agent_name> --perm <permission> --format json
-klz token create --agent <agent_name> --ttl 24h --format json
 klz token revoke --id <token_id_or_prefix> --format json
 ```
 
-Omitting `--sites` or `--types` defaults them to `*`, so production Agents must set both explicitly. A raw Token appears only in the creation response; when storing it in `.env` or a secret manager, prevent exposure through shell echo, patches, and public logs. For non-admin Agents sharing a host or workspace, pin `KLZ_AGENT=<agent_name>` (or `--as-agent <agent_name>`) in their runtime environment so `klz` refuses mismatched Tokens (such as an inherited workspace `.env` admin Token); `KLZ_AGENT` is never read from `.env`.
+Omitting `--sites` or `--types` defaults them to `*`, so production Agents must set both explicitly. Never print raw Tokens into agent-readable command output; a human operator should mint Tokens out-of-band in a local terminal and write them directly to `.env` or a secret manager so credentials never enter the model context, shell echo, patches, or public logs. For non-admin Agents sharing a host or workspace, pin `KLZ_AGENT=<agent_name>` (or `--as-agent <agent_name>`) in their runtime environment so `klz` refuses mismatched Tokens (such as an inherited workspace `.env` admin Token); `KLZ_AGENT` is never read from `.env`.
 
 Platform-level permission points (`db:migrate`, `db:migrate:local`, `db:migrate:local:production`, `agent:manage`, `token:manage`, `role:manage`, `site:manage`, `site:starter`, `system:admin`, and wildcards that satisfy them such as `db:*` and `*`) cover the whole database rather than one site. `site:manage` covers `site init` / `site enable-capability`; `site:starter` covers only `site upgrade-template`. Granting one to a non-`admin` Agent requires an explicit `--allow-platform`; without it the command refuses, names the permission point, and changes nothing. A successful grant is written to `audit_logs`. `revoke-perm` is never gated. See [db-permissions.md](db-permissions.md) and [agent-team-roles.md](agent-team-roles.md).
 

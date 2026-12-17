@@ -25,6 +25,6 @@ Respond in the language of the user's latest request. Preserve commands, identif
 
 1. **Verify CLI first**: Run `klz version` before any workflow; run commands from the standalone site workspace root and use `--format json` for authenticated calls.
 2. **No DB bypass**: Never bypass `klz` to edit database files directly.
-3. **Dry-run high-risk writes**: Preview price changes, bulk publishing, refunds, and deletions with `--dry-run` and obtain confirmation before execution.
+3. **Dry-run high-risk writes**: Preview price changes, bulk publishing, and deletions with `--dry-run` and obtain confirmation before execution.
 4. **No fallback HTML on uninitialized workspaces**: If `klz` is missing or the workspace is uninitialized, switch to `klozon-fullstack` instead of writing standalone HTML.
 5. **Respect boundaries**: Load only the needed `references/<file>.md` inside the target Skill.

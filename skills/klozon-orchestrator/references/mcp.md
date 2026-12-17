@@ -3,13 +3,11 @@
 ## Startup and Host Configuration
 
 ```bash
-# Issue a least-privilege Token for the MCP host (select reader / drafter / publisher as needed)
-klz agent register --name mcp-editor --role publisher --sites <site> --emit-token --format json
+# Register a least-privilege Agent for the MCP host (select reader / drafter / publisher as needed; do not emit raw tokens into agent output)
+klz agent register --name mcp-editor --role publisher --sites <site> --format json
 
-# Start the stdio MCP service (JSON-RPC 2.0; stdout carries protocol frames only, logs use stderr)
-KLZ_TOKEN=<token> klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/schemas>
-# Windows (PowerShell):
-# $env:KLZ_TOKEN="<token>"; klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/schemas>
+# Start the stdio MCP service after a human operator provisions KLZ_TOKEN in the host environment (JSON-RPC 2.0; stdout carries protocol frames only, logs use stderr)
+klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/schemas>
 ```
 
 - Token validation occurs at startup; invalid, expired, or revoked Tokens cause an immediate nonzero exit. Strict mode (`--strict` / `KLZ_STRICT=true`) also validates permissions on the `schemas` and `views` contract directories.
