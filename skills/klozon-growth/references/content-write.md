@@ -55,3 +55,12 @@ Optional overrides: `--media-storage local|s3`, `--media-dir <dir>`, `--filename
 
 - **General direct upload (`local` and `s3`, 10MB default limit)**: `POST /api/v1/media/upload` with `multipart/form-data` fields `file` and `site`. Optional `?webp=true|false` overrides the server's `--media-webp` setting.
 - **Direct object-storage upload for large files (`s3` only)**: First call `POST /api/v1/media/presign` with `{"site","filename","contentType"}` to obtain a SigV4 presigned `PUT` URL and upload directly to object storage. Then call `POST /api/v1/media/confirm` with `{"assetId","sizeBytes","width","height"}` to mark the asset `ready`.
+
+## Portable Content and Media Export
+
+```bash
+# Export clean content + local media into a portable directory for cross-environment apply
+klz content export --dir ./seed --status published --with-media
+# Import idempotently on another environment (local or s3); existing ./media/<key> assets are reused
+klz content apply --dir ./seed --upload-media --publish
+```

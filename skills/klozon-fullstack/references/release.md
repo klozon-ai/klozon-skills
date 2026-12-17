@@ -109,6 +109,24 @@ Key behaviors:
 - `--target-dir` (default `--dir`): remote/server directory written in POSIX `/` form; when set, `--bin` defaults to `klz` (or `/usr/local/bin/klz` for `systemd-caddy`).
 - `--template-dir`: overrides embedded templates; any subdirectory name is accepted as `--mode` (include `NEXT_STEPS.tmpl` to customize the returned startup instructions).
 
+## Content and Media Migration (Local to Production)
+
+Never replace a live `*.db` file directly — doing so overwrites production `users`, `orders`, `payments`, `agents`, and `api_tokens`. Migrate curated content and media declaratively after `klz deploy bootstrap`:
+
+```bash
+# 1. Export clean records + local media into a portable bundle (filter out local drafts/test noise)
+klz content export --dir ./seed --status published --with-media
+
+# 2. On the target environment (local or s3 media storage), preview then upsert idempotently
+klz content apply --dir ./seed --upload-media --publish --dry-run
+klz content apply --dir ./seed --upload-media --publish
+```
+
+Key behaviors:
+- `content export --with-media` copies referenced local media files into `<dir>/media/<key>` and rewrites `media: true` fields in `<type>.json` to `./media/<key>`.
+- `content apply --upload-media` preserves `<key>` from `./media/<key>` on first upload and skips re-uploading when `media_assets` already has a `ready` asset with matching `site`, `key`, and `size_bytes` (`reused: true`), keeping repeated runs idempotent with zero false diffs.
+- If you already synced local `media/` directly to the server or S3/R2 bucket root (same `<site>/<yyyy>/<mm>/...` keys), export without `--with-media` and apply without `--upload-media`.
+
 ## Outbox Event Dispatch and Webhooks
 
 After startup, `klz serve` automatically polls `events_outbox` in the background (2s default interval), triggering query-cache invalidation (in-memory by default, or distributed Redis/Valkey cache with `content.*` / `site.*`) and Webhook delivery. On `SIGINT` or `SIGTERM`, it waits for the current batch before closing the database.
