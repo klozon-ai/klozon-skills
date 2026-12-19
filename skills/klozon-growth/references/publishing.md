@@ -14,10 +14,10 @@ Preview publishing or archiving before execution:
 klz content set-status --site <site> --type <type> --slug <slug> --to published --dry-run --format json
 klz content set-status --site <site> --type <type> --slug <slug> --to published --format json
 klz content set-status --site <site> --type <type> --slug <slug> --to archived --dry-run --format json
-klz content set-status --site <site> --type <type> --slug <slug> --to archived --soft-delete --format json
+klz content set-status --site <site> --type <type> --slug <slug> --to archived --format json
 ```
 
-Use `--soft-delete` only for archiving when soft deletion is explicitly requested. If the CLI has no bulk status subcommand, list the exact slugs and show each dry-run Diff; after confirmation, execute them individually. Stop remaining operations on the first failure and report completed items.
+Add `--soft-delete` to both preview and execution only for archiving when soft deletion is explicitly requested. If the CLI has no bulk status subcommand, list the exact slugs and show each dry-run Diff; after confirmation, execute them individually. Stop remaining operations on the first failure and report completed items.
 
 Public verification:
 

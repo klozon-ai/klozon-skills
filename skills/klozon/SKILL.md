@@ -28,3 +28,7 @@ Respond in the language of the user's latest request. Preserve commands, identif
 3. **Dry-run high-risk writes**: Preview price changes, bulk publishing, and deletions with `--dry-run` and obtain confirmation before execution.
 4. **No fallback HTML on uninitialized workspaces**: If `klz` is missing or the workspace is uninitialized, switch to `klozon-fullstack` instead of writing standalone HTML.
 5. **Respect boundaries**: Load only the needed `references/<file>.md` inside the target Skill.
+
+## Verify the result
+
+For JSON commands require a zero exit code and top-level ok=true. Inspect warnings, skipped checks and recovery instructions. Treat failed writes with an unknown outcome as requiring readback before retry. Never capture raw bootstrap credentials in a conversation. Initialization stores the local token in the workspace environment file. For sites with routes run checks with route:read and a migrated database. Do not substitute an admin identity.

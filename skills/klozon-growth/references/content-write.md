@@ -45,9 +45,11 @@ klz media batch --site <site> --file ./media-queue.json --concurrency 4 --format
 
 # List and delete media assets
 klz media list --site <site> --status ready --limit 50 --format json
-klz media delete --id <assetId> --format json
-klz media delete --key <key> --keep-file --format json
+klz media delete --id <assetId> --dry-run --format json
+klz media delete --key <key> --keep-file --dry-run --format json
 ```
+
+After explicit confirmation repeat the exact deletion command without --dry-run. If unavailable, stop before deletion.
 
 Optional overrides: `--media-storage local|s3`, `--media-dir <dir>`, `--filename <name>`, `--webp=true|false`, `--max-mb <n>` (defaults come from `KLZ_MEDIA_*` env / `config.yaml`).
 
@@ -62,5 +64,7 @@ Optional overrides: `--media-storage local|s3`, `--media-dir <dir>`, `--filename
 # Export clean content + local media into a portable directory for cross-environment apply
 klz content export --dir ./seed --status published --with-media
 # Import idempotently on another environment (local or s3); existing ./media/<key> assets are reused
-klz content apply --dir ./seed --upload-media --publish
+klz content apply --dir ./seed --upload-media --publish --dry-run
 ```
+
+For multi-type upserts use `klz content apply --dir ./.drafts/content --dry-run --format json`. Keep queues outside this directory. Review retained published statuses. After approval remove --dry-run. On failure compare actual records before retrying.

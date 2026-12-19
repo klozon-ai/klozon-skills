@@ -8,8 +8,8 @@ Goal: a local site running the user's real content in **≤5 minutes** (Path A) 
 - **Do not ask when materials already answer it.** Infer site name, industry, brand color, and contact info from the user's materials. Ask once, in a single message, only for what is truly missing.
 - **Facts come only from the materials.** Never invent prices, certifications, cases, or contact data. Omit unknown optional fields instead of writing placeholders.
 - **Overlap slow work with LLM work.** Pass `--install=false` where helpful and run `pnpm install` (and later `klz dev`) in the background while you generate schemas, pages, or content.
-- **Write all content in one pass.** Put one `.drafts/<type>.json` per type and run one `klz content apply`. Upsert is idempotent, so skip `--dry-run` on a fresh local site: fix any reported errors and re-run.
-- **Drafts preview directly in `klz dev`.** Both pure-frontend and API-backed sites preview drafts via `klz dev` — do **not** ask the user to `--publish` just to preview.
+- Put only content JSON in `.drafts/content/`. Keep media queues in `.inputs/`. Always preview the plan. Existing published slugs can remain published. Confirm price changes, batch publishing, archiving and deletion before writing.
+- API-backed dev serves published records only. Review drafts with content get and a diff. Never publish just for preview. Mock data is for explicit frontend-only work. Verify the requested value on both the public API and the rendered page before reporting a visible change.
 - **Verify at the smallest level.** Content-only changes need no `klz check`.
 
 ## 1. Preflight + Path Choice (one call)
@@ -30,7 +30,7 @@ If the user did not state a preference: use A when a template matches and speed 
 ## 2. Target Directory + Materials (in parallel with init)
 
 Choose `<dir>` cleanly without `klozon-root/sites/<site>` nesting:
-- **Empty repo / existing project directory** (empty or only `.git`, `README*`, `.gitignore`, `LICENSE`): `<dir>` is `.` (files live directly in the current directory).
+- **Completely empty directory** — use `.`. Even a README or .git makes the directory nonempty. Create an empty child for a new site.
 - **Parent / workspace / drive root** (contains other projects or is a multi-project root): `<dir>` is `./<site>` (one folder for the project).
 
 While init/install runs, extract the user's materials into a fact sheet: brand name, slogan, accent color (hex from logo or brand guide), services/products, cases, team, FAQ, and contact details. List any local image files/URLs for a single `klz media batch` upload.
@@ -45,35 +45,35 @@ By default `klz template init <site>` initializes into `./<site>` in the current
 
 ```bash
 mkdir -p <dir>
-klz template init <site> --dir <dir> --template curated:<id> --style <style> --accent-color <#hex> --with-examples --all --non-interactive --git=false --format json
+klz template init <site> --dir <dir> --template curated:<id> --style <style> --accent-color <#hex> --all --non-interactive --git=false --format json
 ```
 
 - `--all` and `--install` default to true for local SQLite. This one call writes the admin token to `.env`, installs dependencies, migrates the DB, and applies the preset/industry schemas. Do **not** repeat `db migrate`, `site init`, or `pnpm install`.
-- `--with-examples` seeds every type with valid records so you patch them instead of writing from scratch.
+- Examples are optional. Inspect contentCounts and existing slugs. Do not assume any collection is populated.
 - Omit `--industry` unless the catalog marks a pack as compatible. Keep `<dir>` outside the Klozon source repository.
 
 ### A2. Learn + Media + Preview (from `<dir>`)
 
 ```bash
 klz site describe --format json
-klz media batch --file ./.drafts/media.json --webp --format json   # only when the user supplied images
+klz media batch --file ./.inputs/media.json --webp --format json   # only when the user supplied images
 ```
 
-Start `klz dev` in the background now so the preview is ready when content lands. `site describe` returns `siteConfig`, schema summaries, content counts, `routes`, `editMap`, and the `generated` list. Call `klz schema show --type <t>` only when a field constraint is unclear.
+Check coreReady, warnings and recovery. Start `klz dev` after dependencies are installed so the preview is ready when content lands. `site describe` returns schema summaries and optional siteConfig, contentCounts, template.routes, template.editMap and template.generated. Call `klz schema show --type <t>` only when a field constraint is unclear.
 
 `media.json` is a JSON array of `{id, file|url, filename?}`. Map each returned `key` into the media fields of the drafts.
 
 ### A3. Write Content (one call)
 
-Write `.drafts/<type>.json` for every type the template renders (`site_config`, `home`, and collections). Reuse example slugs to overwrite demo content. Archive any example record you have no facts to replace with `klz content set-status --type <t> --slug <s> --to archived --format json`, chaining those commands into the same call:
+Write one `.drafts/content/<type>.json` per verified type. Reuse slugs only for intended updates. Inspect changes and obtain any required approvals before repeating the same command without `--dry-run`. Apply this rule on both paths.
 
 ```bash
-klz content apply --dir ./.drafts --format json
+klz content apply --dir ./.drafts/content --dry-run --format json
 ```
 
 ### A4. Report
 
-Content-only changes need no `klz check` or rebuild. Report the Site, API URL, and Web URL from `klz dev`.
+Content-only changes need no `klz check` or rebuild. For published changes compare the target API field and rendered text, then report Site and URLs. For drafts report the diff and visibility limits.
 
 ---
 
@@ -89,18 +89,18 @@ cd <dir>
 klz starter setup --install=false --git=false --format json
 ```
 
-- `klz starter setup` runs in <100ms when `--install=false` and creates the standard workspace layout in place (`klozon.yaml`, `.env`, `./schemas/`, `./presets/`, `./views/`, `./data/`, `./media/`). Do **not** repeat `db migrate` or `site init`.
-- Start `pnpm install` inside `<dir>/template/astro` as a background process right away so it overlaps with design and schema work.
+- `klz starter setup` with `--install=false` creates the standard workspace layout in place (`klozon.yaml`, `.env`, `./schemas/`, `./presets/`, `./views/`, `./data/`, `./media/`). Do **not** repeat `db migrate` or `site init`.
+- From the workspace root start `pnpm install` inside `./template/astro` as a background process right away so it overlaps with design and schema work.
 - If the user explicitly wants a **pure frontend site** without a backend API, skip `klz starter setup` (edit `template/astro/src/mock-data.json` and run `klz dev` directly; you can run `klz starter setup` in-place later whenever backend capabilities are needed).
 - If already inside a standalone starter (`./template/template.yaml` present, no `klozon.yaml`), skip `klz starter init` (pass `--template-dir .` to `klz starter setup` if `template.yaml` is at the current root).
 - **Unstyled blank slate (no preset CSS/Header/Footer)**: when building a fully custom visual design and you want to avoid any starter global CSS or layout overrides, scaffold with `npx @klozon-ai/starter@latest <dir> --template blank --name <site>`, then run `cd <dir> && klz starter setup --install=false --git=false --format json`.
 
 ### B2. Lock the Design System (before any page work)
 
-Generate the base CSS variables into a **separate** `tokens.css` file — never pass `global.css` to `--out`, because `style apply` overwrites the entire target file and would strip `@import "tailwindcss"` and `.dark` rules:
+For unstyled blank, skip both token generation and the CSS import and proceed to DESIGN.md. For styled projects, generate the base CSS variables into a **separate** `tokens.css` file — never pass `global.css` to `--out`, because `style apply` overwrites the entire target file and would strip `@import "tailwindcss"` and `.dark` rules:
 
 ```bash
-klz template style apply --dir <dir>/template --style <style> --accent <#hex> --out <dir>/template/astro/src/styles/tokens.css
+klz template style apply --dir ./template --style <style> --accent <#hex> --out ./template/astro/src/styles/tokens.css
 ```
 
 Import `./tokens.css` in `template/astro/src/styles/global.css` (and adjust `.dark` tokens there if needed). Then write `<dir>/template/DESIGN.md` (≤40 lines) as the contract every later edit reads first:
@@ -119,10 +119,10 @@ Import `./tokens.css` in `template/astro/src/styles/global.css` (and adjust `.da
   ```
 - Update `template/astro/src/lib/klozon.ts` to read your content types via `@klozon-ai/core` (see [template-sdk.md](template-sdk.md)) instead of hard-coding copy, so future text edits remain content-only.
 - Build pages by composing the section patterns from `DESIGN.md`. Keep the page count minimal: home + one page per real business section in the materials.
-- Upload user images and apply all content in one call:
+- Upload images first, substitute returned keys, then preview and apply as in A3:
   ```bash
-  klz media batch --file ./.drafts/media.json --webp --format json   # only when the user supplied images
-  klz content apply --dir ./.drafts --format json
+  klz media batch --file ./.inputs/media.json --webp --format json   # only when the user supplied images
+  klz content apply --dir ./.drafts/content --dry-run --format json
   ```
 
 ### B4. Verify + Report
@@ -133,4 +133,4 @@ Wait for the background `pnpm install` to finish, then run fast verification and
 klz check --skip-build --format json
 ```
 
-Start `klz dev` in the background (run full `klz check` with build before release). Report the Site, API URL, and Web URL.
+Start `klz dev` in the background (run full `klz check` with build before release). Apply the same visibility checks as A4 and report the Site and URLs.

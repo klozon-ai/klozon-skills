@@ -119,6 +119,7 @@ klz content export --dir ./seed --status published --with-media
 
 # 2. On the target environment (local or s3 media storage), preview then upsert idempotently
 klz content apply --dir ./seed --upload-media --publish --dry-run
+# After reviewing the plan and obtaining explicit confirmation
 klz content apply --dir ./seed --upload-media --publish
 ```
 
@@ -126,6 +127,32 @@ Key behaviors:
 - `content export --with-media` copies referenced local media files into `<dir>/media/<key>` and rewrites `media: true` fields in `<type>.json` to `./media/<key>`.
 - `content apply --upload-media` preserves `<key>` from `./media/<key>` on first upload and skips re-uploading when `media_assets` already has a `ready` asset with matching `site`, `key`, and `size_bytes` (`reused: true`), keeping repeated runs idempotent with zero false diffs.
 - If you already synced local `media/` directly to the server or S3/R2 bucket root (same `<site>/<yyyy>/<mm>/...` keys), export without `--with-media` and apply without `--upload-media`.
+
+## Full Site Data Bundle Migration (`klz data export / import`)
+
+Check `klz data import --help` before migrating. Require a build with this command. The examples use the prod profile for KLZ_DB and KLZ_TOKEN. Verify the destination before writing. Conflict modes apply to table rows only. Content is merged by type and slug. Media uploads precede the database transaction.
+
+When migrating a site's complete non-system business data (contents, media, site-owned tables from local migrations, and built-in business tables) across SQLite, MySQL, and PostgreSQL, use `klz data` instead of copying raw `.db` files or SQL dumps:
+
+```bash
+# 1. Export all non-system business data + local media (NDJSON + contents/ + manifest.json)
+klz data export --site my-site --out ./bundle --with-media
+
+#    Add --include-system only for full-environment migration including agents/tokens/roles/audit
+# klz data export --site my-site --out ./bundle --with-media --include-system
+
+# 2. Ensure target DB schema is up to date (data import enforces appliedMigrations)
+klz db migrate --db-driver postgres -e prod --migrations-dir ./migrations
+
+# 3. Preview conflicts and row counts, then import atomically in a single transaction
+klz data import --in ./bundle --site my-site --db-driver postgres -e prod --dry-run
+klz data import --in ./bundle --site my-site --db-driver postgres -e prod --on-conflict fail
+```
+
+Key behaviors:
+- **Table classification**: `contents` and `media_assets` delegate to the `content export/apply` pipeline (schema-validated and idempotent). All other non-system business tables are exported as dialect-neutral `tables/<table>.ndjson` in foreign-key topological order.
+- **System & structural isolation**: Structural/derived tables (`schema_migrations`, `contents_fts*`, `sqlite_*`) are never exported or imported. System tables (`rbac_roles`, `agents`, `api_tokens`, `bootstrap_state`, `audit_logs`, `klz_meta`, `events_outbox`, `content_embeddings`) are excluded by default and rejected on import unless `--include-system` is explicitly passed.
+- **Conflict strategies & permissions**: `--on-conflict` supports `fail` (default), `skip`, and `upsert`. `data:export` and `data:import` are platform-level permissions (default `admin`-only; granting to non-`admin` agents requires `--allow-platform`).
 
 ## Outbox Event Dispatch and Webhooks
 
