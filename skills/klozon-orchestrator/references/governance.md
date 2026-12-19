@@ -74,3 +74,7 @@ klz token init --secret-file ./bootstrap.secret --format json
 ## Operational permissions
 
 Use order:read for order details and order:write for stock and fulfillment. payment:read supports financial reports. Grant payment:refund or payment:reconcile separately only to an approved execution Agent for that site. Do not grant either to read-only auditors. deploy backup requires data:export, deploy restore and deploy plan --in require data:import. These data permissions are platform-wide. Dead-letter listing and replay require system:admin.
+
+## Module boundary
+
+Grant module:write only for source installation or packing. Metadata, check and fixture tests use schema:read. Run checks both the action permission and the underlying resource grants. A draft action requires content:<type>:write. Module DDL uses the same local and strict migration tiers as site migrations. Installation is never authorization.

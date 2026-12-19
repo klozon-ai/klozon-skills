@@ -25,6 +25,10 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 | `stats`, named-view aggregation, business/conversion analysis | [references/analytics.md](references/analytics.md) |
 | Read-only order, payment, and audit-log reconciliation / exception reports | [references/audit.md](references/audit.md) |
 
+## Installed actions
+
+Discover site-owned actions with `klz module list` and `klz module inspect <name>`. Use the declared parameters and `klz run <name>.<action> --format json`. Check sample coverage and source fields. Draft creation requires --dry-run followed by review and --confirm. If the model changes, ask the engineering role to adapt the site copy. Do not assume any industry module is built in.
+
 ## Role Rules & Boundaries
 
 - **Dry-run before high-risk writes**: Always preview price changes, bulk publishing/archiving, and deletions with `--dry-run`, show the Diff summary, and obtain explicit user confirmation before executing.

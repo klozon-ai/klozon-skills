@@ -6,6 +6,8 @@ Use `klz doctor --format json` once to locate the frontend and identify the acti
 
 For review before changing live content, prefer `klz content revision create --type <type> --slug <slug> --file patch.json --format json` after a dry run. Preview the resulting ID via `klz content revision preview --type <type> --slug <slug> --id <id> --format json`. Keep the process open and use `klz dev --api-url <apiUrl> --host 127.0.0.1 --web-port 4322` locally. Hand off the ID and diff to the publisher. Never publish to preview. Ordinary unpublished drafts still use CLI review.
 
+Before renaming a field or changing its meaning, inspect installed actions with `klz module list` and [adapt local modules](modules.md). Confirm sample outputs after editing.
+
 ## Decision table
 
 | Request | Change here | Commands |

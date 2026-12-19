@@ -17,6 +17,7 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 
 | Task | Load Reference |
 | --- | --- |
+| Editable business modules, klz add, klz module and klz run | [references/modules.md](references/modules.md) |
 | **Create a new site** (default for "build me a site") | [references/new-site.md](references/new-site.md) |
 | **Modify an existing site** (copy, style, sections, fields, new pages; read `template/DESIGN.md` first when present) | [references/edit-site.md](references/edit-site.md) |
 | Init/install/starter-download failures | [references/troubleshooting.md](references/troubleshooting.md) |
