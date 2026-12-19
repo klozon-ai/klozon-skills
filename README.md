@@ -46,7 +46,7 @@ Skill instructions are written in English for consistent behavior across clients
 | Editable modules | Search catalogs, inspect dependencies, adapt source and distribute tested archives | [Module guide](skills/klozon-fullstack/references/modules.md) |
 | Recurring operations | [Author contracts](skills/klozon-fullstack/references/automation.md), [delegate tasks](skills/klozon-growth/references/automation.md) and monitor runs | [Schedules and approvals](skills/klozon-orchestrator/references/automation.md) |
 | Cross-domain workflows | Coordinate content, AI support, lead intake, client delivery, governance, and measurement | [Platform workflows](skills/klozon-fullstack/references/platform-workflows.md) |
-| Orders | Review commerce orders and assist with fulfillment | [Orders](skills/klozon-growth/references/orders.md) |
+| Optional klz-shop service | Review commerce orders and assist with fulfillment | [Orders](skills/klozon-growth/references/orders.md) |
 | Financial audit | Reconcile orders, payments, and audit logs in read-only workflows | [Audit](skills/klozon-growth/references/audit.md) |
 | Support & leads | Answer from a knowledge base and submit leads through `intake` | [Support API](skills/klozon-growth/references/support-api.md) |
 | AI retrieval | Retrieve AI context, configure hybrid search, and rebuild vector indexes | [AI retrieval](skills/klozon-growth/references/ai-retrieval.md) |
@@ -235,4 +235,4 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 ## Verify the installed CLI and Skill contracts
 
-Run `python3 scripts/verify-cli.py --klz /path/to/klz`. Optionally add `--installed ~/.agents/skills` to detect Markdown drift. This read-only check verifies capability metadata, documented command paths and flags. Exercise actual workflows with scoped identities separately.
+Run `python3 scripts/verify-cli.py --klz /path/to/klz`. Optionally add `--installed ~/.agents/skills` to detect Markdown drift. This read-only check verifies capability metadata, documented command paths and flags. Exercise actual workflows with scoped identities separately. Add `--shop /path/to/klz-shop` to check standalone service command examples.

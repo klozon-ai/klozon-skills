@@ -13,9 +13,9 @@ klz deploy plan --in ./backup-01 -e test --format json
 
 Make the backup on the source. Transfer it only to an authorized destination. Migrate an independent target with the same site name and separate credentials first. Inspect pending migrations, conflicts, counts and data.ready. After approval run `klz deploy restore --in ./backup-01 -e test --confirm <digest> --format json` using the reviewed target and conflict policy. Reject changed inputs and obtain a new plan. Verify actual orders, amounts, stock, content, media and site behavior before traffic cutover. Retain the original code and database for rollback. Restoration merges records and does not remove unrelated target rows. System tables and revision history are excluded. Object storage requires separate synchronization.
 
-## WeChat Native configuration
+## Optional site services
 
-Migration 0012_operations is required. Inject KLZ_PAYMENT_PROVIDER=wechat, KLZ_SESSION_SECRET (at least 32 bytes), KLZ_WECHAT_SITE, KLZ_WECHAT_APP_ID, KLZ_WECHAT_MCH_ID, KLZ_WECHAT_SERIAL, KLZ_WECHAT_PRIVATE_KEY_FILE, KLZ_WECHAT_PUBLIC_KEY_ID, KLZ_WECHAT_PUBLIC_KEY_FILE, KLZ_WECHAT_API_V3_KEY and KLZ_WECHAT_NOTIFY_URL into the server process. Keep secrets out of frontend variables, logs, YAML and release archives. The public HTTPS callback must forward the unmodified request and signature headers to POST /api/v1/payments/webhook without a query string. Require provider=wechat from payments/status. Enable auth, commerce and wechatPay only when the merchant setup and inventory are ready. Mock is development-only. A local fixture cannot certify merchant acceptance.
+Run the service-specific migrations separately on a fresh, bootstrapped destination before restoring service records. Stop and reconcile legacy data if the ledger is incompatible. A content bundle carries no executable side services or provider credentials. For the e-commerce template run the independent klz-shop binary, set SHOP_API_URL only on the frontend server and direct the merchant callback to the service. Verify payment readiness on its own origin. See the service README in klozon-modules/services/commerce for the deployment and key requirements.
 
 ## Migration and Build
 
@@ -60,10 +60,10 @@ After startup, make requests using actual site content:
 ```bash
 curl --fail-with-body 'http://127.0.0.1:8080/api/v1/singletons/site_config?site=<site>'
 curl --fail-with-body 'http://127.0.0.1:8080/api/v1/search?site=<site>&q=<keyword>&types=product,page'
-curl --fail-with-body 'http://127.0.0.1:8080/api/v1/orders/status?site=<site>'
+curl --fail-with-body 'http://127.0.0.1:8080/'
 ```
 
-For a site with `commerce` disabled, the last request must return HTTP 403 and `FEATURE_DISABLED`; with it enabled, the request returns normal capability status. Perform the equivalent check for `auth` through `/api/v1/auth/status?site=<site>`. There is no standalone `/health` route; do not describe capability endpoints as general health checks.
+The root URL checks the engine only. Validate each optional service separately and never point its credentials at the content API.
 
 ## Write Audit Trail
 

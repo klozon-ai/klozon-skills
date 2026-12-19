@@ -9,27 +9,31 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1] / "skills"
-CONTRACT = 1
-FEATURES = {"preflight": 1, "workflows": 2, "mcp": 2, "modules": 1, "observations": 1, "fleet": 1, "revisions": 1}
+CONTRACT = 2
+FEATURES = {"serviceHost": 1, "intake": 2, "preflight": 1, "workflows": 2, "mcp": 2, "modules": 1, "observations": 1, "fleet": 1, "revisions": 1}
 
 
 def verify():
     parser = argparse.ArgumentParser()
     parser.add_argument("--klz", default="klz")
+    parser.add_argument("--shop", help="also verify examples for the optional klz-shop executable")
     parser.add_argument("--installed", type=Path, help="compare with this installed skills directory")
     args = parser.parse_args()
     exe = shutil.which(args.klz)
+    shop = shutil.which(args.shop) if args.shop else None
     issues = []
+    if args.shop and not shop:
+        issues.append("SHOP_MISSING")
     checks = 0
     info = {}
     if not exe:
         issues.append("CLI_MISSING")
     else:
         exe = str(Path(exe).resolve())
-        env = {k:v for k,v in os.environ.items() if not k.startswith(("KLZ_", "KLOZON_"))}
+        env = {k:v for k,v in os.environ.items() if not k.startswith(("KLZ_", "KLOZON_", "SHOP_"))}
         with tempfile.TemporaryDirectory() as tmp:
-            def run(*argv):
-                return subprocess.run([exe,*argv], env=env, cwd=tmp, text=True,
+            def run(*argv, binary=exe):
+                return subprocess.run([binary,*argv], env=env, cwd=tmp, text=True,
                                       capture_output=True, timeout=15, check=True).stdout
 
             info = json.loads(run("version","--format","json"))["data"]
@@ -40,20 +44,32 @@ def verify():
                     issues.append("FEATURE_MISSING " + feature)
             cache = {}
 
-            def help_for(path):
-                if path not in cache:
-                    help_text = run(*path, "--help")
+            def help_for(path, binary=exe):
+                key = (binary, path)
+                if key not in cache:
+                    help_text = run(*path, "--help", binary=binary)
                     section = help_text.split("Usage:")[-1].split("Flags:")[0]
-                    subs = set(re.findall(r"^  ([a-z][\w-]*) +",section,re.M)) - {"klz"}
+                    subs = set(re.findall(r"^  ([a-z][\w-]*) +",section,re.M)) - {"klz", "klz-shop"}
                     flags = set(re.findall(r"--([a-z][\w-]*)",help_text))
-                    cache[path] = subs, flags
-                return cache[path]
+                    cache[key] = subs, flags
+                return cache[key]
 
             if not issues:
                 for path in ROOT.glob("**/*.md"):
                     for line, text in enumerate(path.read_text().splitlines(), 1):
                         if text.startswith("description:"):
                             continue
+                        match = re.match(r"^\s*klz-shop ([a-z][\w-]*)\b(.*)", text)
+                        if shop and match:
+                            binary = str(Path(shop).resolve())
+                            checks += 1
+                            if match[1] not in help_for((), binary)[0]:
+                                issues.append(f"{path.name}:{line} unknown command klz-shop {match[1]}")
+                            else:
+                                flags = help_for((match[1],), binary)[1]
+                                for flag in re.findall(r"--([a-z][\w-]*)", match[2]):
+                                    if flag not in flags:
+                                        issues.append(f"{path.name}:{line} unknown flag --{flag}")
                         for hit in re.finditer(r"\bklz ([a-z][\w-]*(?: [a-z][\w-]*){0,3})([^`|&]*)",text):
                             command=()
                             for word in hit[1].split():

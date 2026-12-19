@@ -1,27 +1,17 @@
 # Financial Reconciliation Commands
 
-## Capabilities and Read-Only Queries
+## Two separate services
 
-```http
-GET /api/v1/singletons/site_config?site=<site>
-GET /api/v1/payments/status?site=<site>
-GET /api/v1/views/<finance_view>?site=<site>&<declared_params>
-```
-
-```bash
-klz view run <finance_view> --site <site> --param <key>=<value> --format json
-```
-
-Prefer a pre-registered order/payment reconciliation view. Verify that its `role` permits `auditor`, its parameter types are correct, and it includes required amounts, statuses, timestamps, and transaction identifiers.
+Verify the site content configuration with `klz site describe --format json`. Use the independent klz-shop endpoint for payment status. Its tables are private to that service. Use the scoped read commands below or an authorized redacted reporting projection. Never query svc_ tables through views, routes or migrations. The generic audit log is not a settlement ledger.
 
 ## Read-only order evidence
 
 ```sh
-klz order list --limit 20 --offset 0 --format json
-klz order payments --id <id> --format json
+klz-shop list --limit 20 --offset 0
+klz-shop payments --id <id>
 ```
 
-Use order:read for order summaries and payment:read for payment rows. Page through the actual scope. Compare amount, currency, state, provider and transaction ID. Member HTTP endpoints only show the authenticated member’s orders. Report discrepancies for authorized investigation. Never invoke order reconcile during an audit because it can settle payments, finish refunds and release inventory.
+Use order:read for order summaries and payment:read for payment rows. Page through the actual scope. Compare amount, currency, state, provider and transaction ID. Member HTTP endpoints only show the authenticated member’s orders. Report discrepancies for authorized investigation. Never invoke klz-shop reconcile during an audit because it can settle payments, finish refunds and release inventory.
 
 ## Audit Evidence
 

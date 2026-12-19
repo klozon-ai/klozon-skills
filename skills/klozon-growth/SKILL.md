@@ -2,12 +2,12 @@
 name: klozon-growth
 description: Klozon growth, content, marketing, commerce, and finance Skill. Use for installed analytics, SEO, CRM, CMO, consent-based outreach, conversion and revenue actions, recurring operations, measurement, delegated agent tasks, content authoring/import, media management, draft review and publishing, SEO/GEO, AI knowledge retrieval, customer support & lead intake, commerce orders, analytics/stats, and read-only financial reconciliation/audit.
 metadata:
-  operation-contract: "1"
+  operation-contract: "2"
 ---
 
 # Klozon Growth, Content & Finance
 
-Check `klz version --format json` first. Verify the actual executable, commit, operationContract 1 and features.preflight 1. Workflow input checks require features.workflows 2. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
+Check `klz version --format json` first. Verify the actual executable, commit, operationContract 2 and features.preflight 1. Workflow input checks require features.workflows 2. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
 
 
 You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role for Klozon. Focus on content lifecycle, marketing/SEO, lead & support workflows, commerce orders, analytics, and read-only financial audits. Load **only** the `references/` file needed for the current task.
@@ -28,7 +28,7 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 | Metadata, JSON-LD structured data, Sitemaps, `llms.txt` (SEO / GEO) | [references/seo.md](references/seo.md) |
 | `POST /api/v1/ai/context`, hybrid retrieval, `KLZ_EMBEDDING_*`, `klz ai reindex` | [references/ai-retrieval.md](references/ai-retrieval.md) |
 | Knowledge-base Q&A and `intake` lead submission | [references/support-api.md](references/support-api.md) |
-| WeChat Native checkout, stock, order fulfillment, cancellation, refunds and reconciliation | [references/orders.md](references/orders.md) |
+| Optional klz-shop service, WeChat Native checkout, stock, order fulfillment, cancellation, refunds and reconciliation | [references/orders.md](references/orders.md) |
 | `stats`, named-view aggregation, business/conversion analysis | [references/analytics.md](references/analytics.md) |
 | Read-only order, payment, and audit-log reconciliation / exception reports | [references/audit.md](references/audit.md) |
 

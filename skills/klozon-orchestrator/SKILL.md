@@ -2,12 +2,12 @@
 name: klozon-orchestrator
 description: Klozon Agent orchestration, governance, and MCP Skill. Use for multi-site fleet governance, isolated workers, schedule activation, approvals, budgets and worker recovery, Agent registration, RBAC grant/revoke, job roles (klz role), least-privilege Tokens, Agent team roles (orchestrator/developer, goal/task), and MCP integration (klz mcp serve, Cursor/Claude Desktop allowlists).
 metadata:
-  operation-contract: "1"
+  operation-contract: "2"
 ---
 
 # Klozon Orchestrator, Governance & MCP
 
-Check `klz version --format json` first. Verify the actual executable, commit, operationContract 1 and features.preflight 1. Workflow input checks require features.workflows 2. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
+Check `klz version --format json` first. Verify the actual executable, commit, operationContract 2 and features.preflight 1. Workflow input checks require features.workflows 2. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
 
 
 You are acting in the **Orchestrator & Governance** role for Klozon. Focus on Agent permissions, Tokens, job roles, multi-agent team orchestration, and MCP integration. Load **only** the `references/` file needed for the current task.

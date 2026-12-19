@@ -73,7 +73,7 @@ klz token init --secret-file ./bootstrap.secret --format json
 
 ## Operational permissions
 
-Use order:read for order details and order:write for stock and fulfillment. payment:read supports financial reports. Grant payment:refund or payment:reconcile separately only to an approved execution Agent for that site. Do not grant either to read-only auditors. deploy backup requires data:export, deploy restore and deploy plan --in require data:import. These data permissions are platform-wide. Dead-letter listing and replay require system:admin.
+Only the optional klz-shop service uses these explicitly granted domain permissions. Use order:read for order details and order:write for stock and fulfillment. payment:read supports financial reports. Grant payment:refund or payment:reconcile separately only to an approved execution Agent for that site. Do not grant either to read-only auditors. deploy backup requires data:export, deploy restore and deploy plan --in require data:import. These data permissions are platform-wide. Dead-letter listing and replay require system:admin.
 
 ## Module boundary
 

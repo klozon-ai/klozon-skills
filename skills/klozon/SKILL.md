@@ -2,12 +2,12 @@
 name: klozon
 description: Lightweight router for Klozon's role-based Skills (klozon-fullstack, klozon-growth, klozon-orchestrator). Use when a Klozon task spans multiple roles or when no specific role Skill is already active. Prefer invoking the matching role Skill directly.
 metadata:
-  operation-contract: "1"
+  operation-contract: "2"
 ---
 
 # Klozon Platform Router
 
-Check `klz version --format json` first. Verify the actual executable, commit, operationContract 1 and features.preflight 1. Workflow input checks require features.workflows 2. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
+Check `klz version --format json` first. Verify the actual executable, commit, operationContract 2 and features.preflight 1. Workflow input checks require features.workflows 2. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
 
 
 Klozon provides a shared, Schema-driven backend and governance plane consumed by websites, apps, mini-programs, and AI clients.
@@ -23,7 +23,7 @@ Respond in the language of the user's latest request. Preserve commands, identif
 | Skill | When to Use |
 | --- | --- |
 | `klozon-fullstack` | Workflow and connector contracts, module catalogs, scaffolding, packaging, installation and Schema adaptation, `klz` install, `klz new`, `klz doctor`, `klz template init`, `klz starter`, Schema design/import, TS types, landing pages, templates & `@klozon-ai/core`, app/mini-program integration, declarative routes (`routes/*.yaml`), named SQL views (`views/*.sql`), DB migrations, `klz build` / `preview` / `deploy` / release |
-| `klozon-growth` | Installed analytics, SEO, CRM, CMO, outreach, conversion and revenue actions, recurring growth reviews and delegated tasks, content authoring/import, media, publishing (`--dry-run`), SEO/GEO, AI retrieval, support & leads (`intake`), orders, analytics, read-only financial audit |
+| `klozon-growth` | Installed analytics, SEO, CRM, CMO, outreach, conversion and revenue actions, recurring growth reviews and delegated tasks, content authoring/import, media, publishing (`--dry-run`), SEO/GEO, AI retrieval, support & leads (`intake`), optional klz-shop orders, analytics, read-only financial audit |
 | `klozon-orchestrator` | Multi-site fleet governance, schedule activation, workflow history, site metrics, queue diagnostics, credential rotation, approvals, budgets and worker recovery, Agent registration, RBAC & Tokens, `klz role`, team roles (`orchestrator`/`developer`, `goal`/`task`), MCP workspace hosts and two-phase delegation |
 
 ## Global Baseline

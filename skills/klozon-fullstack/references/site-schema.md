@@ -10,12 +10,12 @@ For new workspaces use [new-site.md](new-site.md). The chosen recipe initializes
 klz new <site> --dir <dir> --format json
 ```
 
-Inspect the generated `site_config`, including `siteType`, `capabilities`, navigation, and default Agents. Select `corporate-showcase`, `commerce-store`, or `member-portal` only when the Starter/preset combination supports the actual requirement; never enable extra capabilities just to bypass authorization.
+Inspect the generated `site_config`, including `siteType`, `capabilities`, navigation, and default Agents. Headless creates a base preset with page and site_config only. Read available presets and schema files before choosing a template. Pair publicIntake with an explicit intakeCapability. Capability flags do not install a service; never enable extra capabilities just to bypass authorization.
 
 ## Capability Upgrades
 
 ```bash
-klz site enable-capability --site <site> --feature auth,commerce --format json
+klz site enable-capability --site <site> --feature <feature> --format json
 ```
 
 ## Capability and Framework Declarations
@@ -38,7 +38,7 @@ For a workspace originally locked to a direct HTTPS tarball, also pass `--starte
 
 The upgrade validates existing schemas, engine/SDK ranges, and actual persisted capabilities before atomically replacing `template/` and the Starter lock. A failed precheck or installation must preserve the database, media, secrets, logs, and site configuration. Never use `--force-template` as permission to overwrite those resources.
 
-Declare only capabilities the user needs, such as `auth` and `commerce`. After execution, verify that menus append only missing items by `id`, role permissions are unioned, existing pages remain unchanged, and only missing Agents are registered.
+Declare only capabilities the user needs. Provision their implementing service separately. After execution, verify that menus append only missing items by `id`, role permissions are unioned, existing pages remain unchanged, and only missing Agents are registered.
 
 ## Schema and Types
 

@@ -46,7 +46,7 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 | 可编辑模块 | 搜索目录、检查契约、适配源码并分发测试过的归档 | [模块指南](skills/klozon-fullstack/references/modules.md) |
 | 持续运营 | [编写契约](skills/klozon-fullstack/references/automation.md)、[认领任务](skills/klozon-growth/references/automation.md)、检查用量与恢复执行 | [调度与审批](skills/klozon-orchestrator/references/automation.md) |
 | 跨域业务工作流 | 协同内容、AI 客服、线索、客户端交付、治理与效果衡量 | [平台工作流](skills/klozon-fullstack/references/platform-workflows.md) |
-| 订单管理 | 检查商城订单并辅助履约 | [订单管理](skills/klozon-growth/references/orders.md) |
+| 独立 klz-shop 服务 | 检查商城订单并辅助履约 | [订单管理](skills/klozon-growth/references/orders.md) |
 | 财务审计 | 以只读方式核对订单、支付与审计日志 | [财务审计](skills/klozon-growth/references/audit.md) |
 | 客服与线索 | 基于知识库回答问题，通过 `intake` 提交线索 | [客服 API](skills/klozon-growth/references/support-api.md) |
 | AI 检索 | 获取 AI 上下文、配置混合检索、重建向量索引 | [AI 检索](skills/klozon-growth/references/ai-retrieval.md) |
@@ -235,4 +235,4 @@ klozon-skills/
 
 ## 预检 Skill 与 CLI
 
-在本仓库执行 `python3 scripts/verify-cli.py --klz /path/to/klz`，核对实际可执行文件、提交、操作契约、功能版本及文档中 CLI 路径和参数。可加 `--installed ~/.agents/skills` 比较已安装的 Markdown 文件。检查只读，版本不符合或发现差异时退出非零。命令语法核验不替代真实站点与权限测试。
+在本仓库执行 `python3 scripts/verify-cli.py --klz /path/to/klz`，核对实际可执行文件、提交、操作契约、功能版本及文档中 CLI 路径和参数。可加 `--installed ~/.agents/skills` 比较已安装的 Markdown 文件。检查只读，版本不符合或发现差异时退出非零。命令语法核验不替代真实站点与权限测试。 如已安装独立交易服务，加 `--shop /path/to/klz-shop` 核验其命令示例。
