@@ -19,7 +19,7 @@ Respond in the language of the user's latest request. Preserve commands, identif
 | --- | --- |
 | `klozon-fullstack` | Workflow and connector contracts, editable module installation and adaptation, `klz` install, `klz new`, `klz doctor`, `klz template init`, `klz starter`, Schema design/import, TS types, landing pages, templates & `@klozon-ai/core`, app/mini-program integration, declarative routes (`routes/*.yaml`), named SQL views (`views/*.sql`), DB migrations, `klz build` / `preview` / `deploy` / release |
 | `klozon-growth` | Recurring growth reviews and delegated tasks, content authoring/import, media, publishing (`--dry-run`), SEO/GEO, AI retrieval, support & leads (`intake`), orders, analytics, read-only financial audit |
-| `klozon-orchestrator` | Schedule activation, approval queues, budgets and worker recovery, Agent registration, RBAC & Tokens, `klz role`, team roles (`orchestrator`/`developer`, `goal`/`task`), MCP integration |
+| `klozon-orchestrator` | Schedule activation, queue diagnostics, credential rotation, approvals, budgets and worker recovery, Agent registration, RBAC & Tokens, `klz role`, team roles (`orchestrator`/`developer`, `goal`/`task`), MCP integration |
 
 ## Global Baseline
 
