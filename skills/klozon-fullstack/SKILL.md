@@ -28,7 +28,7 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 | Declarative routes (`routes/*.yaml` + `sql/*.sql`, `klz route check/run`, `/api/v1/ext/{id}`) | [references/declarative-routes.md](references/declarative-routes.md) |
 | Named SQL views (`views/*.sql`, cross-table JOINs / complex aggregation) | [references/views.md](references/views.md) |
 | Site-local migrations, `--migrations-dir`, `db:migrate` tiers, production DDL | [references/db-permissions.md](references/db-permissions.md) |
-| `db migrate`, `klz data export/import`, `klz build`, `klz preview`, `klz deploy` (systemd/PM2/Docker), S3/Redis config, capability checks, `klz events` | [references/release.md](references/release.md) |
+| `db migrate`, `klz data export/import`, `klz build`, `klz preview`, `klz deploy` (plan, backup, restore, systemd/PM2/Docker), WeChat Pay configuration, S3/Redis config, capability checks, `klz events` | [references/release.md](references/release.md) |
 | Cross-domain platform coordination overview | [references/platform-workflows.md](references/platform-workflows.md) |
 
 ## Core Engineering Rules

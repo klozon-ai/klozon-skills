@@ -21,14 +21,14 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 | Metadata, JSON-LD structured data, Sitemaps, `llms.txt` (SEO / GEO) | [references/seo.md](references/seo.md) |
 | `POST /api/v1/ai/context`, hybrid retrieval, `KLZ_EMBEDDING_*`, `klz ai reindex` | [references/ai-retrieval.md](references/ai-retrieval.md) |
 | Knowledge-base Q&A and `intake` lead submission | [references/support-api.md](references/support-api.md) |
-| Commerce order inspection and fulfillment | [references/orders.md](references/orders.md) |
+| WeChat Native checkout, stock, order fulfillment, cancellation, refunds and reconciliation | [references/orders.md](references/orders.md) |
 | `stats`, named-view aggregation, business/conversion analysis | [references/analytics.md](references/analytics.md) |
 | Read-only order, payment, and audit-log reconciliation / exception reports | [references/audit.md](references/audit.md) |
 
 ## Role Rules & Boundaries
 
 - **Dry-run before high-risk writes**: Always preview price changes, bulk publishing/archiving, and deletions with `--dry-run`, show the Diff summary, and obtain explicit user confirmation before executing.
-- **Read-only financial audit**: When performing financial reconciliation or audit workflows per [references/audit.md](references/audit.md), remain strictly read-only—never mutate orders, payments, or audit logs (refunds and payment mutations are not supported).
+- **Read-only financial audit**: When performing financial reconciliation or audit workflows per [references/audit.md](references/audit.md), remain strictly read-only—never mutate orders, payments, or audit logs (order reconcile can mutate state and is outside read-only audit).
 - **No fabricated facts or side effects**:
   - Do not guess missing business/product facts during content import.
   - AI retrieval (`/api/v1/ai/context`) returns retrieved context and sources; ground answers strictly in returned sources and hand off when knowledge is insufficient.

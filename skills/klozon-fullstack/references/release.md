@@ -1,5 +1,22 @@
 # Release Commands
 
+## Plan and recover
+
+Run doctor for the target profile. Code updates exclude business tables by default. In the target workspace review the relevant plan. For published content use a clean seed directory. Protect backups as private customer data.
+
+```sh
+klz deploy plan -e test --format json
+klz deploy plan --content ./seed -e test --format json
+klz deploy backup --out ./backup-01 --format json
+klz deploy plan --in ./backup-01 -e test --format json
+```
+
+Make the backup on the source. Transfer it only to an authorized destination. Migrate an independent target with the same site name and separate credentials first. Inspect pending migrations, conflicts, counts and data.ready. After approval run `klz deploy restore --in ./backup-01 -e test --confirm <digest> --format json` using the reviewed target and conflict policy. Reject changed inputs and obtain a new plan. Verify actual orders, amounts, stock, content, media and site behavior before traffic cutover. Retain the original code and database for rollback. Restoration merges records and does not remove unrelated target rows. System tables and revision history are excluded. Object storage requires separate synchronization.
+
+## WeChat Native configuration
+
+Migration 0012_operations is required. Inject KLZ_PAYMENT_PROVIDER=wechat, KLZ_SESSION_SECRET (at least 32 bytes), KLZ_WECHAT_SITE, KLZ_WECHAT_APP_ID, KLZ_WECHAT_MCH_ID, KLZ_WECHAT_SERIAL, KLZ_WECHAT_PRIVATE_KEY_FILE, KLZ_WECHAT_PUBLIC_KEY_ID, KLZ_WECHAT_PUBLIC_KEY_FILE, KLZ_WECHAT_API_V3_KEY and KLZ_WECHAT_NOTIFY_URL into the server process. Keep secrets out of frontend variables, logs, YAML and release archives. The public HTTPS callback must forward the unmodified request and signature headers to POST /api/v1/payments/webhook without a query string. Require provider=wechat from payments/status. Enable auth, commerce and wechatPay only when the merchant setup and inventory are ready. Mock is development-only. A local fixture cannot certify merchant acceptance.
+
 ## Migration and Build
 
 ```bash
@@ -175,3 +192,14 @@ klz events dispatch --once --format json
 ```
 
 Declare Webhook subscriptions in the target site's `site_config.payload.webhooks` array (`event_type`, `url`, and `secret`). Delivery uses `POST` with a 5s timeout and headers `X-Klz-Event`, `X-Klz-Delivery`, and `X-Klz-Signature: sha256=<hex>` (HMAC-SHA256 over the raw body). Non-2xx responses and timeouts record `last_error` and retry with exponential backoff without blocking later events.
+
+## Failed event delivery
+
+Consumers sharing one database claim leased events. Configure shared Redis for cross-process cache invalidation. The default lease is 60s (KLZ_EVENTS_LEASE_DURATION). Deduplicate incoming webhooks by X-Klz-Delivery. A crash after remote acceptance and before the local receipt may cause redelivery.
+
+```sh
+klz events list --dead --format json
+klz events replay --id <id> --dry-run --format json
+```
+
+After operator approval use --confirm instead of --dry-run. Requeue only the specified dead letter. Check the cause and delivery logs afterward. Successful subscriber receipts are retained.

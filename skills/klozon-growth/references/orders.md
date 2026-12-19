@@ -1,29 +1,27 @@
-# Order Commands and Capability Boundaries
+# Orders and WeChat Pay
 
-## Available APIs
+Use `klz doctor --format json` in the target workspace. Check site, profile and Agent. Confirm `commerce`. The ecommerce-store template defaults to inquiry collection. WeChat checkout also requires auth and wechatPay, the merchant service, CNY prices and inventory managed by product slug. An order_inquiry record proves only that an inquiry arrived.
 
-These endpoints require `capabilities.commerce`. Order and cart endpoints are authenticated by the end-user storefront/BFF session (never an administrative Agent Token, and never pass raw user session tokens through the AI agent context).
+## Member checkout
 
-```http
-GET /api/v1/orders/status?site=<site>
-GET /api/v1/orders?site=<site>
-GET /api/v1/orders/<id>?site=<site>
-POST /api/v1/orders?site=<site>
-POST /api/v1/payments?site=<site>
-Content-Type: application/json
+Only the storefront should handle customer login and password. Never pass customer passwords, session tokens or merchant keys to an Agent. Use the member SDK createStorefront for login, checkout, payment and order lookup. Keep one requestKey per checkout and reuse it for identical retries. The trusted order amount comes from the backend. A QR code proves only that prepay succeeded. Verify paid status before shipping.
 
-{"orderId":"<order-id>"}
+## Operator actions
+
+```sh
+klz order list --limit 20 --offset 0 --format json
+klz order get --id <id> --format json
+klz order inventory --slug <slug> --format json
+klz order inventory --slug <slug> --set <quantity> --dry-run --format json
+klz order cancel --id <id> --dry-run --format json
+klz order ship --id <id> --carrier <carrier> --tracking <tracking> --dry-run --format json
+klz order complete --id <id> --dry-run --format json
+klz order refund --id <id> --dry-run --format json
+klz order reconcile --id <id> --dry-run --format json
 ```
 
-`POST /orders` creates an order from the current user's cart. Payment creation belongs to the payment flow and is not proof of completed fulfillment.
+Run only the requested action. Show site, order, amount, currency, current and intended states. After explicit approval replace --dry-run with --confirm and re-read the result. Inventory is available units, independent of the display field stock. Avoid sharing shipping details outside fulfillment.
 
-## Fulfillment Boundaries
+Cancel only pending orders. For WeChat, closing requires gateway confirmation before stock is returned. Ship only paid orders. Mark completed only after delivery evidence. Refund supports the entire paid amount before shipment. For refunding, check status using the same refund reference via order reconcile. A timeout or PROCESSING is not a successful refund. Never fabricate a callback or change database rows. Escalate partial refunds, post-shipping returns or unresolved discrepancies to the merchant.
 
-Current endpoints do not provide shipping, logistics, order cancellation, refunds, administrative all-order queries, or fulfillment-state transitions. If the business needs these actions, implement corresponding backend endpoints first with these constraints:
-
-- Administrative authentication, Agent site scope, and `order:write` permission checks;
-- An explicit state machine and conflict responses for invalid transitions;
-- Dry-run change confirmations, auditing, and idempotency;
-- Tests covering actual behavior.
-
-A payment webhook is a payment-provider callback entry point, not an endpoint for manual fulfillment or refunds. Do not use `klz content update` or direct database writes to fabricate order states.
+The read commands require order:read. Inventory and fulfillment require order:write. Refund and reconcile require distinct payment:refund and payment:reconcile permissions. During read-only audit use order payments with payment:read, never order reconcile.

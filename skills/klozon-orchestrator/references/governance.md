@@ -70,3 +70,7 @@ klz token init --secret-file ./bootstrap.secret --format json
 > On Windows (PowerShell), skip `umask`/`chmod` (Unix-only); create or restrict `./bootstrap.secret` with Windows ACLs if needed, or run `klz token bootstrap-secret` directly as in [quickstart.md](quickstart.md).
 
 `bootstrap-secret` can be registered only once in a database without Agents, Tokens, or bootstrap state. After successful `token init`, the secret is permanently invalidated without requiring a TTY. Protect the secret and delete its file when security policy permits. Both successful and failed registration and consumption are recorded in `audit_logs`.
+
+## Operational permissions
+
+Use order:read for order details and order:write for stock and fulfillment. payment:read supports financial reports. Grant payment:refund or payment:reconcile separately only to an approved execution Agent for that site. Do not grant either to read-only auditors. deploy backup requires data:export, deploy restore and deploy plan --in require data:import. These data permissions are platform-wide. Dead-letter listing and replay require system:admin.
