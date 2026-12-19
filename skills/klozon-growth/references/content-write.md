@@ -20,7 +20,7 @@ klz content batch --site <site> --type <type> --file ./drafts.json --format json
 
 Batch writes are atomic. First ensure every slug in the array is unique within its site and type, and every status is `draft`. Before retrying, query existing slugs; import commands do not automatically upsert.
 
-Use a patch JSON object for partial corrections:
+For existing published records that need review use [revisions](publishing.md) before any live change. Direct update immediately changes the target. Use a patch JSON object for partial corrections:
 
 ```bash
 klz content update --site <site> --type <type> --slug <slug> --file ./patch.json --dry-run --format json

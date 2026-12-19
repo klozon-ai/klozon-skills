@@ -151,7 +151,7 @@ klz data import --in ./bundle --site my-site --db-driver postgres -e prod --on-c
 
 Key behaviors:
 - **Table classification**: `contents` and `media_assets` delegate to the `content export/apply` pipeline (schema-validated and idempotent). All other non-system business tables are exported as dialect-neutral `tables/<table>.ndjson` in foreign-key topological order.
-- **System & structural isolation**: Structural/derived tables (`schema_migrations`, `contents_fts*`, `sqlite_*`) are never exported or imported. System tables (`rbac_roles`, `agents`, `api_tokens`, `bootstrap_state`, `audit_logs`, `klz_meta`, `events_outbox`, `content_embeddings`) are excluded by default and rejected on import unless `--include-system` is explicitly passed.
+- **System & structural isolation**: Local revision history (`content_revisions`) is never transported. Structural/derived tables (`schema_migrations`, `contents_fts*`, `sqlite_*`) are never exported or imported. System tables (`rbac_roles`, `agents`, `api_tokens`, `bootstrap_state`, `audit_logs`, `klz_meta`, `events_outbox`, `content_embeddings`) are excluded by default and rejected on import unless `--include-system` is explicitly passed.
 - **Conflict strategies & permissions**: `--on-conflict` supports `fail` (default), `skip`, and `upsert`. `data:export` and `data:import` are platform-level permissions (default `admin`-only; granting to non-`admin` agents requires `--allow-platform`).
 
 ## Outbox Event Dispatch and Webhooks

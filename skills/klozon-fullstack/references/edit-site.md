@@ -4,6 +4,8 @@ Start from the cheapest layer that satisfies the request. Do not read the whole 
 
 Resolve <frontend> from klozon.yaml. Common layouts include template and template/astro. The template.routes, template.editMap and template.generated fields are optional. When absent, inspect the template README or the relevant page. Keep upload queues outside the content directory.
 
+For review before changing live content, prefer `klz content revision create --type <type> --slug <slug> --file patch.json --format json` after a dry run. Preview the resulting ID via `klz content revision preview --type <type> --slug <slug> --id <id> --format json`. Keep the process open and use `klz dev --api-url <apiUrl> --host 127.0.0.1 --web-port 4322` locally. Hand off the ID and diff to the publisher. Never publish to preview. Ordinary unpublished drafts still use CLI review.
+
 ## Decision table
 
 | Request | Change here | Commands |

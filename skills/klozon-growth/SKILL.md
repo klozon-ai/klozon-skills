@@ -17,7 +17,7 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 | Task | Load Reference |
 | --- | --- |
 | Content cleanup, bulk import, `content create/batch`, `klz media` upload/list/delete | [references/content-write.md](references/content-write.md) |
-| Draft review, `set-status` publish/archive, bulk status updates | [references/publishing.md](references/publishing.md) |
+| Content revisions, private preview, rollback, draft review, `set-status` publish/archive, bulk status updates | [references/publishing.md](references/publishing.md) |
 | Metadata, JSON-LD structured data, Sitemaps, `llms.txt` (SEO / GEO) | [references/seo.md](references/seo.md) |
 | `POST /api/v1/ai/context`, hybrid retrieval, `KLZ_EMBEDDING_*`, `klz ai reindex` | [references/ai-retrieval.md](references/ai-retrieval.md) |
 | Knowledge-base Q&A and `intake` lead submission | [references/support-api.md](references/support-api.md) |
