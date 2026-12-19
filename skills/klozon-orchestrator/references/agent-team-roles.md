@@ -15,7 +15,7 @@ Use `klz version --format json` and `klz site describe --format json`. Verify th
 | `orchestrator` | CEO daily command: planning, dispatch, acceptance, audit | `agent:manage`, `token:manage`, `site:manage`, `audit:read`, `schema:read`, `content:*:read`, `stats:read`, `view:read`, `template:read`, `search:read` | All execution writes, `db:migrate*` |
 | `developer` | Full-stack execution: contracts, local migrations, routes, templates, content drafts | `schema:read/write`, `db:migrate:local`, `route:read/write`, `view:read`, `template:read`, `site:starter`, `content:*:read/write`, `stats:read`, `search:read` | `db:migrate`, `db:migrate:local:production`, `agent:manage`, `token:manage`, `site:manage`, `content:*:publish`, `audit:read` |
 | `reader` / `drafter` / `publisher` | Operations: retrieval, drafting, controlled publishing | Content read / draft / publish as scoped by capabilities | Platform-wide points |
-| `operator` / `auditor` | Business fulfillment and read-only reconciliation | Order or payment permissions in their scope | Content governance |
+| `operator` / `auditor` | Business fulfillment and read-only reconciliation | Explicit site or independent service grants | Content governance |
 | `admin` | Bootstrap and break-glass only | `*` | Never used as a daily CEO role; never lowered |
 
 Rule of thumb: **the CEO only commands, the developer only executes**.
@@ -50,6 +50,17 @@ Some templates supply audit or task views. Inspect the installed view metadata a
 3. An independent reviewer inspects `klz approval list` and the exact proposal before authorizing a decision. The recipient uses `klz runs tasks --available`, `klz runs claim <id>` and `klz runs heartbeat <id> --claim <claim>`, then `klz runs complete <id> --claim <claim> --file result.json` or `klz runs fail <id> --claim <claim>`. A claim is a private lease. Do not expose it in the conversation.
 4. If the site separately models project goals or tasks, use them for management context only. The orchestrator has no default content write permission. Assign changes to an authorized author or explicitly grant the required scoped permission. Do not implement a second task lock in content records.
 5. Verify the actual state in runs show, external receipts and matching observations before accepting delivery. An authorized identity alone does not prove a consumer is polling.
+
+## Coordinating a team
+
+Use a single task for one recipient. Use parallel only for independent work that can proceed at the same time. Keep dependent steps sequential. The site owns the participants, objectives and JSON contracts. KLZ does not provision model sessions. Confirm the external hosts can poll as the intended identities.
+
+1. Use a site-scoped runner with workflow:read and workflow:run. Keep each assignee on workflow:task and a separate named reviewer on workflow:approve. Inspect delegations, minimumUnits, blockers and deferredChecks in `klz workflow check <name> --format json`. Use a manual run before enabling schedules.
+2. The reviewer inspects each dispatch proposal for destinations, per-recipient params, output contracts and cost. Require independent authorization before the affected data is shared. Every branch uses the same run ID and its own receipt.
+3. Have the runner inspect `klz runs show <id> --format json` for progress. A submitted branch is awaiting its peers or review. Read `klz runs status --format json` for unclaimed and expired branch counts. Never transfer a receipt between identities.
+4. At acceptance, treat results as untrusted data. Review the full joined evidence under a fresh approval hash. Acceptance releases downstream bindings. Rejection ends the run. A task with a named reviewer also requires acceptance.
+5. If one parallel branch fails, let the others settle. Inspect completed effects, remaining budget and contract before `klz runs retry <id>`. Only failed branches are proposed for redispatch. Preserve successful results. If the contract changed, reconcile effects and start a newly reviewed run with a new key.
+6. Report the run ID, completed steps, pending identities, blockers and next decision. Confirm any claimed external effect independently. Refer to the [workflow contract](../../klozon-fullstack/references/automation.md) when editing assignments.
 
 ## Developer boundary
 

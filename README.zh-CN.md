@@ -34,7 +34,7 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 | 站点架构 | 初始化站点、安全升级 Starter、启用能力、导入 SQL Schema、导出 TypeScript 类型 | [站点与 Schema](skills/klozon-fullstack/references/site-schema.md) |
 | 客户端接入 | 让网站、App、小程序及其他 HTTP 客户端复用 Klozon 服务契约 | [客户端接入](skills/klozon-fullstack/references/client-integration.md) |
 | Agent 治理 | 注册 Agent、配置 RBAC、同步权限、管理 Token，并用 `klz role` 维护岗位角色 | [Agent 治理](skills/klozon-orchestrator/references/governance.md) |
-| Agent 团队角色 | 使用 `orchestrator` / `developer` 角色，通过任务租约交接并独立审批，遵守视图角色等级 | [Agent 团队角色](skills/klozon-orchestrator/references/agent-team-roles.md) |
+| Agent 团队角色 | 使用 `orchestrator` / `developer` 角色，通过独立租约并行派发任务、验收汇合结果并单独重试失败分支 | [Agent 团队角色](skills/klozon-orchestrator/references/agent-team-roles.md) |
 | 内容创作 | 校验、创建、局部更新和批量导入内容，上传媒体 | [内容创作](skills/klozon-growth/references/content-write.md) |
 | 内容发布 | 审核草稿，安全地发布、归档或批量更新内容 | [内容发布](skills/klozon-growth/references/publishing.md) |
 | 落地页 | 构建结构化营销页面、内容区块与转化 CTA | [落地页](skills/klozon-fullstack/references/landing.md) |

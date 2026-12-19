@@ -20,3 +20,7 @@ For authorized measurements use `klz runs record <id> --metric <name> --unit <un
 ## Multiple sites
 
 For a permitted comparison use fleet report or fleet metrics through the operator. Keep site, environment, workflow digest, observation window and units attached to every result. A missing site or failed request means unknown coverage. Never send one site's records or contact data to another. Obtain approval separately for each site before acting.
+
+## Shared runs
+
+In a parallel step use only your assigned input and receipt. A sibling may be processing the same run ID. Confirming a result completes only your branch. Report pending review until the named reviewer has accepted the combined result. Do not request a sibling token, publish on the basis of submission, or redo a previously submitted branch when a peer retries.

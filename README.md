@@ -34,7 +34,7 @@ Skill instructions are written in English for consistent behavior across clients
 | Site architecture | Initialize sites, upgrade Starters safely, enable capabilities, import SQL Schemas, and export TypeScript types | [Site & Schema](skills/klozon-fullstack/references/site-schema.md) |
 | Client integration | Connect web, app, mini-program, and other HTTP clients to the same Klozon service contracts | [Client integration](skills/klozon-fullstack/references/client-integration.md) |
 | Agent governance | Register Agents, configure RBAC, sync permissions, manage Tokens, and maintain job roles with `klz role` | [Governance](skills/klozon-orchestrator/references/governance.md) |
-| Agent team roles | Use the `orchestrator` / `developer` roles, delegate through execution leases with independent review, and respect view role levels | [Agent team roles](skills/klozon-orchestrator/references/agent-team-roles.md) |
+| Agent team roles | Use the `orchestrator` / `developer` roles, dispatch parallel tasks with private leases, and independently accept joined results | [Agent team roles](skills/klozon-orchestrator/references/agent-team-roles.md) |
 | Content authoring | Validate, create, patch, and bulk-import content; upload media | [Content](skills/klozon-growth/references/content-write.md) |
 | Publishing | Review drafts and publish, archive, or bulk-update content safely | [Publishing](skills/klozon-growth/references/publishing.md) |
 | Landing pages | Build structured campaign pages, sections, and conversion CTAs | [Landing pages](skills/klozon-fullstack/references/landing.md) |

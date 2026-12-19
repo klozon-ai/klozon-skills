@@ -1,9 +1,9 @@
 # Site-owned workflows
 
-Check `klz version`, `klz workflow --help` and `klz doctor --format json` at the site root. An operator applies migrations through 0014 on older sites. Use JSON output for authenticated operations. Keep business decisions in editable site modules and external Agents. Inspect the user's local changes before editing anything.
+Check `klz version`, `klz workflow --help` and `klz doctor --format json` at the site root. Drain or cancel old runs before switching the CLI and workers. An authorized operator backs up the site and applies migrations through 0015. The branch inbox does not adopt legacy claims. Use JSON output for authenticated operations. Keep business decisions in editable site modules and external Agents. Inspect the user's local changes before editing anything.
 
 1. Inspect `klz workflow list`, `klz schedule list`, `klz module inspect <name>` and `klz schema show --type <type>`. Ask the runner to check `klz runs status` and resolve orphaned runs under their original contract. Coordinate a pause and account for pending jobs before changing active dependencies.
-2. Create `workflows/<name>.yaml`. Start with manual invocation and a dedicated runner. Each of 1–64 steps has a unique id, optional positive units (default 1), and exactly one of run, task or connector. Use full-value references to input or earlier outputs. Bind only fields the recipient needs.
+2. Create `workflows/<name>.yaml`. Start with manual invocation and a dedicated runner. Each of 1–64 steps has a unique id, positive units (default 1 per branch), and exactly one of run, task, parallel or connector. Use full-value references to input or earlier outputs. Bind only fields the recipient needs.
 3. A module supplies its own output contract. For a task or connector, declare output using module Field syntax. Example for a site that already has a matching module and Agent:
 
 ```yaml
@@ -41,3 +41,26 @@ Keep separate workspaces, database identities, connector secrets and runtime fil
 ## Input and readiness contracts
 
 Declare inputs as a mapping of names to typed fields. Example `inputs: {count: {type: integer, default: 3}}`. A required input cannot also have a default. Only bind guaranteed fields. Timers cannot supply required caller inputs. Events supply eventId, event, entityType and entityId. Verify upstream object properties, array item types and outputs. Invalid workflow dependencies are quarantined during dispatch. Restore the exact reviewed contract before retry or review a new run. Never report a successful release check as a live delivery.
+
+## Parallel branches and independent acceptance
+
+Place this step under steps in a site-owned workflow. Choose 2–16 distinct registered assignees. Keep the reviewer independent from the runner and all assignees. Each branch declares its own params and output. Validate against previously declared inputs and outputs only. Never pass credentials or entire unrelated records.
+
+```yaml
+  - id: collect
+    reviewer: gate
+    parallel:
+      left:
+        params: {brief: "${input.text}"}
+        output: {type: string}
+      right:
+        params: {limit: 3}
+        output: {type: integer}
+  - id: merge
+    task: writer
+    reviewer: gate
+    params: {note: "${collect.left}", count: "${collect.right}"}
+    output: {type: string}
+```
+
+Declare text as a required string input. Budget at least three units plus an allowance for retries. Parallel units must cover the number of branches. Each retained result discounts redispatch by one unit. All results share the bounded checkpoint. Keep large artifacts in authorized storage and pass small references. Verify the participant plan, test isolated claims, and confirm no downstream task appears before acceptance. See the [team procedure](../../klozon-orchestrator/references/agent-team-roles.md).

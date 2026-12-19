@@ -59,3 +59,7 @@ Check the installed binary with `klz version` and `klz mcp serve --help` before 
 - Write Tools (`content_create`, `content_patch`, and `content_set_status`) default to `dry_run: true` and return only a Diff and one-time `confirm_token` (5-minute TTL, bound to parameters and Token identity, stored in process memory).
 - Persistence requires a second call with identical parameters, `dry_run: false`, and the `confirm_token`. Enable per-call human approval for write Tools in the MCP host.
 - Read Tools time out after `10s`; write Tools time out after `30s`. A single text response is limited to `64 KiB`; larger responses are truncated with pagination guidance.
+
+## Parallel work
+
+Use one host per identity. In workflow_check inspect delegations before enqueue. Branches share the run ID. Each host claims independently and receives only its bound input. A sibling heartbeat does not invalidate another branch preview. Check progress with runs_show as the runner. The named reviewer reads approval_list twice, for dispatch and acceptance. Verify proposal.stage and use the corresponding fresh approval hash and a separate confirmation for each decision. Never copy one host's confirmations into another host.
