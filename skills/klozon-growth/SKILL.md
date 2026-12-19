@@ -1,6 +1,6 @@
 ---
 name: klozon-growth
-description: Klozon growth, content, marketing, commerce, and finance Skill. Use for content authoring/import, media management, draft review and publishing, SEO/GEO, AI knowledge retrieval, customer support & lead intake, commerce orders, analytics/stats, and read-only financial reconciliation/audit.
+description: Klozon growth, content, marketing, commerce, and finance Skill. Use for recurring operations, measurement, delegated agent tasks, content authoring/import, media management, draft review and publishing, SEO/GEO, AI knowledge retrieval, customer support & lead intake, commerce orders, analytics/stats, and read-only financial reconciliation/audit.
 ---
 
 # Klozon Growth, Content & Finance
@@ -16,6 +16,7 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 
 | Task | Load Reference |
 | --- | --- |
+| Recurring operations, measurement, delegated Agent tasks | [references/automation.md](references/automation.md) |
 | Content cleanup, bulk import, `content create/batch`, `klz media` upload/list/delete | [references/content-write.md](references/content-write.md) |
 | Content revisions, private preview, rollback, draft review, `set-status` publish/archive, bulk status updates | [references/publishing.md](references/publishing.md) |
 | Metadata, JSON-LD structured data, Sitemaps, `llms.txt` (SEO / GEO) | [references/seo.md](references/seo.md) |

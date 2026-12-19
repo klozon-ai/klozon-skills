@@ -1,6 +1,6 @@
 ---
 name: klozon-orchestrator
-description: Klozon Agent orchestration, governance, and MCP Skill. Use for Agent registration, RBAC grant/revoke, job roles (klz role), least-privilege Tokens, Agent team roles (orchestrator/developer, goal/task), and MCP integration (klz mcp serve, Cursor/Claude Desktop allowlists).
+description: Klozon Agent orchestration, governance, and MCP Skill. Use for schedule activation, approvals, budgets and worker recovery, Agent registration, RBAC grant/revoke, job roles (klz role), least-privilege Tokens, Agent team roles (orchestrator/developer, goal/task), and MCP integration (klz mcp serve, Cursor/Claude Desktop allowlists).
 ---
 
 # Klozon Orchestrator, Governance & MCP
@@ -16,6 +16,7 @@ You are acting in the **Orchestrator & Governance** role for Klozon. Focus on Ag
 
 | Task | Load Reference |
 | --- | --- |
+| Schedule activation, approvals, budgets and worker recovery | [references/automation.md](references/automation.md) |
 | Agent registration, grant/revoke, `agent sync`, suspension, removal, Tokens, `klz role` | [references/governance.md](references/governance.md) |
 | `orchestrator` / `developer` roles, CEO dispatch and acceptance with `goal` / `task`, `site:starter` | [references/agent-team-roles.md](references/agent-team-roles.md) |
 | `klz mcp serve`, Claude Desktop / Cursor config, Tool allowlists, two-phase confirmation | [references/mcp.md](references/mcp.md) |

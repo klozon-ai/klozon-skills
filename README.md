@@ -41,6 +41,7 @@ Skill instructions are written in English for consistent behavior across clients
 | MCP integration | Configure Cursor or Claude Desktop, Tool allowlists, and two-phase writes | [MCP](skills/klozon-orchestrator/references/mcp.md) |
 | Named SQL views | Create and run reusable views for JOINs and complex aggregation | [Views](skills/klozon-fullstack/references/views.md) |
 | Analytics | Aggregate stats and analyze business performance or conversions | [Analytics](skills/klozon-growth/references/analytics.md) |
+| Recurring operations | [Author contracts](skills/klozon-fullstack/references/automation.md), [delegate tasks](skills/klozon-growth/references/automation.md) and monitor runs | [Schedules and approvals](skills/klozon-orchestrator/references/automation.md) |
 | Cross-domain workflows | Coordinate content, AI support, lead intake, client delivery, governance, and measurement | [Platform workflows](skills/klozon-fullstack/references/platform-workflows.md) |
 | Orders | Review commerce orders and assist with fulfillment | [Orders](skills/klozon-growth/references/orders.md) |
 | Financial audit | Reconcile orders, payments, and audit logs in read-only workflows | [Audit](skills/klozon-growth/references/audit.md) |
