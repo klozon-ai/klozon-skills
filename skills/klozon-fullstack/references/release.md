@@ -2,7 +2,7 @@
 
 ## Plan and recover
 
-Run doctor for the target profile. Code updates exclude business tables by default. In the target workspace review the relevant plan. For published content use a clean seed directory. Protect backups as private customer data.
+Use `klz doctor --intent deploy -e test --format json` for the intended target profile. Run `klz check --profile release` on reviewed code. It executes module fixtures, including user scripts. Validate actual responses and rendered pages after deployment. Code updates exclude business tables by default. In the target workspace review the relevant plan. For published content use a clean seed directory. Protect backups as private customer data.
 
 ```sh
 klz deploy plan -e test --format json

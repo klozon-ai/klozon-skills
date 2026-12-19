@@ -22,7 +22,7 @@ The default is corporate-standard. For a styled template use `--style <style> --
 Read siteDir, warnings, recovery and next. When install fails after initialization, enter siteDir and follow [troubleshooting.md](troubleshooting.md). Never repeat init, setup or token bootstrap. If you deliberately used `--install=false`, install dependencies in the actual frontend directory while preparing the content.
 
 ```sh
-klz doctor --format json
+klz doctor --intent build --format json
 klz site describe --format json
 ```
 
@@ -48,4 +48,4 @@ klz content apply --dir ./.drafts/content --dry-run --format json
 
 Review changed values and publication status. Existing live records remain live unless explicitly transitioned. For isolated edits of published content follow [edit-site.md](edit-site.md). Obtain confirmation for price changes, batch publication, archiving or deletion. Repeat the reviewed command without --dry-run only when authorized.
 
-Run `klz check --format json` after contract or frontend changes. Start `klz dev` or `klz serve` for headless. Verify the target API field and rendered content where applicable. Never publish an ordinary draft just for preview. Report the site, URLs, visibility and any unresolved issues.
+Run `klz check --profile quick --format json` for contract feedback and `klz check --profile release --format json` on trusted code after contract or frontend changes. Start `klz dev` or `klz serve` for headless. Verify the target API field and rendered content where applicable. Never publish an ordinary draft just for preview. Report the site, URLs, visibility and any unresolved issues.

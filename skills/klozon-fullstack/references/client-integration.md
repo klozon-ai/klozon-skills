@@ -27,7 +27,7 @@ Common public service endpoints include:
 | AI retrieval context | `POST /api/v1/ai/context?site=<site>` |
 | Schema-declared public intake | `POST /api/v1/intake/<type>?site=<site>` |
 
-Use the site's declared fields, filters, pagination, and response contract. List queries have a server-side page-size limit; detail endpoints do not accept list-only parameters. See [template-sdk.md](template-sdk.md), [support-api.md](support-api.md), and [ai-retrieval.md](ai-retrieval.md) for endpoint-specific rules.
+Use the site's declared fields, filters, pagination, and response contract. List queries have a server-side page-size limit; detail endpoints do not accept list-only parameters. See [template-sdk.md](template-sdk.md), [support-api.md](../../klozon-growth/references/support-api.md), and [ai-retrieval.md](../../klozon-growth/references/ai-retrieval.md) for endpoint-specific rules.
 
 ## Capabilities Are Not Authorization
 

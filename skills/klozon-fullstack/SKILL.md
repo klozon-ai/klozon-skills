@@ -1,9 +1,14 @@
 ---
 name: klozon-fullstack
 description: Klozon full-stack engineering & site-building Skill. Use for site-owned workflow yaml, connectors, module discovery, catalog distribution and schema adaptation, klz installation, klz new, klz doctor, klz template init & klz starter, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/deploy/release operations.
+metadata:
+  operation-contract: "1"
 ---
 
 # Klozon Full-Stack Engineering & Site Building
+
+Check `klz version --format json` first. Verify the actual executable, commit, operationContract 1 and features.preflight 1. Workflow input checks require features.workflows 2. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
+
 
 You are acting in the **Full-Stack (Engineering & Site Building)** role for Klozon. Load **only** the `references/` file needed for the current task—never load the entire directory.
 

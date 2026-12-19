@@ -1,9 +1,14 @@
 ---
 name: klozon
 description: Lightweight router for Klozon's role-based Skills (klozon-fullstack, klozon-growth, klozon-orchestrator). Use when a Klozon task spans multiple roles or when no specific role Skill is already active. Prefer invoking the matching role Skill directly.
+metadata:
+  operation-contract: "1"
 ---
 
 # Klozon Platform Router
+
+Check `klz version --format json` first. Verify the actual executable, commit, operationContract 1 and features.preflight 1. Workflow input checks require features.workflows 2. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
+
 
 Klozon provides a shared, Schema-driven backend and governance plane consumed by websites, apps, mini-programs, and AI clients.
 

@@ -2,7 +2,7 @@
 
 > Prerequisite: an initialized Klozon site workspace with `KLZ_TOKEN`. If none exists, never write standalone HTML; create one via [new-site.md](new-site.md).
 >
-> Scope note: This file covers single-page campaign/landing pages (`page` type). If the request involves a full multi-page site or custom navigation architecture, combine [new-site.md](new-site.md), [site-schema.md](site-schema.md), and [content-write.md](content-write.md).
+> Scope note: This file covers single-page campaign/landing pages (`page` type). If the request involves a full multi-page site or custom navigation architecture, combine [new-site.md](new-site.md), [site-schema.md](site-schema.md), and [content-write.md](../../klozon-growth/references/content-write.md).
 
 ```bash
 klz schema show --type page --format json

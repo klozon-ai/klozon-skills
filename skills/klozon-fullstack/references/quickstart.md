@@ -70,7 +70,7 @@ klz serve --host 127.0.0.1 --port 8080
 klz agent register --name mcp-editor --role publisher --sites my-site --format json
 ```
 
-Have a human operator issue the `mcp-editor` token out-of-band (never in model-visible stdout) and store it directly in the MCP host environment, then follow [mcp.md](mcp.md) to configure the client and verify connectivity.
+Have a human operator issue the `mcp-editor` token out-of-band (never in model-visible stdout) and store it directly in the MCP host environment, then follow [mcp.md](../../klozon-orchestrator/references/mcp.md) to configure the client and verify connectivity.
 
 ## 4. Local Development, Build, and Preview
 

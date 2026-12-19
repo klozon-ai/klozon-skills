@@ -6,13 +6,7 @@ serve it. Roles are stored in `rbac_roles`; each Agent holds its own Token.
 
 ## Capability probe first
 
-Run `klz version` before relying on any role, permission point, or command that
-may be newer than the installed binary. Check for `orchestrator` / `developer`
-in `klz role list`, `site:starter` on `site upgrade-template`, and the `goal` /
-`task` schemas plus `audit_trail` / `task_board` views in the Starter. If the
-binary or Starter does not support them, say plainly that an upgrade is
-required. Do not emulate the missing capability by sharing an `admin` Token,
-editing the database, or bypassing the CLI.
+Use `klz version --format json` and `klz site describe --format json`. Verify the real role and installed schemas before choosing an operation. Project-specific goal/task records and named views are optional. Their absence does not imply an outdated site.
 
 ## Built-in role matrix
 
@@ -47,27 +41,15 @@ role must appear in this ladder, or access is denied rather than granted:
 
 A `developer` cannot read an `auditor`-level view such as `audit_trail`; ask the
 CEO (`orchestrator`) to run it, or use a lower-role view for validation. The
-Starter ships `audit_trail` (auditor level) and `task_board` (reader level).
+Some templates supply audit or task views. Inspect the installed view metadata and allowed parameters first.
 
-## CEO dispatch and acceptance loop
+## Delegation and acceptance
 
-Goals and tasks are content types shipped by the Starter, not engine tables.
-Do not create new tables or commands for them.
-
-1. `klz schema show --type goal --format json` and
-   `klz schema show --type task --format json` before writing; never guess
-   fields.
-2. CEO creates a `goal` (owner, metric, target value, acceptance criteria) and
-   `task` records with `assignedAgent` / `assignedRole`, `taskStatus`,
-   `priority`, and `sourceRef` pointing to the origin record.
-3. The executing Agent claims work with
-   `klz content list --type task --filter assignedAgent=<self>` and reports
-   progress by updating `taskStatus` and handoff `notes`.
-4. CEO accepts with `klz view run task_board --param assignedAgent=<agent>`
-   and reviews decisions with `klz view run audit_trail --param agentName=<agent>`.
-   Check the declared `role` before running a view.
-5. Content lifecycle writes are audited. High-risk changes still require
-   `--dry-run` and confirmation before execution.
+1. A single scoped Agent can analyze data or run read-only modules. A connector binds a fixed destination. It does not create an Agent.
+2. Use `klz workflow list` for discovery and `klz workflow check <name>` under the declared runner for live access checks. A delegated task needs a registered active assignee and a separate eligible reviewer. Keep tokens separate. Do not grant admin rights to satisfy a check.
+3. An independent reviewer inspects `klz approval list` and the exact proposal before authorizing a decision. The recipient uses `klz runs tasks --available`, `klz runs claim <id>` and `klz runs heartbeat <id> --claim <claim>`, then `klz runs complete <id> --claim <claim> --file result.json` or `klz runs fail <id> --claim <claim>`. A claim is a private lease. Do not expose it in the conversation.
+4. If the site separately models project goals or tasks, use them for management context only. The orchestrator has no default content write permission. Assign changes to an authorized author or explicitly grant the required scoped permission. Do not implement a second task lock in content records.
+5. Verify the actual state in runs show, external receipts and matching observations before accepting delivery. An authorized identity alone does not prove a consumer is polling.
 
 ## Developer boundary
 
@@ -84,8 +66,8 @@ klz db migrate --migrations-dir <dir>    # db:migrate:local, non-production
 
 Do not invent a CLI command that generates or rewrites frontend code: that
 would create a second source of truth. See
-[references/template-sdk.md](template-sdk.md) for frontend work and
-[references/db-permissions.md](db-permissions.md) for migration tiers.
+[references/template-sdk.md](../../klozon-fullstack/references/template-sdk.md) for frontend work and
+[references/db-permissions.md](../../klozon-fullstack/references/db-permissions.md) for migration tiers.
 
 ## Operations Agents
 

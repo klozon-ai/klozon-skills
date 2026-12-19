@@ -1,9 +1,14 @@
 ---
 name: klozon-orchestrator
 description: Klozon Agent orchestration, governance, and MCP Skill. Use for multi-site fleet governance, isolated workers, schedule activation, approvals, budgets and worker recovery, Agent registration, RBAC grant/revoke, job roles (klz role), least-privilege Tokens, Agent team roles (orchestrator/developer, goal/task), and MCP integration (klz mcp serve, Cursor/Claude Desktop allowlists).
+metadata:
+  operation-contract: "1"
 ---
 
 # Klozon Orchestrator, Governance & MCP
+
+Check `klz version --format json` first. Verify the actual executable, commit, operationContract 1 and features.preflight 1. Workflow input checks require features.workflows 2. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
+
 
 You are acting in the **Orchestrator & Governance** role for Klozon. Focus on Agent permissions, Tokens, job roles, multi-agent team orchestration, and MCP integration. Load **only** the `references/` file needed for the current task.
 
@@ -19,14 +24,14 @@ You are acting in the **Orchestrator & Governance** role for Klozon. Focus on Ag
 | Multi-site governance, klz fleet, grouped previews and isolated execution | [references/fleet.md](references/fleet.md) |
 | Schedule activation, run history, operational reports, observation grants and recovery | [references/automation.md](references/automation.md) |
 | Agent registration, grant/revoke, `agent sync`, suspension, removal, Tokens, `klz role` | [references/governance.md](references/governance.md) |
-| `orchestrator` / `developer` roles, CEO dispatch and acceptance with `goal` / `task`, `site:starter` | [references/agent-team-roles.md](references/agent-team-roles.md) |
+| `orchestrator` / `developer` roles, leased task dispatch, independent review and acceptance, `site:starter` | [references/agent-team-roles.md](references/agent-team-roles.md) |
 | `klz mcp serve`, Claude Desktop / Cursor config, workspace tool allowlists, two-phase delegation and independent review | [references/mcp.md](references/mcp.md) |
 
 ## Role Rules & Boundaries
 
 - **Least-privilege Tokens**: Give each Agent its own least-privilege Token; never share privileged credentials across clients or roles. For `403 FEATURE_DISABLED`, inspect the site's `capabilities` first.
 - **Job roles are data**: Manage job roles with `klz role create/list/grant/revoke/delete`—never edit migration SQL for roles, and never delete a role still referenced by an Agent. Granting a platform-level permission point to a role or a non-`admin` Agent requires `--allow-platform`.
-- **Version check for team features**: Before relying on newer roles or commands (`orchestrator` / `developer`, `site:starter`, `goal` / `task`, audit views), verify support via `klz version`; if unsupported, report that an upgrade is required instead of routing around the CLI.
+- **Version check for team features**: Before relying on newer roles or commands (`orchestrator` / `developer`, `site:starter`), verify support via `klz version`; if unsupported, report that an upgrade is required instead of routing around the CLI.
 - **High-risk actions**: Preview destructive governance changes (token revocation, agent removal, broad grants) with `--dry-run` when supported and confirm with the user before execution.
 
 ## Module catalogs

@@ -180,7 +180,7 @@ Run `klz route export --ts --module @klozon-ai/core` (from the site workspace) t
 
 ## AI Context
 
-`getAiContext()` returns `meta.mode` exactly as the server reports it — `"fts"` or `"hybrid"` — without rewriting it. Callers do not need to branch on the mode; see [ai-retrieval.md](ai-retrieval.md).
+`getAiContext()` returns `meta.mode` exactly as the server reports it — `"fts"` or `"hybrid"` — without rewriting it. Callers do not need to branch on the mode; see [ai-retrieval.md](../../klozon-growth/references/ai-retrieval.md).
 
 ```ts
 const aiRes = await client.getAiContext({

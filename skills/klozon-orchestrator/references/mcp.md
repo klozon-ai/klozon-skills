@@ -16,7 +16,8 @@ Use three separate host processes and credentials. A comma-separated allowlist r
 | --- | --- |
 | module_list, module_inspect | schema:read. Inspect by name before running |
 | module_run | action is module.action, params is an object. Actual module and resource permissions apply at execution |
-| workflow_list, schedule_list, runs_budget | workflow:read. The inputs array lists referenced input keys. Whole-input bindings may accept additional keys |
+| workflow_list, schedule_list, runs_budget | workflow:read. The inputs array lists referenced input keys. Inspect inputSchema before sending typed inputs. Undeclared keys are rejected |
+| workflow_check | workflow:read. Verify one declared workflow under its runner before enqueueing. Inspect blockers and deferredChecks. |
 | workflow_run | workflow:run. Supply name, stable key and optional params. Repeat a key only for the same occurrence. A separate worker processes the queue |
 | runs_list, runs_show, runs_status | workflow:run. Filter by phase or ready, inspect by id, monitor the queue |
 | runs_history, runs_report, runs_metrics | workflow:observe. Pass id to history, run to report or metrics. Use summary=true for grouped series. |

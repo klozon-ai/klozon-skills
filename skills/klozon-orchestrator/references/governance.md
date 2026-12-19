@@ -12,7 +12,7 @@ klz token revoke --id <token_id_or_prefix> --format json
 
 Omitting `--sites` or `--types` defaults them to `*`, so production Agents must set both explicitly. Never print raw Tokens into agent-readable command output; a human operator should mint Tokens out-of-band in a local terminal and write them directly to `.env` or a secret manager so credentials never enter the model context, shell echo, patches, or public logs. For non-admin Agents sharing a host or workspace, pin `KLZ_AGENT=<agent_name>` (or `--as-agent <agent_name>`) in their runtime environment so `klz` refuses mismatched Tokens (such as an inherited workspace `.env` admin Token); `KLZ_AGENT` is never read from `.env`.
 
-Platform-level permission points (`db:migrate`, `db:migrate:local`, `db:migrate:local:production`, `agent:manage`, `token:manage`, `role:manage`, `site:manage`, `site:starter`, `system:admin`, and wildcards that satisfy them such as `db:*` and `*`) cover the whole database rather than one site. `site:manage` covers `site init` / `site enable-capability`; `site:starter` covers only `site upgrade-template`. Granting one to a non-`admin` Agent requires an explicit `--allow-platform`; without it the command refuses, names the permission point, and changes nothing. A successful grant is written to `audit_logs`. `revoke-perm` is never gated. See [db-permissions.md](db-permissions.md) and [agent-team-roles.md](agent-team-roles.md).
+Platform-level permission points (`db:migrate`, `db:migrate:local`, `db:migrate:local:production`, `agent:manage`, `token:manage`, `role:manage`, `site:manage`, `site:starter`, `system:admin`, and wildcards that satisfy them such as `db:*` and `*`) cover the whole database rather than one site. `site:manage` covers `site init` / `site enable-capability`; `site:starter` covers only `site upgrade-template`. Granting one to a non-`admin` Agent requires an explicit `--allow-platform`; without it the command refuses, names the permission point, and changes nothing. A successful grant is written to `audit_logs`. `revoke-perm` is never gated. See [db-permissions.md](../../klozon-fullstack/references/db-permissions.md) and [agent-team-roles.md](agent-team-roles.md).
 
 ```bash
 klz agent grant --name <agent_name> --perm db:migrate:local --allow-platform --format json
@@ -34,7 +34,7 @@ Every one of these requires `role:manage`, which is itself platform-level. Grant
 
 ## Route Permission Points
 
-`route:read` gates `klz route list`, `klz route check` and `klz route export`; `route:write` ships with the `developer` role for contract authoring. Both are site-level points, not platform-level ones. `klz route run <id>` is different: it enforces the permission point declared by the route itself, so CLI and HTTP authorize identically. A route's own point (`refund:create`, `order:approve`, …) is granted with `klz agent grant --perm <domain>:<action>`; see [declarative-routes.md](declarative-routes.md).
+`route:read` gates `klz route list`, `klz route check` and `klz route export`; `route:write` ships with the `developer` role for contract authoring. Both are site-level points, not platform-level ones. `klz route run <id>` is different: it enforces the permission point declared by the route itself, so CLI and HTTP authorize identically. A route's own point (`refund:create`, `order:approve`, …) is granted with `klz agent grant --perm <domain>:<action>`; see [declarative-routes.md](../../klozon-fullstack/references/declarative-routes.md).
 
 ## Declarative Synchronization
 
@@ -67,7 +67,7 @@ klz token bootstrap-secret --secret-file ./bootstrap.secret --format json
 klz token init --secret-file ./bootstrap.secret --format json
 ```
 
-> On Windows (PowerShell), skip `umask`/`chmod` (Unix-only); create or restrict `./bootstrap.secret` with Windows ACLs if needed, or run `klz token bootstrap-secret` directly as in [quickstart.md](quickstart.md).
+> On Windows (PowerShell), skip `umask`/`chmod` (Unix-only); create or restrict `./bootstrap.secret` with Windows ACLs if needed, or run `klz token bootstrap-secret` directly as in [quickstart.md](../../klozon-fullstack/references/quickstart.md).
 
 `bootstrap-secret` can be registered only once in a database without Agents, Tokens, or bootstrap state. After successful `token init`, the secret is permanently invalidated without requiring a TTY. Protect the secret and delete its file when security policy permits. Both successful and failed registration and consumption are recorded in `audit_logs`.
 

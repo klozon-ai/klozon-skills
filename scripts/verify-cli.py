@@ -1,0 +1,93 @@
+"""Read-only capability, installation drift and documented CLI syntax checks."""
+from pathlib import Path
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1] / "skills"
+CONTRACT = 1
+FEATURES = {"preflight": 1, "workflows": 2, "mcp": 2, "modules": 1, "observations": 1, "fleet": 1, "revisions": 1}
+
+
+def verify():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--klz", default="klz")
+    parser.add_argument("--installed", type=Path, help="compare with this installed skills directory")
+    args = parser.parse_args()
+    exe = shutil.which(args.klz)
+    issues = []
+    checks = 0
+    info = {}
+    if not exe:
+        issues.append("CLI_MISSING")
+    else:
+        exe = str(Path(exe).resolve())
+        env = {k:v for k,v in os.environ.items() if not k.startswith(("KLZ_", "KLOZON_"))}
+        with tempfile.TemporaryDirectory() as tmp:
+            def run(*argv):
+                return subprocess.run([exe,*argv], env=env, cwd=tmp, text=True,
+                                      capture_output=True, timeout=15, check=True).stdout
+
+            info = json.loads(run("version","--format","json"))["data"]
+            if info.get("operationContract") != CONTRACT:
+                issues.append("CLI_CONTRACT_MISMATCH")
+            for feature, version in FEATURES.items():
+                if info.get("features",{}).get(feature,0) < version:
+                    issues.append("FEATURE_MISSING " + feature)
+            cache = {}
+
+            def help_for(path):
+                if path not in cache:
+                    help_text = run(*path, "--help")
+                    section = help_text.split("Usage:")[-1].split("Flags:")[0]
+                    subs = set(re.findall(r"^  ([a-z][\w-]*) +",section,re.M)) - {"klz"}
+                    flags = set(re.findall(r"--([a-z][\w-]*)",help_text))
+                    cache[path] = subs, flags
+                return cache[path]
+
+            if not issues:
+                for path in ROOT.glob("**/*.md"):
+                    for line, text in enumerate(path.read_text().splitlines(), 1):
+                        if text.startswith("description:"):
+                            continue
+                        for hit in re.finditer(r"\bklz ([a-z][\w-]*(?: [a-z][\w-]*){0,3})([^`|&]*)",text):
+                            command=()
+                            for word in hit[1].split():
+                                subs,_=help_for(command)
+                                if not subs:
+                                    break
+                                if word not in subs:
+                                    issues.append(f"{path.name}:{line} unknown command {' '.join(command)} {word}")
+                                    break
+                                command += (word,)
+                            if not command:
+                                continue
+                            checks += 1
+                            subs,flags = help_for(command)
+                            if not subs:
+                                for flag in re.findall(r"--([a-z][\w-]*)",hit[2].split("klz ")[0]):
+                                    if flag not in flags:
+                                        issues.append(f"{path.name}:{line} unknown flag --{flag}")
+    for entry in ROOT.glob("*/SKILL.md"):
+        if f'operation-contract: "{CONTRACT}"' not in entry.read_text():
+            issues.append("SKILL_CONTRACT_MISSING " + entry.parent.name)
+        for source in entry.parent.rglob("*.md"):
+            for ref in re.findall(r"\]\(([^)]+\.md)(?:#[^)]*)?\)",source.read_text()):
+                if not ref.startswith(("https:", "http:")) and not (source.parent/ref).is_file():
+                    issues.append(f"REFERENCE_MISSING {source.name} {ref}")
+        if args.installed:
+            for source in entry.parent.rglob("*.md"):
+                dest = args.installed/source.relative_to(ROOT)
+                if not dest.is_file() or dest.read_bytes()!=source.read_bytes():
+                    issues.append("INSTALLED_DRIFT " + str(source.relative_to(ROOT)))
+    print(json.dumps(dict(ok=not issues,executable=exe,version=info.get("version"),commit=info.get("commit"),
+                          requiredContract=CONTRACT,checkedExamples=checks,issues=issues),indent=2))
+    return int(bool(issues))
+
+
+if __name__=="__main__":
+    raise SystemExit(verify())

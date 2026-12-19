@@ -26,7 +26,7 @@ steps:
 
 4. If needed add a five-field `cron` plus `timezone`, or exact `event` and optional `entityType`. Timer runs have no supplied input. Event input exposes eventId, event, entityType and entityId. Check for feedback loops across workflows.
 5. Define fixed HTTPS destinations in `connectors/<name>.yaml` with schemaVersion 1, name, method GET or POST, url and optional boolean bearer. Bind the exact URL in the worker environment via `KLZ_CONNECTOR_<UPPER_NAME>_URL` and supply a bearer token only through the corresponding _TOKEN variable. Require receiver-side Idempotency-Key handling. Never embed secrets or accept arbitrary URLs from task inputs.
-6. Run `klz module check`, `klz module test <name>`, `klz workflow check`, `klz connector check` and `klz check`. Verify a manual run with the operator in an isolated site. Confirm changed dependencies invalidate the old approval. Deploy contracts and hand off the digest for separate activation. Preserve site edits during adaptation.
+6. Run `klz check --profile quick` for strict contracts and `klz check --profile release` on trusted code. Have the runner use `klz workflow check <name>` and `klz connector check` in its actual environment. Verify a manual run with the operator in an isolated site. Confirm changed dependencies invalidate the old approval. Deploy contracts and hand off the digest for separate activation. Preserve site edits during adaptation.
 
 ## Numeric observations
 
@@ -37,3 +37,7 @@ Use createWorkflowObserver in the core SDK only in trusted server code with a se
 ## Multi-site deployment
 
 Keep separate workspaces, database identities, connector secrets and runtime files per site. Validate each local contract before including a workflow in a fleet selection. Compare remote sites from a trusted server with createWorkflowFleet in the core SDK. Supply one HTTPS origin and one distinct workflow:observe credential callback per site. Read report or summary results by site and handle partial errors explicitly. Keep all mutations and MCP hosts scoped to the corresponding site.
+
+## Input and readiness contracts
+
+Declare inputs as a mapping of names to typed fields. Example `inputs: {count: {type: integer, default: 3}}`. A required input cannot also have a default. Only bind guaranteed fields. Timers cannot supply required caller inputs. Events supply eventId, event, entityType and entityId. Verify upstream object properties, array item types and outputs. Invalid workflow dependencies are quarantined during dispatch. Restore the exact reviewed contract before retry or review a new run. Never report a successful release check as a live delivery.
