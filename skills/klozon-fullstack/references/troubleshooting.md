@@ -2,6 +2,18 @@
 
 Use for initialization failures or an existing site with missing access.
 
+Run `klz doctor --dir <dir> --format json` and inspect every issue. Keep the selected profile for all commands. Never turn a failed diagnosis into automatic reinitialization.
+
+| Code | Recovery |
+| --- | --- |
+| NO_WORKSPACE, DIRECTORY_MISSING | Verify the intended directory. Only create a fresh project on request. |
+| ENV_INVALID, INVALID_WORKSPACE | Correct the profile or klozon.yaml before accessing data. |
+| TOKEN_MISSING, TOKEN_INVALID, AGENT_MISMATCH, AGENT_INACTIVE | Restore the intended identity with the operator. |
+| SITE_DENIED, PERMISSION_DENIED | Check the target site and role using `--require`. Do not elevate to admin. |
+| DEPENDENCIES_MISSING | Run the indicated install in data.frontend and repeat doctor. |
+| ENGINE_INCOMPATIBLE, MIGRATIONS_PENDING | Match the engine version or request the appropriate migration role. |
+| DB_MISSING, DB_UNAVAILABLE | Verify the intended database before any write. |
+
 - **Missing token or forbidden** — locate klozon.yaml and verify the selected environment, Agent and scope without printing credentials. Never reinitialize a site to restore access. If the workspace already exists, restore credentials through its operator.
 - **Starter list / download HTTP error**: set `--catalog <url>` (list) or `KLZ_STARTER_CATALOG` (init), use `KLZ_GITHUB_PROXY` for mirrors, use a verified `--offline` cache entry, or fall back to `--template none`. Ask the user before choosing.
 - **`INVALID_BUNDLE` / industry-pack mismatch**: do not hand-extract tarballs, scan caches, or patch the Starter. Run `klz upgrade --check --format json` once; if already current, ask the user to pick another Starter (e.g. the catalog `default`) or `--template none`.

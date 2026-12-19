@@ -2,7 +2,7 @@
 
 Start from the cheapest layer that satisfies the request. Do not read the whole `template/` tree.
 
-Resolve <frontend> from klozon.yaml. Common layouts include template and template/astro. The template.routes, template.editMap and template.generated fields are optional. When absent, inspect the template README or the relevant page. Keep upload queues outside the content directory.
+Use `klz doctor --format json` once to locate the frontend and identify the active Agent. Request only `klz site describe --type <type> --format json` when the target type is known. Resolve <frontend> from klozon.yaml. Common layouts include template and template/astro. The template.routes, template.editMap and template.generated fields are optional. When absent, inspect the template README or the relevant page. Keep upload queues outside the content directory.
 
 For review before changing live content, prefer `klz content revision create --type <type> --slug <slug> --file patch.json --format json` after a dry run. Preview the resulting ID via `klz content revision preview --type <type> --slug <slug> --id <id> --format json`. Keep the process open and use `klz dev --api-url <apiUrl> --host 127.0.0.1 --web-port 4322` locally. Hand off the ID and diff to the publisher. Never publish to preview. Ordinary unpublished drafts still use CLI review.
 
@@ -22,7 +22,7 @@ For review before changing live content, prefer `klz content revision create --t
 
 ## Style consistency (AI starter sites)
 
-When `template/DESIGN.md` exists, the site was built style-first ([new-site.md](new-site.md) Path B). Read it before any page or feature work, and keep every change inside its contract:
+When `template/DESIGN.md` exists, the site was built style-first ([new-site.md](new-site.md)). Read it before any page or feature work, and keep every change inside its contract:
 
 - Use only the tokens in `tokens.css` / `global.css` (CSS variables or Tailwind theme). No hard-coded hex colors, px font sizes, or ad-hoc shadows or radii.
 - In Astro/React + Tailwind projects, prefer Tailwind CSS utility classes over custom `.css` files, component `<style>` blocks, or inline `style` attributes (reserve custom CSS/inline styles for `tokens.css` / `global.css` theme rules, complex `@keyframes`, `.prose` overrides, or runtime-computed values).

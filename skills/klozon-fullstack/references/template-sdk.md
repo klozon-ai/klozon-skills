@@ -176,7 +176,7 @@ const res = await client.route("createRefund", {
 res.data; // result of the route's `respond.from` step
 ```
 
-Run `klz routes export --ts --module @klozon-ai/core` (from the site workspace) to fill the open `RouteMap` interface with each route's `method`, `params`, `body` and `result` types; without that augmentation every id and method stays permissive. Regenerate it after changing `routes/*.yaml`. See [declarative-routes.md](declarative-routes.md) for the contract, the SQL whitelist and the stable error codes.
+Run `klz route export --ts --module @klozon-ai/core` (from the site workspace) to fill the open `RouteMap` interface with each route's `method`, `params`, `body` and `result` types; without that augmentation every id and method stays permissive. Regenerate it after changing `routes/*.yaml`. See [declarative-routes.md](declarative-routes.md) for the contract, the SQL whitelist and the stable error codes.
 
 ## AI Context
 

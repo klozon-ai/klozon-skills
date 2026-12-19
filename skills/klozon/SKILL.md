@@ -17,7 +17,7 @@ Respond in the language of the user's latest request. Preserve commands, identif
 
 | Skill | When to Use |
 | --- | --- |
-| `klozon-fullstack` | `klz` install, `klz template init`, `klz starter`, Schema design/import, TS types, landing pages, templates & `@klozon-ai/core`, app/mini-program integration, declarative routes (`routes/*.yaml`), named SQL views (`views/*.sql`), DB migrations, `klz build` / `preview` / `deploy` / release |
+| `klozon-fullstack` | `klz` install, `klz new`, `klz doctor`, `klz template init`, `klz starter`, Schema design/import, TS types, landing pages, templates & `@klozon-ai/core`, app/mini-program integration, declarative routes (`routes/*.yaml`), named SQL views (`views/*.sql`), DB migrations, `klz build` / `preview` / `deploy` / release |
 | `klozon-growth` | Content authoring/import, media, publishing (`--dry-run`), SEO/GEO, AI retrieval, support & leads (`intake`), orders, analytics, read-only financial audit |
 | `klozon-orchestrator` | Agent registration, RBAC & Tokens, `klz role`, team roles (`orchestrator`/`developer`, `goal`/`task`), MCP integration |
 
@@ -28,6 +28,10 @@ Respond in the language of the user's latest request. Preserve commands, identif
 3. **Dry-run high-risk writes**: Preview price changes, bulk publishing, and deletions with `--dry-run` and obtain confirmation before execution.
 4. **No fallback HTML on uninitialized workspaces**: If `klz` is missing or the workspace is uninitialized, switch to `klozon-fullstack` instead of writing standalone HTML.
 5. **Respect boundaries**: Load only the needed `references/<file>.md` inside the target Skill.
+
+## Workspace handoff
+
+On an unfamiliar project run `klz doctor --format json` once. Preserve the resolved root, environment, role, frontend location and verified scope across steps. Check a concrete permission with `--require content:page:publish` when needed. Do not pass credentials across roles. Use `klz new <site>` only when creating a requested fresh site. If new or doctor is absent in the installed CLI, report the version gap.
 
 ## Verify the result
 

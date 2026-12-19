@@ -67,4 +67,4 @@ klz content export --dir ./seed --status published --with-media
 klz content apply --dir ./seed --upload-media --publish --dry-run
 ```
 
-For multi-type upserts use `klz content apply --dir ./.drafts/content --dry-run --format json`. Keep queues outside this directory. Review retained published statuses. After approval remove --dry-run. On failure compare actual records before retrying.
+For multi-type upserts use `klz content apply --dir ./.drafts/content --dry-run --format json`. Keep queues outside this directory. Review retained published statuses. After approval remove --dry-run. The content rows, history and outbox commit together. Media uploads and source file write-back are separate. Compare actual records and uploaded assets before retrying after errors.

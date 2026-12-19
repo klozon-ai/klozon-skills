@@ -16,7 +16,7 @@ You are acting in the **Orchestrator & Governance** role for Klozon. Focus on Ag
 
 | Task | Load Reference |
 | --- | --- |
-| Agent registration, grant/revoke, `agents sync`, suspension, removal, Tokens, `klz role` | [references/governance.md](references/governance.md) |
+| Agent registration, grant/revoke, `agent sync`, suspension, removal, Tokens, `klz role` | [references/governance.md](references/governance.md) |
 | `orchestrator` / `developer` roles, CEO dispatch and acceptance with `goal` / `task`, `site:starter` | [references/agent-team-roles.md](references/agent-team-roles.md) |
 | `klz mcp serve`, Claude Desktop / Cursor config, Tool allowlists, two-phase confirmation | [references/mcp.md](references/mcp.md) |
 

@@ -84,11 +84,11 @@ a non-`admin` agent requires an explicit switch:
 
 ```bash
 klz agent grant --name <agent_name> --perm db:migrate:local --allow-platform --format json
-klz agents sync --file agents.yaml --allow-platform --format json
+klz agent sync --file agents.yaml --allow-platform --format json
 ```
 
 Without `--allow-platform` the command refuses, names the permission point, and
-changes nothing; `agents sync --dry-run` reports the same problem. A successful
+changes nothing; `agent sync --dry-run` reports the same problem. A successful
 grant is recorded in `audit_logs`. `klz agent revoke-perm` is never gated —
 denying a permission only reduces access.
 

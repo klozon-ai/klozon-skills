@@ -34,15 +34,15 @@ Every one of these requires `role:manage`, which is itself platform-level. Grant
 
 ## Route Permission Points
 
-`route:read` gates `klz route list`, `klz route check` and `klz routes export`; `route:write` ships with the `developer` role for contract authoring. Both are site-level points, not platform-level ones. `klz route run <id>` is different: it enforces the permission point declared by the route itself, so CLI and HTTP authorize identically. A route's own point (`refund:create`, `order:approve`, …) is granted with `klz agent grant --perm <domain>:<action>`; see [declarative-routes.md](declarative-routes.md).
+`route:read` gates `klz route list`, `klz route check` and `klz route export`; `route:write` ships with the `developer` role for contract authoring. Both are site-level points, not platform-level ones. `klz route run <id>` is different: it enforces the permission point declared by the route itself, so CLI and HTTP authorize identically. A route's own point (`refund:create`, `order:approve`, …) is granted with `klz agent grant --perm <domain>:<action>`; see [declarative-routes.md](declarative-routes.md).
 
 ## Declarative Synchronization
 
 Maintain each entry's `name`, `role`, `allowedSites`, `allowedTypes`, `extraPermissions`, and `deniedPermissions` in `agents.yaml`.
 
 ```bash
-klz agents sync --file agents.yaml --dry-run --format json
-klz agents sync --file agents.yaml --format json
+klz agent sync --file agents.yaml --dry-run --format json
+klz agent sync --file agents.yaml --format json
 ```
 
 Synchronization suspends instances absent from the configuration. Inspect this behavior in the Diff and confirm before execution. Declaring a platform-level point in `extraPermissions` for a non-`admin` Agent requires `--allow-platform`, and `--dry-run` reports the same problem without writing anything. Operations Agents should declare `deniedPermissions: ["db:*", "schema:write", "agent:manage", "token:manage"]` so a mistaken grant is still blocked.

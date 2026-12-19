@@ -1,6 +1,6 @@
 ---
 name: klozon-fullstack
-description: Klozon full-stack engineering & site-building Skill. Use for klz installation, klz template init & klz starter, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/deploy/release operations.
+description: Klozon full-stack engineering & site-building Skill. Use for klz installation, klz new, klz doctor, klz template init & klz starter, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/deploy/release operations.
 ---
 
 # Klozon Full-Stack Engineering & Site Building
@@ -33,10 +33,8 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 
 ## Core Engineering Rules
 
-- **Detect state first.** Locate klozon.yaml and check the selected environment. On missing credentials or permission errors in an existing workspace use [troubleshooting.md](references/troubleshooting.md). Never reinitialize it. For new sites follow [new-site.md](references/new-site.md). Use an empty directory, creating a child when any files or repository metadata exist.
-  - **Template path** (fastest; matched industry template from `klz template list --format json`, fixed layout): create `<dir>` if missing (must be an existing empty directory), then initialize directly via `klz template init <site> --dir <dir> --template curated:<id> --style <style> --accent-color <#hex> --all --non-interactive --git=false --format json` (or `klz template init <site>` in its parent directory when `./<site>` already exists). Use `--root-dir <root>` only for multi-site `<root>/sites/<site>` layouts.
-  - **Starter path** (brand-first custom AI site that will keep growing): run `klz starter init <site> --out <dir>/template --format json`, lock the design system (`klz template style apply` + `template/DESIGN.md`) before writing pages, then run `klz starter setup --format json` in-place from `<dir>` (or `--template-dir .` if initialized directly into `<dir>`).
-  Infer everything you can from the user's materials, ask at most once, and never repeat `db migrate`/`site init` after init/setup. `@klozon-ai/*` packages are public on npm: never vendor SDK tarballs.
+- **Detect state first.** Use `klz doctor --format json` on existing projects. Follow [troubleshooting.md](references/troubleshooting.md) for setup or identity issues. Preserve existing files and credentials.
+- **Create a site.** Follow [new-site.md](references/new-site.md). Use `klz new <site>` for a new full workspace. Choose `--template <id>`, `--starter base`, `--starter blank` or `--headless` according to the user's goal. Use `klz starter setup` only for an existing standalone starter. Never rerun setup for an initialized workspace.
 - **Templates & SQL context**: Read the template's `README.md` route map before scanning source files; skip large generated components. Read `db/schema.snapshot.sql` and relevant `schemas/*.yaml` before writing SQL or `views/*.sql`.
 - **DB tiers & declarative routes**: Schema changes are permission-tiered (`db:migrate`, `db:migrate:local`, `db:migrate:local:production`); site-local migrations may never touch engine tables. Declare business endpoints in `routes/*.yaml` + `sql/*.sql` at `/api/v1/ext/{id}` (never hard-code engine routes) and run `klz route check` before `klz serve`. Report an upgrade requirement if `klz` lacks `--migrations-dir`, `--allow-platform`, or `klz route`.
 - **Query & client neutrality**: Native `include` is single-level; `stats` is single-table—use `views/*.sql` for JOINs/many-to-many. Single-record endpoints accept only `site`, `fields`, and `include` (`sort`/`page`/`filter[...]` return `400 INVALID_QUERY`). Keep APIs client-neutral and never ship admin Tokens in client bundles.
