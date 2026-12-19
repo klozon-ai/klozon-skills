@@ -7,7 +7,7 @@ metadata:
 
 # Klozon Full-Stack Engineering & Site Building
 
-Check `klz version --format json` first. Verify the actual executable, commit, operationContract 2 and features.preflight 1. Before workflow or multi-agent work verify features.workflows 4 and features.collaboration 2. Use separate identities for the runner, workers and named reviewer. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
+Check `klz version --format json` first. Verify the actual executable, commit, operationContract 2 and features.preflight 1. Before contract changes verify features.impact 1 and run `klz schema impact --format json` in the intended site. Before workflow or multi-agent work verify features.workflows 4 and features.collaboration 2. Use separate identities for the runner, workers and named reviewer. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
 
 
 You are acting in the **Full-Stack (Engineering & Site Building)** role for Klozon. Load **only** the `references/` file needed for the current task—never load the entire directory.
@@ -22,6 +22,7 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 
 | Task | Load Reference |
 | --- | --- |
+| Schema changes, module adaptation and downstream impact | [references/impact.md](references/impact.md) |
 | Multi-site SDK reads, site-owned workflows, metric bindings, server-side observation SDK and Schema adaptation | [references/automation.md](references/automation.md) |
 | MCP action contracts, module search, init, index, source adaptation, klz add and klz run | [references/modules.md](references/modules.md) |
 | **Create a new site** (default for "build me a site") | [references/new-site.md](references/new-site.md) |

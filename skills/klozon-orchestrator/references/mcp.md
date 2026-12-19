@@ -71,3 +71,5 @@ With collaboration 2, use runs_tasks with available=true and wait=5, or approval
 ## Conditional dispatch and retry
 
 Review workflow_run preview decisions and retryPolicies before enqueue. Only allow runs_retry on a runner host with workflow:run. It accepts id for preview. Inspect the policy, residual budget and receipts, then repeat with the same id, dry_run=false, digest and confirm_token after authorization. Treat a successful submission as a queued retry. Check runs_show and any fresh approval gates separately. A stale confirmation cannot be reused.
+
+The workspace tool schema_impact is read-only. It requires schema:read and accepts only an optional name identifying a candidate under changes. Check gatePassed and deferred before reporting success. Workflow inspection requires workflow:read. Runtime counts cover only the original runner credential. Never pass paths or file contents as name.

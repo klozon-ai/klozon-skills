@@ -56,3 +56,5 @@ New fields must include the correct `type`, constraints, and query capability fl
 ## Local Debugging and Delivery
 
 When delivering deployment configuration, follow [release.md](release.md) for the target environment.
+
+Before editing an existing model, follow [contract impact analysis](impact.md). A schema file contains one YAML document. Unknown keys, including field-level default, fail validation. Explicitly populate required values in site-owned writes.

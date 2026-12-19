@@ -29,3 +29,5 @@ Draft-only actions need explicit review and the same token and parameters for --
 ## Agent integration
 
 Test from the intended site root or use `klz mcp serve --dir <root> --tools module_list,module_inspect,module_run` with a scoped process KLZ_TOKEN. Use module_inspect to compare installed action schemas and issues. module_run accepts action and a JSON params object. Read results return immediately. Confirm a draft only after review with the returned confirm_token and data.digest as digest. Installation, migration and worker supervision remain CLI operations. Recheck workflow_list inputs after schema edits. Verify stale previews fail after a dependency changes.
+
+Before adapting a site-owned action use the [contract impact procedure](impact.md). A changed draft must declare a required string slug and all required writable target fields. Check view input types, read projections and exact expectations. Test the adapted script in a disposable workspace before activation.

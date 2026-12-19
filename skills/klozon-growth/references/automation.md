@@ -32,3 +32,5 @@ A supervised Agent can call `klz runs tasks --available --wait 30 --format json`
 ## Branch outcomes
 
 Check the skipped map and history before reporting delivery. A fallback value is not an observation. A false condition produces no assignment. For a retry, check prior effects and the idempotency key before acting. Only the runner can request redispatch. Never retry through another identity to bypass a cap or an independent decision.
+
+If an action stops working after a contract change, preserve the original job and receipts. Report the action, workflow step and contract mismatch to the maintainer. Use [impact analysis](../../klozon-fullstack/references/impact.md) with an authorized identity before retrying. Never guess replacement field names, rewrite active contracts or expand your grants.
