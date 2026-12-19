@@ -68,3 +68,23 @@ Declare text as a required string input. Budget at least three units plus an all
 ## Monitoring configuration
 
 Set automation.taskWait (15m), automation.approvalWait (1h) and automation.inboxFreshness (2m) consistently on the diagnostic hosts. These are alert thresholds. Configure taskLease separately. Ensure normal consumer polling plus startup and network jitter stays below inboxFreshness. Test a delayed branch and an unavailable reviewer in an isolated workspace. Verify the handoffs counters under the original runner token.
+
+## Conditional paths and retry contracts
+
+Require features.workflows 4. Keep predicates and business values in the site workflow. Use a typed scalar ref to an input or previous required output, a literal value and eq/ne. Numeric comparisons also support lt, lte, gt and gte. Combine conditions with all or any. No scripts, SQL, forward references or arbitrary expressions. An otherwise step names a previous when step and runs only if that condition was false. It does not catch failures or override rejection.
+
+```yaml
+  - id: primary
+    when: {ref: input.enabled, op: eq, value: true}
+    task: first
+    output: {type: string}
+    fallback: ""
+    retry: {mode: manual, maxAttempts: 2}
+  - id: secondary
+    otherwise: primary
+    task: second
+    output: {type: string}
+    retry: {mode: auto, maxAttempts: 3, backoff: exponential, delaySeconds: 10, maxDelaySeconds: 120}
+```
+
+Declare enabled as a required boolean or give it a default. Any downstream reference to a conditional step requires an explicit, type-valid fallback on that step. Skips produce history with operation skip, no metrics, no task, no external call and no debit. Test both paths and a failed action. Use fixed or exponential backoff. The attempt cap includes the first execution and cannot exceed the configured site limit. Use manual mode for effects that cannot safely be replayed, and maxAttempts 1 to disable retries.

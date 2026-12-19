@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1] / "skills"
 CONTRACT = 2
-FEATURES = {"serviceHost": 1, "intake": 2, "preflight": 1, "workflows": 3, "collaboration": 2, "mcp": 2, "modules": 1, "observations": 1, "fleet": 1, "revisions": 1}
+FEATURES = {"serviceHost": 1, "intake": 2, "preflight": 1, "workflows": 4, "collaboration": 2, "mcp": 2, "modules": 1, "observations": 1, "fleet": 1, "revisions": 1}
 
 
 def verify():

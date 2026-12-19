@@ -67,3 +67,7 @@ Use one host per identity. In workflow_check inspect delegations before enqueue.
 ## Inbox polling
 
 With collaboration 2, use runs_tasks with available=true and wait=5, or approval_list with wait=5. The wait is in seconds. Leave at least one second below the configured MCP read timeout. Use offset zero when waiting. Repeat after an empty response. Back off after transient errors. Stop on credential errors. Use separate sessions for waiting and time-sensitive lease renewals. Polls record activity even on empty pages. They never claim a task or authorize a decision. Inspect runs_status as the runner for handoffs alerts.
+
+## Conditional dispatch and retry
+
+Review workflow_run preview decisions and retryPolicies before enqueue. Only allow runs_retry on a runner host with workflow:run. It accepts id for preview. Inspect the policy, residual budget and receipts, then repeat with the same id, dry_run=false, digest and confirm_token after authorization. Treat a successful submission as a queued retry. Check runs_show and any fresh approval gates separately. A stale confirmation cannot be reused.

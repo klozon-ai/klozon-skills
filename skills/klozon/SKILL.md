@@ -7,7 +7,7 @@ metadata:
 
 # Klozon Platform Router
 
-Check `klz version --format json` first. Verify the actual executable, commit, operationContract 2 and features.preflight 1. Before multi-agent work verify features.workflows 3 and features.collaboration 2. Use separate identities for the runner, workers and named reviewer. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
+Check `klz version --format json` first. Verify the actual executable, commit, operationContract 2 and features.preflight 1. Before workflow or multi-agent work verify features.workflows 4 and features.collaboration 2. Use separate identities for the runner, workers and named reviewer. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
 
 
 Klozon provides a shared, Schema-driven backend and governance plane consumed by websites, apps, mini-programs, and AI clients.

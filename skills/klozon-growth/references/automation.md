@@ -28,3 +28,7 @@ In a parallel step use only your assigned input and receipt. A sibling may be pr
 ## Persistent consumer
 
 A supervised Agent can call `klz runs tasks --available --wait 30 --format json` repeatedly with its dedicated token. An empty array means the bounded wait ended. Claim only work you can handle. Never let a waiting request delay an active lease heartbeat. Reviewers may use `klz approval list --wait 30 --format json` with their own credentials. Polling never substitutes for reviewing a proposal or authorizing an action.
+
+## Branch outcomes
+
+Check the skipped map and history before reporting delivery. A fallback value is not an observation. A false condition produces no assignment. For a retry, check prior effects and the idempotency key before acting. Only the runner can request redispatch. Never retry through another identity to bypass a cap or an independent decision.
