@@ -1,44 +1,41 @@
 # MCP Service and Tool Integration (`klz mcp serve`)
 
-## Startup and Host Configuration
+## Workspace MCP operations
 
-```bash
-# Register a least-privilege Agent for the MCP host (select reader / drafter / publisher as needed; do not emit raw tokens into agent output)
-klz agent register --name mcp-editor --role publisher --sites <site> --format json
+Start in a site directory or use `--dir /absolute/site` from the host. Supply a dedicated Agent token in the host process environment using `KLZ_TOKEN`. Workspace .env bootstrap credentials are ignored by MCP. Never put access tokens in repository files or tool arguments. Bind each command to an expected identity using `--as-agent`.
 
-# Start the stdio MCP service after a human operator provisions KLZ_TOKEN in the host environment (JSON-RPC 2.0; stdout carries protocol frames only, logs use stderr)
-klz mcp serve --db <path/to/klozon.db> --schema-dir <path/to/schemas>
+```sh
+klz mcp serve --dir /absolute/site --as-agent runner --tools module_list,module_inspect,module_run,workflow_list,workflow_run,runs_status,runs_list,runs_show,runs_budget
+klz mcp serve --dir /absolute/site --as-agent reviewer --tools approval_list,approval_approve,approval_reject
+klz mcp serve --dir /absolute/site --as-agent helper --tools runs_tasks,runs_claim,runs_heartbeat,runs_complete,runs_fail
 ```
 
-- Token validation occurs at startup; invalid, expired, or revoked Tokens cause an immediate nonzero exit. Strict mode (`--strict` / `KLZ_STRICT=true`) also validates permissions on the `schemas` and `views` contract directories.
-- Every `tools/call` revalidates the Token and Agent state (`suspended` takes effect immediately) and records `mcp:<tool>` in `audit_logs`.
-- Pass `--as-agent <agent_name>` (or set `KLZ_AGENT=<agent_name>` in the MCP host `env`) to reject any Token not owned by that Agent.
+Use three separate host processes and credentials. A comma-separated allowlist restricts both discovery and calls. Unknown, duplicate or unavailable names fail at startup. Without a workspace only the base tools are registered. In a workspace the following additional tools are selected by startup site scope and permissions. Restart to discover newly granted groups. Each call rechecks the current token. A visible tool grants no additional rights.
 
-### Claude Desktop / Cursor Configuration
+| Tools | Authorization and input |
+| --- | --- |
+| module_list, module_inspect | schema:read. Inspect by name before running |
+| module_run | action is module.action, params is an object. Actual module and resource permissions apply at execution |
+| workflow_list, schedule_list, runs_budget | workflow:read. The inputs array lists referenced input keys. Whole-input bindings may accept additional keys |
+| workflow_run | workflow:run. Supply name, stable key and optional params. Repeat a key only for the same occurrence. A separate worker processes the queue |
+| runs_list, runs_show, runs_status | workflow:run. Filter by phase or ready, inspect by id, monitor the queue |
+| runs_tasks, runs_claim, runs_heartbeat, runs_complete, runs_fail | workflow:task. Assigned identity only. Filter tasks with available. Claim with id. Subsequent operations require id and claim. Complete with inline data matching the declared output |
+| approval_list, approval_approve, approval_reject | workflow:approve. An independent reviewer uses the proposal id and approval hash |
 
-Use the globally installed `klz` command; if it is not on `PATH`, set `command` to the absolute `klz` path:
+Lists of runs, tasks and decisions accept limit and offset. Module inputs accept typed JSON. Workflow parameters use the same string encoding as `klz workflow run -p`. Non-string values are JSON encoded. Keep credentials outside parameters and outputs. No tool installs code, enables schedules, runs a worker, transfers ownership, grants privileges or calls arbitrary URLs.
 
-```json
-{
-  "mcpServers": {
-    "klozon": {
-      "command": "klz",
-      "args": [
-        "mcp",
-        "serve",
-        "--db",
-        "/absolute/path/to/klozon.db",
-        "--schema-dir",
-        "/absolute/path/to/schemas",
-        "--token",
-        "klz_your_scoped_token_here"
-      ]
-    }
-  }
-}
-```
+### Example handoff
 
-## Exposed Tool Allowlist
+1. Call `module_inspect` with `{"name":"local-tools"}`, then `module_run` with `{"action":"local-tools.echo","params":{"value":"hello"}}`. A read returns data.output immediately. No confirmation is needed when no token was issued.
+2. For a workflow use `{"name":"sample","key":"trial-1","params":{"text":"hello"}}` with workflow_run. Inspect the proposed steps, scope, input and cost. After approval repeat the same request with dry_run=false, confirm_token from the top level and digest from data.digest. Never generate these values yourself. Check the returned run id with runs_show.
+3. Start the authorized CLI worker separately. Approval decisions require the proposal hash in the approval field on both calls. The second call also needs dry_run=false and confirm_token. A reviewer must inspect the actual destination and payload. A preview does not deliver a request.
+4. The delegate calls runs_tasks and previews runs_claim with the run id. The confirmed call returns the private claim, input, output schema and expiry. Renew before expiry. Submit inline JSON as data with runs_complete or use runs_fail. Keep the receipt private. A heartbeat changes the revision and invalidates earlier completion previews.
+
+Module draft creation, workflow enqueueing and task operations use the same digest plus one-time confirmation procedure as workflow_run. Submit the exact original arguments, including data, in the second request. Changes to reviewed contracts or leases invalidate stale confirmations. Oversized previews cannot issue usable confirmations. If a response is lost, inspect state before retrying. Reconnects invalidate process-local confirmations. Confirmations guard parameter integrity and replay. Host approval and independent review remain separate controls.
+
+Check the installed binary with `klz version` and `klz mcp serve --help` before configuring a host.
+
+## Base Tool Allowlist
 
 | Tool | Command | Permission | Purpose |
 | --- | --- | --- | --- |

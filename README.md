@@ -38,6 +38,7 @@ Skill instructions are written in English for consistent behavior across clients
 | Content authoring | Validate, create, patch, and bulk-import content; upload media | [Content](skills/klozon-growth/references/content-write.md) |
 | Publishing | Review drafts and publish, archive, or bulk-update content safely | [Publishing](skills/klozon-growth/references/publishing.md) |
 | Landing pages | Build structured campaign pages, sections, and conversion CTAs | [Landing pages](skills/klozon-fullstack/references/landing.md) |
+| Official site modules | Use analytics, SEO, CRM, CMO, outreach, conversion and revenue actions | [Official site modules](skills/klozon-growth/references/business-modules.md) |
 | MCP integration | Configure Cursor or Claude Desktop, Tool allowlists, and two-phase writes | [MCP](skills/klozon-orchestrator/references/mcp.md) |
 | Named SQL views | Create and run reusable views for JOINs and complex aggregation | [Views](skills/klozon-fullstack/references/views.md) |
 | Analytics | Aggregate stats and analyze business performance or conversions | [Analytics](skills/klozon-growth/references/analytics.md) |

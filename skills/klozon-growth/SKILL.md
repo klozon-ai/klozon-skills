@@ -1,6 +1,6 @@
 ---
 name: klozon-growth
-description: Klozon growth, content, marketing, commerce, and finance Skill. Use for recurring operations, measurement, delegated agent tasks, content authoring/import, media management, draft review and publishing, SEO/GEO, AI knowledge retrieval, customer support & lead intake, commerce orders, analytics/stats, and read-only financial reconciliation/audit.
+description: Klozon growth, content, marketing, commerce, and finance Skill. Use for installed analytics, SEO, CRM, CMO, consent-based outreach, conversion and revenue actions, recurring operations, measurement, delegated agent tasks, content authoring/import, media management, draft review and publishing, SEO/GEO, AI knowledge retrieval, customer support & lead intake, commerce orders, analytics/stats, and read-only financial reconciliation/audit.
 ---
 
 # Klozon Growth, Content & Finance
@@ -16,6 +16,7 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 
 | Task | Load Reference |
 | --- | --- |
+| Official business actions and MCP module execution | [references/business-modules.md](references/business-modules.md) |
 | Recurring operations, measurement, delegated Agent tasks | [references/automation.md](references/automation.md) |
 | Content cleanup, bulk import, `content create/batch`, `klz media` upload/list/delete | [references/content-write.md](references/content-write.md) |
 | Content revisions, private preview, rollback, draft review, `set-status` publish/archive, bulk status updates | [references/publishing.md](references/publishing.md) |
@@ -30,7 +31,7 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 
 Discover site-owned actions with `klz module list` and `klz module inspect <name>`. Use the declared parameters and `klz run <name>.<action> --format json`. Check sample coverage and source fields. Draft creation requires --dry-run followed by review and --confirm. If the model changes, ask the engineering role to adapt the site copy. For missing capabilities search an authorized catalog with `klz module search <term> --registry <base>`. Have the engineering role review installation and adaptation. No industry module is built in.
 
-The official sample catalog includes page-review for editorial work, seo-audit for a published page sample, lead-triage for anonymous consent and intent signals, and funnel-review for same-cohort stage counts. Verify the installed contract first. Never send names or contact details as CLI inputs. A score grants no permission to contact a person. Missing denominators are unknown, not zero.
+For MCP use module_list and module_inspect to verify the installed actions and input contracts. A score grants no permission to contact a person. Keep personal contact details out of parameters.
 
 ## Role Rules & Boundaries
 

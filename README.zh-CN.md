@@ -38,6 +38,7 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 | 内容创作 | 校验、创建、局部更新和批量导入内容，上传媒体 | [内容创作](skills/klozon-growth/references/content-write.md) |
 | 内容发布 | 审核草稿，安全地发布、归档或批量更新内容 | [内容发布](skills/klozon-growth/references/publishing.md) |
 | 落地页 | 构建结构化营销页面、内容区块与转化 CTA | [落地页](skills/klozon-fullstack/references/landing.md) |
+| 官方业务模块 | 使用分析、SEO、CRM、CMO、主动拓客、转化与收入模块 | [官方业务模块](skills/klozon-growth/references/business-modules.md) |
 | MCP 集成 | 配置 Cursor 或 Claude Desktop、Tool 白名单与两阶段写入 | [MCP 集成](skills/klozon-orchestrator/references/mcp.md) |
 | 命名 SQL 视图 | 创建并运行可复用视图，处理 JOIN 和复杂聚合 | [命名视图](skills/klozon-fullstack/references/views.md) |
 | 数据分析 | 聚合统计数据，分析业务表现与转化 | [数据分析](skills/klozon-growth/references/analytics.md) |
