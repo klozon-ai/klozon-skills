@@ -1,6 +1,6 @@
 ---
 name: klozon-fullstack
-description: Klozon full-stack engineering & site-building Skill. Use for site-owned workflow yaml, connectors, module and schema adaptation, klz installation, klz new, klz doctor, klz template init & klz starter, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/deploy/release operations.
+description: Klozon full-stack engineering & site-building Skill. Use for site-owned workflow yaml, connectors, module discovery, catalog distribution and schema adaptation, klz installation, klz new, klz doctor, klz template init & klz starter, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/deploy/release operations.
 ---
 
 # Klozon Full-Stack Engineering & Site Building
@@ -18,7 +18,7 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 | Task | Load Reference |
 | --- | --- |
 | Site-owned workflow YAML, connectors, module and Schema adaptation | [references/automation.md](references/automation.md) |
-| Editable business modules, klz add, klz module and klz run | [references/modules.md](references/modules.md) |
+| Module search, init, index, source adaptation, klz add and klz run | [references/modules.md](references/modules.md) |
 | **Create a new site** (default for "build me a site") | [references/new-site.md](references/new-site.md) |
 | **Modify an existing site** (copy, style, sections, fields, new pages; read `template/DESIGN.md` first when present) | [references/edit-site.md](references/edit-site.md) |
 | Init/install/starter-download failures | [references/troubleshooting.md](references/troubleshooting.md) |

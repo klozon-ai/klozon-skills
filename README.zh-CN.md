@@ -41,6 +41,7 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 | MCP 集成 | 配置 Cursor 或 Claude Desktop、Tool 白名单与两阶段写入 | [MCP 集成](skills/klozon-orchestrator/references/mcp.md) |
 | 命名 SQL 视图 | 创建并运行可复用视图，处理 JOIN 和复杂聚合 | [命名视图](skills/klozon-fullstack/references/views.md) |
 | 数据分析 | 聚合统计数据，分析业务表现与转化 | [数据分析](skills/klozon-growth/references/analytics.md) |
+| 可编辑模块 | 搜索目录、检查契约、适配源码并分发测试过的归档 | [模块指南](skills/klozon-fullstack/references/modules.md) |
 | 持续运营 | [编写契约](skills/klozon-fullstack/references/automation.md)、[认领任务](skills/klozon-growth/references/automation.md)、检查用量与恢复执行 | [调度与审批](skills/klozon-orchestrator/references/automation.md) |
 | 跨域业务工作流 | 协同内容、AI 客服、线索、客户端交付、治理与效果衡量 | [平台工作流](skills/klozon-fullstack/references/platform-workflows.md) |
 | 订单管理 | 检查商城订单并辅助履约 | [订单管理](skills/klozon-growth/references/orders.md) |
