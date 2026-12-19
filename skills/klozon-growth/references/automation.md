@@ -10,3 +10,9 @@ Check `klz version` and `klz runs --help` first. Use JSON output in the site wor
 ## Delegation over MCP
 
 Use runs_tasks with available=true. Preview runs_claim with id. On confirmation repeat the original arguments plus dry_run=false, confirm_token and digest from data.digest. Take input, claim, output and expires from the confirmed result. Use the same two calls for runs_heartbeat, runs_complete and runs_fail. Supply id and claim, plus inline data of the declared type for completion. A heartbeat changes the revision. Re-preview completion if a lease was renewed. Never submit a local file path. Keep the private claim out of user-facing reports.
+
+## Evidence after completion
+
+Use runs_metrics or `klz runs metrics --run <id> --summary` with the monitoring identity. Compare like-for-like windows using since (inclusive) and until (exclusive) in whole RFC3339 seconds. Separate contract digests, units, steps and external measurements. Do not add ratios or silently substitute zero for missing observations. Report coverage, baseline, change and uncertainty separately from run completion.
+
+For authorized measurements use `klz runs record <id> --metric <name> --unit <unit> --value <number> --at <timestamp> --key <stable-key> --dry-run` on a completed run. Confirm the reviewed digest with the same arguments, replacing --dry-run with --confirm <digest>. Use one event key per observation, never a customer identifier. On conflict reconcile the source. Never change keys to bypass a conflict.

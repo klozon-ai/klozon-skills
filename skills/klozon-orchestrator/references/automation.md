@@ -22,3 +22,9 @@ Use `klz runs status --format json` as the runner. Inspect ready and oldestDueSe
 If orphaned is positive, pause affected schedules. Check the old role, data scope and external receipts. For an expired or revoked token only, authorize workflow:recover separately on the same Agent with workflow:run. Inspect `klz runs list --orphaned`, then `klz runs recover <id> --dry-run`. Confirm only the reviewed checkpoint via `klz runs recover <id> --confirm <digest>`. Never expand type scope to force a transfer. Stop on active worker leases, contract drift or a stale digest.
 
 Verify progress and spend via `klz runs show <id>`. Pending approvals require fresh review. Delegated leases remain valid. Avoid duplicate submissions. Retry blocked and failed steps separately after resolving the cause. Re-enable the schedule explicitly under the new credential and remove the temporary recovery grant.
+
+## History and worker health
+
+Use the runner's runs status to compare polls.continuous.ageSeconds with normal cycle time, ready and oldestDueSeconds. polls.once is independent. A recent manual batch does not establish continuous worker health. Check the supervisor if the queue grows. processed includes transitions to waiting or failure.
+
+Assign workflow:observe only to a site-wide monitor. It spans past credentials and all content types in that site. A separate workflow:measure identity can append measurements without reading history. Neither permission authorizes execution. Check runs report --workflow <name> for current phases by creation cohort, version, retries, units and elapsed seconds. Inspect runs history <id> in revision order. A snapshot marks an upgrade from an older engine, so earlier attempts and errors are not fully known. Reconcile external receipts before replay. Never infer a completed business outcome from a successful execution alone.

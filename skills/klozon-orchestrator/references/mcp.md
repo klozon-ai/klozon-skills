@@ -19,6 +19,8 @@ Use three separate host processes and credentials. A comma-separated allowlist r
 | workflow_list, schedule_list, runs_budget | workflow:read. The inputs array lists referenced input keys. Whole-input bindings may accept additional keys |
 | workflow_run | workflow:run. Supply name, stable key and optional params. Repeat a key only for the same occurrence. A separate worker processes the queue |
 | runs_list, runs_show, runs_status | workflow:run. Filter by phase or ready, inspect by id, monitor the queue |
+| runs_history, runs_report, runs_metrics | workflow:observe. Pass id to history, run to report or metrics. Use summary=true for grouped series. |
+| runs_record | workflow:measure. Submit id, metric, unit, value, key, at. Use the returned data.digest and confirm_token for the second call after review. |
 | runs_tasks, runs_claim, runs_heartbeat, runs_complete, runs_fail | workflow:task. Assigned identity only. Filter tasks with available. Claim with id. Subsequent operations require id and claim. Complete with inline data matching the declared output |
 | approval_list, approval_approve, approval_reject | workflow:approve. An independent reviewer uses the proposal id and approval hash |
 
