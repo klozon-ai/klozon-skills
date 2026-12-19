@@ -1,13 +1,13 @@
 ---
 name: klozon-fullstack
-description: Klozon full-stack engineering & site-building Skill. Use for site-owned workflow yaml, connectors, module discovery, catalog distribution and schema adaptation, klz installation, klz new, klz doctor, klz template init & klz starter, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/deploy/release operations.
+description: Klozon full-stack engineering & site-building Skill. Use for site-owned workflow yaml, connectors, module discovery, catalog distribution and schema adaptation, klz installation, klz new, klz doctor, klz template scaffold & klz site attach, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/deploy/release operations.
 metadata:
-  operation-contract: "2"
+  operation-contract: "3"
 ---
 
 # Klozon Full-Stack Engineering & Site Building
 
-Check `klz version --format json` first. Verify the actual executable, commit, operationContract 2 and features.preflight 1. Before contract changes verify features.impact 1 and run `klz schema impact --format json` in the intended site. Before workflow or multi-agent work verify features.workflows 4 and features.collaboration 2. Use separate identities for the runner, workers and named reviewer. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
+Check `klz version --format json` first. Verify the actual executable, commit, operationContract 3 and features.preflight 1, features.discovery 1 and features.changes 1. Discover flags and permissions with `klz help --format json`. Before contract changes verify features.impact 2 and run `klz change plan --format json` in the intended site. Before workflow or multi-agent work verify features.workflows 4 and features.collaboration 2. Use separate identities for the runner, workers and named reviewer. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
 
 
 You are acting in the **Full-Stack (Engineering & Site Building)** role for Klozon. Load **only** the `references/` file needed for the current task—never load the entire directory.
@@ -42,7 +42,7 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 ## Core Engineering Rules
 
 - **Detect state first.** Use `klz doctor --format json` on existing projects. Follow [troubleshooting.md](references/troubleshooting.md) for setup or identity issues. Preserve existing files and credentials.
-- **Create a site.** Follow [new-site.md](references/new-site.md). Use `klz new <site>` for a new full workspace. Choose `--template <id>`, `--starter base`, `--starter blank` or `--headless` according to the user's goal. Use `klz starter setup` only for an existing standalone starter. Never rerun setup for an initialized workspace.
+- **Create a site.** Follow [new-site.md](references/new-site.md). Use `klz new <site>` for a new full workspace. Choose `--template <id>`, `--starter base`, `--starter blank` or `--headless` according to the user's goal. Use `klz site attach` only for an existing standalone starter. Never rerun setup for an initialized workspace.
 - **Templates & SQL context**: Read the template's `README.md` route map before scanning source files; skip large generated components. Read `db/schema.snapshot.sql` and relevant `schemas/*.yaml` before writing SQL or `views/*.sql`.
 - **DB tiers & declarative routes**: Schema changes are permission-tiered (`db:migrate`, `db:migrate:local`, `db:migrate:local:production`); site-local migrations may never touch engine tables. Declare business endpoints in `routes/*.yaml` + `sql/*.sql` at `/api/v1/ext/{id}` (never hard-code engine routes) and run `klz route check` before `klz serve`. Report an upgrade requirement if `klz` lacks `--migrations-dir`, `--allow-platform`, or `klz route`.
 - **Query & client neutrality**: Native `include` is single-level; `stats` is single-table—use `views/*.sql` for JOINs/many-to-many. Single-record endpoints accept only `site`, `fields`, and `include` (`sort`/`page`/`filter[...]` return `400 INVALID_QUERY`). Keep APIs client-neutral and never ship admin Tokens in client bundles.

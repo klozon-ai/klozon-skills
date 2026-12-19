@@ -2,12 +2,12 @@
 name: klozon-growth
 description: Klozon growth, content, marketing, commerce, and finance Skill. Use for installed analytics, SEO, CRM, CMO, consent-based outreach, conversion and revenue actions, recurring operations, measurement, delegated agent tasks, content authoring/import, media management, draft review and publishing, SEO/GEO, AI knowledge retrieval, customer support & lead intake, commerce orders, analytics/stats, and read-only financial reconciliation/audit.
 metadata:
-  operation-contract: "2"
+  operation-contract: "3"
 ---
 
 # Klozon Growth, Content & Finance
 
-Check `klz version --format json` first. Verify the actual executable, commit, operationContract 2 and features.preflight 1. Before contract changes verify features.impact 1 and run `klz schema impact --format json` in the intended site. Before workflow or multi-agent work verify features.workflows 4 and features.collaboration 2. Use separate identities for the runner, workers and named reviewer. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
+Check `klz version --format json` first. Verify the actual executable, commit, operationContract 3 and features.preflight 1, features.discovery 1 and features.changes 1. Discover flags and permissions with `klz help --format json`. Before contract changes verify features.impact 2 and run `klz change plan --format json` in the intended site. Before workflow or multi-agent work verify features.workflows 4 and features.collaboration 2. Use separate identities for the runner, workers and named reviewer. If the contract is absent or incompatible, identify the missing capability before using these steps. Do not silently install, update, publish or switch identities.
 
 
 You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role for Klozon. Focus on content lifecycle, marketing/SEO, lead & support workflows, commerce orders, analytics, and read-only financial audits. Load **only** the `references/` file needed for the current task.

@@ -1,5 +1,21 @@
 # Release Commands
 
+## Reviewed changes
+
+Verify operationContract 3 and changes 1, then confirm migration 0016_changes. Choose one environment throughout. Start with `klz change plan revise --gate --format json`. Inspect the actual diff and trust the frontend scripts before checking. Keep the pnpm lockfile and offline dependencies ready. Run `klz change check revise --format json` under change:check. This builds two independent temporary SQLite sites. Test the actual target dialect and services separately.
+
+Use `klz change list --format json` and `klz change verify <id> --format json` to compare hashes. An independent change:approve identity reviews paths, candidate, delivery files, target, pending effects and costs. Preview every decision. Execute with the exact digest only after authorization. The deployer needs change:apply, source and input read permissions and a distinct identity from the reviewer.
+
+```sh
+klz change approve <id> --dry-run --format json
+klz change approve <id> --confirm <digest> --format json
+klz change apply <id> --dry-run --format json
+klz change apply <id> --confirm <digest> --format json
+klz change verify <id> --out ./approved --format json
+```
+
+Switch during a maintenance window. Never regenerate the approved package. Confirm the target service and rendered pages independently. For reversal, obtain separate `klz change approve <id> --rollback --dry-run` approval followed by the confirmed decision. Preview `klz change rollback <id> --dry-run` and execute with the returned digest only after approval. Verify into a fresh output directory. Database and external actions need separate recovery. A lock remaining after interruption requires operator reconciliation.
+
 ## Plan and recover
 
 Use `klz doctor --intent deploy -e test --format json` for the intended target profile. Run `klz check --profile release` on reviewed code. It executes module fixtures, including user scripts. Validate actual responses and rendered pages after deployment. Code updates exclude business tables by default. In the target workspace review the relevant plan. For published content use a clean seed directory. Protect backups as private customer data.
@@ -85,7 +101,7 @@ Cache keys include only the parameters the endpoint actually consumes, so tracki
 
 Production release also requires production API addresses, session secrets, backups, and rollback configuration for the target platform. Make these external changes only for a user-specified platform with appropriate authorization.
 
-Enable strict contract locking consistently through `--strict` or `KLZ_STRICT=true`. This mode loads contracts only from workspace `schemas/` and `views/`, ignores `--schema-dir`, `--views-dir`, `KLZ_SCHEMA_DIR`, and `KLZ_VIEWS_DIR`, and rejects directories/files writable by group/other users, symbolic links, and `klz template init`. Before deployment, ensure contract files belong to a trusted account with restricted permissions (typically directories `0755`, files `0644`) and parent directories cannot be replaced by untrusted users. This protection does not defend against actors with database write access, database credentials, or host root privileges; deployment isolation must address those risks.
+Enable strict contract locking consistently through `--strict` or `KLZ_STRICT=true`. This mode loads contracts only from workspace `schemas/` and `views/`, ignores `--schema-dir`, `--views-dir`, `KLZ_SCHEMA_DIR`, and `KLZ_VIEWS_DIR`, and rejects directories/files writable by group/other users, symbolic links, and `klz new`. Before deployment, ensure contract files belong to a trusted account with restricted permissions (typically directories `0755`, files `0644`) and parent directories cannot be replaced by untrusted users. This protection does not defend against actors with database write access, database credentials, or host root privileges; deployment isolation must address those risks.
 
 ## Multiple Sites and Isolated Workspaces
 
@@ -109,7 +125,7 @@ klz deploy export -e prod --mode pm2 --target-dir /opt/sites/<site> --domain exa
 
 # 2. Build frontend + package configs, contracts (schemas/views/routes/sql), and dist into a clean artifact
 klz deploy bundle -e test --archive --force
-klz deploy bundle -e prod --archive --force
+klz change verify <id> --out ./approved-release -e prod --format json
 
 # 3. On the target server, initialize DB/migrations and issue KLZ_TOKEN into .env.<env>.local (idempotent)
 klz deploy bootstrap --dir /opt/sites/<site> -e prod
@@ -121,7 +137,7 @@ klz deploy export --mode pm2 --template-dir ./my-deploy-templates --out ./deploy
 
 Key behaviors:
 - `klozon.yaml` precedence: `CLI flags > deploy.envs.<env> > deploy.* > dev.*`. Newly initialized workspaces pre-populate `deploy` (`mode: pm2`, `apiPort: 8080`, `webPort: 4321`) and `deploy.envs.test` / `deploy.envs.prod` (`outDir: ./deploy-out-test` / `./deploy-out-prod`); passing `-e <env>` loads `.env` → `.env.local` → `.env.<env>` → `.env.<env>.local` and falls back to `deploy-<mode>-<env>` when `outDir` is unset.
-- `klz deploy bundle` runs `klz build` (skip with `--skip-build`) and copies configs, `DEPLOY.md`, `.env.example`, `klozon.yaml`, `schemas/`, `views/`, `routes/`, `sql/`, `presets/`, and built frontend `dist/`, while **excluding** local `data/*.db`, base `.env`, `*.local` secrets, `node_modules/`, and `.logs/` so the output directory or `.tar.gz` (`--archive`) can be uploaded safely by `opsvault`, Jenkins, or `rsync`. When `-e <env>` is set and `.env.<env>` exists, it is automatically bundled preserving its filename (`0600`); without `-e`, pass `--with-env` to include base `.env`.
+- Use `klz change verify <id> --out <new-dir>` for the approved release. `klz deploy bundle` creates an unreviewed build for local checks. Real environment files are excluded, including named profiles. Inject credentials independently at the target.
 - `klz deploy bootstrap -e <env>` is idempotent on the server: it reads `.env*` overlays, initializes/migrates the database, and writes the issued `KLZ_TOKEN` (plus missing DB keys) into `.env.<env>.local` (`.env.local` when `-e` is omitted, `0600`), never modifying `.env.<env>` or overwriting an existing `KLZ_TOKEN`. Agents must not read or echo raw `KLZ_TOKEN` values from `.env.*.local` during deployment or troubleshooting (leave them for server runtime processes only).
 - `--target-dir` (default `--dir`): remote/server directory written in POSIX `/` form; when set, `--bin` defaults to `klz` (or `/usr/local/bin/klz` for `systemd-caddy`).
 - `--template-dir`: overrides embedded templates; any subdirectory name is accepted as `--mode` (include `NEXT_STEPS.tmpl` to customize the returned startup instructions).

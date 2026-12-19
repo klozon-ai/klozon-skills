@@ -17,7 +17,7 @@ Verify `klz version`, `klz workflow --help` and `klz doctor --format json`. Use 
 
 ## Backlog and lost credentials
 
-Use `klz runs status --format json` as the runner. Inspect ready and oldestDueSeconds over time, then `klz runs list --ready` in dispatch order. Check the worker process separately. An empty queue does not prove it is running. Check `klz runs list --phase blocked` and `--phase failed` before retry. Send expiredTasks and unclaimedTasks to the assigned Agent. Approval and task lists put older requests first. For changing queues revisit the first page after acting and deduplicate by ID.
+Use `klz status --format json` as the runner. Inspect ready and oldestDueSeconds over time, then `klz runs list --ready` in dispatch order. Check the worker process separately. An empty queue does not prove it is running. Check `klz runs list --phase blocked` and `--phase failed` before retry. Send expiredTasks and unclaimedTasks to the assigned Agent. Approval and task lists put older requests first. For changing queues revisit the first page after acting and deduplicate by ID.
 
 If orphaned is positive, pause affected schedules. Check the old role, data scope and external receipts. For an expired or revoked token only, authorize workflow:recover separately on the same Agent with workflow:run. Inspect `klz runs list --orphaned`, then `klz runs recover <id> --dry-run`. Confirm only the reviewed checkpoint via `klz runs recover <id> --confirm <digest>`. Never expand type scope to force a transfer. Stop on active worker leases, contract drift or a stale digest.
 
@@ -25,7 +25,7 @@ Verify progress and spend via `klz runs show <id>`. Pending approvals require fr
 
 ## History and worker health
 
-Use the runner's runs status to compare polls.continuous.ageSeconds with normal cycle time, ready and oldestDueSeconds. polls.once is independent. A recent manual batch does not establish continuous worker health. Check the supervisor if the queue grows. processed includes transitions to waiting or failure.
+Use the runner's status to compare polls.continuous.ageSeconds with normal cycle time, ready and oldestDueSeconds. polls.once is independent. A recent manual batch does not establish continuous worker health. Check the supervisor if the queue grows. processed includes transitions to waiting or failure.
 
 Assign workflow:observe only to a site-wide monitor. It spans past credentials and all content types in that site. A separate workflow:measure identity can append measurements without reading history. Neither permission authorizes execution. Check runs report --workflow <name> for current phases by creation cohort, version, retries, units and elapsed seconds. Inspect runs history <id> in revision order. A snapshot marks an upgrade from an older engine, so earlier attempts and errors are not fully known. Reconcile external receipts before replay. Never infer a completed business outcome from a successful execution alone.
 
@@ -39,4 +39,10 @@ Run `klz doctor --intent operate --format json` under the actual runner after ac
 - Check `klz runs show <id> --format json` and authorized history. A fallback is synthetic. Never count a skipped action as delivered. A run in retry is waiting for due. Do not create another run to bypass a delay or attempt limit.
 - For failed or blocked work, verify authorization, contract drift, external receipts and remaining budget. Use the exact original runner credential. Preview `klz runs retry <id> --dry-run --format json` and inspect step, reason, attempts, policy, units and remainingBudget. After approval run `klz runs retry <id> --confirm <digest> --format json`. A stale plan requires fresh review. Requeueing preserves consumed attempts, charges and successful branches. Verify new approvals and actual completion separately.
 
-Before approving a contract change, inspect `klz schema impact <name> --format json` with the intended site identity. Use each runner credential separately to check affectedOwnRuns. Check scheduleDrift and pendingMigrations, reconcile pending effects, coordinate pauses and review replacement digests. See [impact analysis](../../klozon-fullstack/references/impact.md).
+Before approving a contract change, inspect `klz change plan <name> --format json` with the intended site identity. Use each runner credential separately to check affectedOwnRuns. Check scheduleDrift and pendingMigrations, reconcile pending effects, coordinate pauses and review replacement digests. See [impact analysis](../../klozon-fullstack/references/impact.md).
+
+## Continuous host acceptance
+
+Verify host feature 1 and operation contract 3. Use the separate reference consumer in klozon-modules/services/agent-host or a compatible client. Configure one private state directory per site, profile and Agent. Keep the runner, consumer and reviewer credentials separate. The host passes JSON input and output contracts to an operator-selected adapter. Never pass claims or engine credentials to models. Require manual reconciliation for an unknown effect, expired work or a pending delivery journal. Exit code 10 is reserved for a known no-effect failure of the adapter.
+
+Record evidence separately for configured, scheduled, worker polling, consumer polling, first validated result and independent acceptance. Check `klz status --format json` and authorized run history. Never describe an installed supervisor template or an empty poll as active operation.

@@ -198,15 +198,15 @@ Two companion repositories separate industry starters from the minimal AI base t
 - **`klozon-ai/klozon-templates`**: Industry templates organized by morphology (`web/`, `app/`, `miniprogram/`), published via `templates.json` + versioned `.tgz` artifacts (or npm) and locked by sha256.
 - **`klozon-ai/klozon-starter`**: Minimal `npx`-capable AI dev starter (Astro + React + Tailwind + ZH/EN i18n + SEO/GEO baseline) with two variants: `base` (default styled starter) and `blank` (`npx @klozon-ai/starter@latest <dir> --template blank`, unstyled with only `@import "tailwindcss";` and a clean `BaseLayout`, avoiding any global CSS or layout overrides).
 
-`klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-templates` (`templates.json`), or Other by npm package (such as `@klozon-ai/starter@latest`) / HTTPS tarball — and locked by sha256. Use `--starter-dir` for local validation and `klz template list` to inspect published industry templates; there is no built-in entry.
+`klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-templates` (`templates.json`), or Other by npm package (such as `@klozon-ai/starter@latest`) / HTTPS tarball — and locked by sha256. Use `--from-dir` for local validation and `klz template list` to inspect published industry templates; there is no built-in entry.
 
-## Template Authoring Workflow (`klz starter` & `klz template`)
+## Template Authoring Workflow (`klz template scaffold` & `klz template`)
 
-Use `klz starter` and `klz template` for developing standalone templates, and `klz starter setup` when ready to upgrade a starter project in-place into a full server-backed workspace:
+Use `klz template scaffold` and `klz template` for developing standalone templates, and `klz site attach` when ready to upgrade a starter project in-place into a full server-backed workspace:
 
 ```bash
 # 1. Bootstrap a standalone starter from klozon-starter (or --from / --from-dir)
-klz starter init my-brand --out ./my-brand
+klz template scaffold my-brand --out ./my-brand
 
 # 2. Preview or apply style tokens from styles/*.yaml (optional --accent #hex, --out <css>)
 klz template style preview --dir ./my-brand --style default --accent #2563eb
@@ -227,7 +227,7 @@ klz template preview ./my-brand --no-api
 # (preserves ./template and user files; creates klozon.yaml pointing to ./template/<framework>,
 # schemas/, presets/, SQLite DB, and .env admin token)
 cd ./my-brand
-klz starter setup --format json
+klz site attach --format json
 klz dev
 ```
 
@@ -242,7 +242,7 @@ Version every declaration together: `package.json`, `template.yaml` (both the st
 
 ```bash
 klz template check --manifest ./template.manifest.json --format json
-klz template init starter-check --starter-dir <package-directory> --root-dir <temporary-root> --git=false --install=false --format json
+klz new starter-check --from-dir <package-directory> --root-dir <temporary-root> --git=false --install=false --format json
 ```
 
 Run the template workspace's actual `typecheck`, `test`, and `build` scripts; read `package.json` first instead of assuming all templates share a package name.

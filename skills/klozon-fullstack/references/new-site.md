@@ -4,7 +4,7 @@ Use the user’s materials for names, copy and contact details. Ask once for mis
 
 ## 1. Choose the path
 
-Run `klz version`. For an existing directory inspect `klz doctor --dir <dir> --format json`. Read data.issues even on failure. For an existing workspace follow [edit-site.md](edit-site.md). When a standalone Starter already exists and the user wants a backend, run `klz starter setup` there. For intentional frontend-only work use `klz starter init <site> --out <dir>` followed by `klz dev --no-api` after dependencies are installed.
+Run `klz version`. For an existing directory inspect `klz doctor --dir <dir> --format json`. Read data.issues even on failure. For an existing workspace follow [edit-site.md](edit-site.md). When a standalone Starter already exists and the user wants a backend, run `klz site attach` there. For intentional frontend-only work use `klz template scaffold <site> --out <dir>` followed by `klz dev --no-api` after dependencies are installed.
 
 For a fresh site use one command below. A missing target is created automatically. In a completely empty project use `--dir .`. For directories with metadata or files choose a new child. Use `--git=false` inside an existing repository. Run `klz template list --format json` only when choosing an industry layout.
 

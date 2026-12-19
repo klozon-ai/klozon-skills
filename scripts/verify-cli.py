@@ -9,8 +9,8 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1] / "skills"
-CONTRACT = 2
-FEATURES = {"impact": 1, "serviceHost": 1, "intake": 2, "preflight": 1, "workflows": 4, "collaboration": 2, "mcp": 2, "modules": 1, "observations": 1, "fleet": 1, "revisions": 1}
+CONTRACT = 3
+FEATURES = {"discovery": 1, "changes": 1, "host": 1, "impact": 2, "serviceHost": 1, "intake": 2, "preflight": 1, "workflows": 4, "collaboration": 2, "mcp": 2, "modules": 1, "observations": 1, "fleet": 1, "revisions": 1}
 
 
 def verify():
@@ -42,9 +42,21 @@ def verify():
             for feature, version in FEATURES.items():
                 if info.get("features",{}).get(feature,0) < version:
                     issues.append("FEATURE_MISSING " + feature)
+            commands = {}
+            if not issues:
+                catalog = json.loads(run("help", "--format", "json"))["data"]
+                if catalog.get("version") != 1 or not catalog.get("operations"):
+                    issues.append("DISCOVERY_INVALID")
+                for op in catalog["operations"]:
+                    parts = tuple(op["path"].split())
+                    for i, part in enumerate(parts):
+                        commands.setdefault(parts[:i], (set(), set()))[0].add(part)
+                    commands[parts] = set(), set(op["flags"])
             cache = {}
 
             def help_for(path, binary=exe):
+                if binary == exe:
+                    return commands[path]
                 key = (binary, path)
                 if key not in cache:
                     help_text = run(*path, "--help", binary=binary)
