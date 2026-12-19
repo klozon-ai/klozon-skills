@@ -63,3 +63,7 @@ Check the installed binary with `klz version` and `klz mcp serve --help` before 
 ## Parallel work
 
 Use one host per identity. In workflow_check inspect delegations before enqueue. Branches share the run ID. Each host claims independently and receives only its bound input. A sibling heartbeat does not invalidate another branch preview. Check progress with runs_show as the runner. The named reviewer reads approval_list twice, for dispatch and acceptance. Verify proposal.stage and use the corresponding fresh approval hash and a separate confirmation for each decision. Never copy one host's confirmations into another host.
+
+## Inbox polling
+
+With collaboration 2, use runs_tasks with available=true and wait=5, or approval_list with wait=5. The wait is in seconds. Leave at least one second below the configured MCP read timeout. Use offset zero when waiting. Repeat after an empty response. Back off after transient errors. Stop on credential errors. Use separate sessions for waiting and time-sensitive lease renewals. Polls record activity even on empty pages. They never claim a task or authorize a decision. Inspect runs_status as the runner for handoffs alerts.

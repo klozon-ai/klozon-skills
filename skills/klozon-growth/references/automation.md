@@ -24,3 +24,7 @@ For a permitted comparison use fleet report or fleet metrics through the operato
 ## Shared runs
 
 In a parallel step use only your assigned input and receipt. A sibling may be processing the same run ID. Confirming a result completes only your branch. Report pending review until the named reviewer has accepted the combined result. Do not request a sibling token, publish on the basis of submission, or redo a previously submitted branch when a peer retries.
+
+## Persistent consumer
+
+A supervised Agent can call `klz runs tasks --available --wait 30 --format json` repeatedly with its dedicated token. An empty array means the bounded wait ended. Claim only work you can handle. Never let a waiting request delay an active lease heartbeat. Reviewers may use `klz approval list --wait 30 --format json` with their own credentials. Polling never substitutes for reviewing a proposal or authorizing an action.

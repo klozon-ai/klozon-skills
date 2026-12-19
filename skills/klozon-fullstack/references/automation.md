@@ -64,3 +64,7 @@ Place this step under steps in a site-owned workflow. Choose 2–16 distinct reg
 ```
 
 Declare text as a required string input. Budget at least three units plus an allowance for retries. Parallel units must cover the number of branches. Each retained result discounts redispatch by one unit. All results share the bounded checkpoint. Keep large artifacts in authorized storage and pass small references. Verify the participant plan, test isolated claims, and confirm no downstream task appears before acceptance. See the [team procedure](../../klozon-orchestrator/references/agent-team-roles.md).
+
+## Monitoring configuration
+
+Set automation.taskWait (15m), automation.approvalWait (1h) and automation.inboxFreshness (2m) consistently on the diagnostic hosts. These are alert thresholds. Configure taskLease separately. Ensure normal consumer polling plus startup and network jitter stays below inboxFreshness. Test a delayed branch and an unavailable reviewer in an isolated workspace. Verify the handoffs counters under the original runner token.

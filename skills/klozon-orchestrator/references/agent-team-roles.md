@@ -88,3 +88,14 @@ In `agents.yaml`, declare
 as a backstop against an accidental grant, and keep per-Agent Tokens isolated.
 See [references/governance.md](governance.md) for registration, synchronization,
 suspension, and removal.
+
+## Continuous supervision
+
+Run `klz runs status --format json` as the exact runner credential, and `klz doctor --intent operate --format json` to correlate queue health with preflight and worker polls. Inspect handoffs.alerts by run ID, step and agent. The counts cover all affected assignments. When truncated, page through the runner's task and approval runs. Avoid exposing raw proposals in reports.
+
+- TASK_UNCLAIMED means a branch has waited beyond taskWait. Ask its host to inspect available tasks. Check scope and prior effects before reclaiming expired work.
+- APPROVAL_OVERDUE means a decision is pending beyond approvalWait. Route it to the named reviewer or the authorized review pool. Never auto-approve to clear a backlog.
+- INBOX_STALE means a recorded poll is older than inboxFreshness. INBOX_UNVERIFIED means no poll from a currently active credential was found. Check the host, grants, token rotation and site binding. Neither proves a process has died.
+- A recent poll with overdue work means the inbox was read. Check capacity and the actual task or proposal. A poll neither renews a lease nor confirms delivery.
+
+Use a separate supervisor for each host. On authentication failure, stop polling and restore only the intended identity. After recovery check that new polls are visible, the expected queue drains and the corresponding run history advances.
