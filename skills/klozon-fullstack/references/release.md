@@ -2,7 +2,7 @@
 
 ## Reviewed changes
 
-Verify operationContract 3 and changes 1, then confirm migration 0017_operations_control. Choose one environment throughout. Start with `klz change plan revise --gate --format json`. Inspect the actual diff and trust the frontend scripts before checking. Keep the pnpm lockfile and offline dependencies ready. Run `klz change check revise --format json` under change:check. This builds two independent temporary SQLite sites. Test the actual target dialect and services separately.
+Verify operationContract 3 and changes 1, then confirm migration 0018_runtime_indexes. Choose one environment throughout. Start with `klz change plan revise --gate --format json`. Inspect the actual diff and trust the frontend scripts before checking. Keep the pnpm lockfile and offline dependencies ready. Run `klz change check revise --format json` under change:check. This builds two independent temporary SQLite sites. Test the actual target dialect and services separately.
 
 Use `klz change list --format json` and `klz change verify <id> --format json` to compare hashes. An independent change:approve identity reviews paths, candidate, delivery files, target, pending effects and costs. Preview every decision. Execute with the exact digest only after authorization. The deployer needs change:apply, source and input read permissions and a distinct identity from the reviewer.
 
@@ -219,3 +219,16 @@ klz events replay --id <id> --dry-run --format json
 ```
 
 After operator approval use --confirm instead of --dry-run. Requeue only the specified dead letter. Check the cause and delivery logs afterward. Successful subscriber receipts are retained.
+
+## Operational disaster recovery
+
+Require recovery 1 and migration 0018_runtime_indexes. Coordinate a consistent maintenance window. Ordinary deployment backup excludes live workflow state. Use a separately authorized system:admin operator for private snapshots and retain the original trusted manifest separately. Store these artifacts encrypted outside the deployment tree.
+
+```sh
+klz deploy backup --operations --out ./ops-snapshot --format json
+klz deploy plan --operations --in ./ops-snapshot --format json
+klz deploy restore --operations --in ./ops-snapshot --confirm <digest> --format json
+klz deploy archive --in ./ops-snapshot --before <RFC3339> --dry-run --format json
+```
+
+Use only an isolated migrated target with the same site and empty operational tables. Verify external objects, identities, approval history, provider receipts and restored counts before switching traffic. Outbox, audit, old approvals, task leases, poll status and release records are retained for offline reconciliation. Never reinsert them into active dispatch. Restore leaves the site paused and schedules disabled. Recover unfinished work as the original Agent with workflow:recover, workflow:run and explicit unrestricted type scope. Stop if not authorized. Archive compacts old payloads and history. Verify retention requirements and obtain separate explicit approval before confirming it.

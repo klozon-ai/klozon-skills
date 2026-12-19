@@ -236,3 +236,5 @@ Licensed under the [Apache License 2.0](LICENSE).
 ## Verify the installed CLI and Skill contracts
 
 Run `python3 scripts/verify-cli.py --klz /path/to/klz`. Optionally add `--installed ~/.agents/skills` to detect Markdown drift. This read-only check verifies capability metadata, documented command paths and flags. Exercise actual workflows with scoped identities separately. Add `--shop /path/to/klz-shop` to check standalone service command examples.
+
+Run `python3 scenarios/lifecycle.py --klz /path/to/klz` to verify site creation, the first delivery, false-success prevention, drift and suspension in a disposable workspace. The report measures CLI calls and elapsed time, not model quality or provider costs.

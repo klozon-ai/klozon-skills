@@ -236,3 +236,5 @@ klozon-skills/
 ## 预检 Skill 与 CLI
 
 在本仓库执行 `python3 scripts/verify-cli.py --klz /path/to/klz`，核对实际可执行文件、提交、操作契约、功能版本及文档中 CLI 路径和参数。可加 `--installed ~/.agents/skills` 比较已安装的 Markdown 文件。检查只读，版本不符合或发现差异时退出非零。命令语法核验不替代真实站点与权限测试。 如已安装独立交易服务，加 `--shop /path/to/klz-shop` 核验其命令示例。
+
+在临时工作区用 `python3 scenarios/lifecycle.py --klz /path/to/klz` 验证建站、首次交付、防误报、契约变化与身份挂起。报告记录调用次数和耗时，不估算模型成本。
