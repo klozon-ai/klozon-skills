@@ -33,3 +33,7 @@ steps:
 Define an optional metrics map inside a workflow step, for example `metrics: {quantity: {path: result.count, unit: items}}`. Each path must point to a declared integer or number. Use `$` for a numeric root. Up to 32 keys per step. Optional missing fields yield no observation. A real zero is recorded. The bound value and completion are committed together. Keep business definitions in site-owned contracts. Test the actual output and review the changed workflow digest before enabling schedules.
 
 Use createWorkflowObserver in the core SDK only in trusted server code with a separate credential callback. GET /api/v1/workflows/history requires run. GET /api/v1/workflows/report filters run creation time. GET /api/v1/workflows/metrics filters observation time and supports summary=true. All require site and Bearer authorization. POST /api/v1/workflows/metrics accepts runId, metric, unit, value, at and key. Keep observation tables private and back up the database separately from logical content exports.
+
+## Multi-site deployment
+
+Keep separate workspaces, database identities, connector secrets and runtime files per site. Validate each local contract before including a workflow in a fleet selection. Compare remote sites from a trusted server with createWorkflowFleet in the core SDK. Supply one HTTPS origin and one distinct workflow:observe credential callback per site. Read report or summary results by site and handle partial errors explicitly. Keep all mutations and MCP hosts scoped to the corresponding site.

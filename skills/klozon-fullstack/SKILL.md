@@ -17,7 +17,7 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 
 | Task | Load Reference |
 | --- | --- |
-| Site-owned workflows, metric bindings, server-side observation SDK and Schema adaptation | [references/automation.md](references/automation.md) |
+| Multi-site SDK reads, site-owned workflows, metric bindings, server-side observation SDK and Schema adaptation | [references/automation.md](references/automation.md) |
 | MCP action contracts, module search, init, index, source adaptation, klz add and klz run | [references/modules.md](references/modules.md) |
 | **Create a new site** (default for "build me a site") | [references/new-site.md](references/new-site.md) |
 | **Modify an existing site** (copy, style, sections, fields, new pages; read `template/DESIGN.md` first when present) | [references/edit-site.md](references/edit-site.md) |

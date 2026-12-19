@@ -16,3 +16,7 @@ Use runs_tasks with available=true. Preview runs_claim with id. On confirmation 
 Use runs_metrics or `klz runs metrics --run <id> --summary` with the monitoring identity. Compare like-for-like windows using since (inclusive) and until (exclusive) in whole RFC3339 seconds. Separate contract digests, units, steps and external measurements. Do not add ratios or silently substitute zero for missing observations. Report coverage, baseline, change and uncertainty separately from run completion.
 
 For authorized measurements use `klz runs record <id> --metric <name> --unit <unit> --value <number> --at <timestamp> --key <stable-key> --dry-run` on a completed run. Confirm the reviewed digest with the same arguments, replacing --dry-run with --confirm <digest>. Use one event key per observation, never a customer identifier. On conflict reconcile the source. Never change keys to bypass a conflict.
+
+## Multiple sites
+
+For a permitted comparison use fleet report or fleet metrics through the operator. Keep site, environment, workflow digest, observation window and units attached to every result. A missing site or failed request means unknown coverage. Never send one site's records or contact data to another. Obtain approval separately for each site before acting.

@@ -1,6 +1,6 @@
 ---
 name: klozon-orchestrator
-description: Klozon Agent orchestration, governance, and MCP Skill. Use for schedule activation, approvals, budgets and worker recovery, Agent registration, RBAC grant/revoke, job roles (klz role), least-privilege Tokens, Agent team roles (orchestrator/developer, goal/task), and MCP integration (klz mcp serve, Cursor/Claude Desktop allowlists).
+description: Klozon Agent orchestration, governance, and MCP Skill. Use for multi-site fleet governance, isolated workers, schedule activation, approvals, budgets and worker recovery, Agent registration, RBAC grant/revoke, job roles (klz role), least-privilege Tokens, Agent team roles (orchestrator/developer, goal/task), and MCP integration (klz mcp serve, Cursor/Claude Desktop allowlists).
 ---
 
 # Klozon Orchestrator, Governance & MCP
@@ -10,12 +10,13 @@ You are acting in the **Orchestrator & Governance** role for Klozon. Focus on Ag
 ## Language & Workspace Baseline
 
 - Respond in the language of the user's latest request; preserve commands, identifiers, role names, and API paths.
-- Verify `klz version` in `PATH` and run commands from the standalone site workspace root with `--format json` for authenticated calls.
+- Verify `klz version` in `PATH` and run single-site commands from the standalone site workspace root with `--format json` for authenticated calls.
 
 ## Routing
 
 | Task | Load Reference |
 | --- | --- |
+| Multi-site governance, klz fleet, grouped previews and isolated execution | [references/fleet.md](references/fleet.md) |
 | Schedule activation, run history, operational reports, observation grants and recovery | [references/automation.md](references/automation.md) |
 | Agent registration, grant/revoke, `agent sync`, suspension, removal, Tokens, `klz role` | [references/governance.md](references/governance.md) |
 | `orchestrator` / `developer` roles, CEO dispatch and acceptance with `goal` / `task`, `site:starter` | [references/agent-team-roles.md](references/agent-team-roles.md) |

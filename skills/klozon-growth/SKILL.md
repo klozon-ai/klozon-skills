@@ -17,7 +17,7 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 | Task | Load Reference |
 | --- | --- |
 | Official business actions and MCP module execution | [references/business-modules.md](references/business-modules.md) |
-| Recurring operations, workflow effects, numeric measurements, delegated Agent tasks | [references/automation.md](references/automation.md) |
+| Cross-site measurement, recurring operations, workflow effects, numeric measurements, delegated Agent tasks | [references/automation.md](references/automation.md) |
 | Content cleanup, bulk import, `content create/batch`, `klz media` upload/list/delete | [references/content-write.md](references/content-write.md) |
 | Content revisions, private preview, rollback, draft review, `set-status` publish/archive, bulk status updates | [references/publishing.md](references/publishing.md) |
 | Metadata, JSON-LD structured data, Sitemaps, `llms.txt` (SEO / GEO) | [references/seo.md](references/seo.md) |

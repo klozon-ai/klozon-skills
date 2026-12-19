@@ -19,11 +19,11 @@ Respond in the language of the user's latest request. Preserve commands, identif
 | --- | --- |
 | `klozon-fullstack` | Workflow and connector contracts, module catalogs, scaffolding, packaging, installation and Schema adaptation, `klz` install, `klz new`, `klz doctor`, `klz template init`, `klz starter`, Schema design/import, TS types, landing pages, templates & `@klozon-ai/core`, app/mini-program integration, declarative routes (`routes/*.yaml`), named SQL views (`views/*.sql`), DB migrations, `klz build` / `preview` / `deploy` / release |
 | `klozon-growth` | Installed analytics, SEO, CRM, CMO, outreach, conversion and revenue actions, recurring growth reviews and delegated tasks, content authoring/import, media, publishing (`--dry-run`), SEO/GEO, AI retrieval, support & leads (`intake`), orders, analytics, read-only financial audit |
-| `klozon-orchestrator` | Schedule activation, workflow history, site metrics, queue diagnostics, credential rotation, approvals, budgets and worker recovery, Agent registration, RBAC & Tokens, `klz role`, team roles (`orchestrator`/`developer`, `goal`/`task`), MCP workspace hosts and two-phase delegation |
+| `klozon-orchestrator` | Multi-site fleet governance, schedule activation, workflow history, site metrics, queue diagnostics, credential rotation, approvals, budgets and worker recovery, Agent registration, RBAC & Tokens, `klz role`, team roles (`orchestrator`/`developer`, `goal`/`task`), MCP workspace hosts and two-phase delegation |
 
 ## Global Baseline
 
-1. **Verify CLI first**: Run `klz version` before any workflow; run commands from the standalone site workspace root and use `--format json` for authenticated calls.
+1. **Verify CLI first**: Run `klz version` before any workflow; use a trusted manifest for fleet commands and the standalone site root for single-site commands and use `--format json` for authenticated calls.
 2. **No DB bypass**: Never bypass `klz` to edit database files directly.
 3. **Dry-run high-risk writes**: Preview price changes, bulk publishing, and deletions with `--dry-run` and obtain confirmation before execution.
 4. **No fallback HTML on uninitialized workspaces**: If `klz` is missing or the workspace is uninitialized, switch to `klozon-fullstack` instead of writing standalone HTML.
