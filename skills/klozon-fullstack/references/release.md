@@ -2,7 +2,7 @@
 
 ## Reviewed changes
 
-Verify operationContract 3 and changes 1, then confirm migration 0016_changes. Choose one environment throughout. Start with `klz change plan revise --gate --format json`. Inspect the actual diff and trust the frontend scripts before checking. Keep the pnpm lockfile and offline dependencies ready. Run `klz change check revise --format json` under change:check. This builds two independent temporary SQLite sites. Test the actual target dialect and services separately.
+Verify operationContract 3 and changes 1, then confirm migration 0017_operations_control. Choose one environment throughout. Start with `klz change plan revise --gate --format json`. Inspect the actual diff and trust the frontend scripts before checking. Keep the pnpm lockfile and offline dependencies ready. Run `klz change check revise --format json` under change:check. This builds two independent temporary SQLite sites. Test the actual target dialect and services separately.
 
 Use `klz change list --format json` and `klz change verify <id> --format json` to compare hashes. An independent change:approve identity reviews paths, candidate, delivery files, target, pending effects and costs. Preview every decision. Execute with the exact digest only after authorization. The deployer needs change:apply, source and input read permissions and a distinct identity from the reviewer.
 

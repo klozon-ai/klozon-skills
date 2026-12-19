@@ -73,3 +73,7 @@ With collaboration 2, use runs_tasks with available=true and wait=5, or approval
 Review workflow_run preview decisions and retryPolicies before enqueue. Only allow runs_retry on a runner host with workflow:run. It accepts id for preview. Inspect the policy, residual budget and receipts, then repeat with the same id, dry_run=false, digest and confirm_token after authorization. Treat a successful submission as a queued retry. Check runs_show and any fresh approval gates separately. A stale confirmation cannot be reused.
 
 The workspace tool change_plan is read-only. It requires schema:read and accepts only an optional name identifying a candidate under changes. Check gatePassed and deferred before reporting success. Workflow inspection requires workflow:read. Runtime counts cover only the original runner credential. Never pass paths or file contents as name.
+
+## Private operations
+
+Allow artifact_list with a run ID and optional offset only to assigned artifact:read identities. events_alerts reads incidents for the current runner. runs_budget accepts a workflow. Keep file paths, site controls, deletion and package activation outside the MCP tool list. Private file transfers use the trusted host or server-side SDK.

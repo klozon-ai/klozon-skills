@@ -1,6 +1,6 @@
 # Site-owned workflows
 
-Check `klz version`, `klz workflow --help` and `klz doctor --format json` at the site root. Drain or cancel old runs before switching the CLI and workers. An authorized operator backs up the site and applies migrations through 0016. The branch inbox does not adopt legacy claims. Use JSON output for authenticated operations. Keep business decisions in editable site modules and external Agents. Inspect the user's local changes before editing anything.
+Check `klz version`, `klz workflow --help` and `klz doctor --format json` at the site root. Drain or cancel old runs before switching the CLI and workers. An authorized operator backs up the site and applies migrations through 0017. The branch inbox does not adopt legacy claims. Use JSON output for authenticated operations. Keep business decisions in editable site modules and external Agents. Inspect the user's local changes before editing anything.
 
 1. Inspect `klz workflow list`, `klz schedule list`, `klz module inspect <name>` and `klz schema show --type <type>`. Ask the runner to check `klz status` and resolve orphaned runs under their original contract. Coordinate a pause and account for pending jobs before changing active dependencies.
 2. Create `workflows/<name>.yaml`. Start with manual invocation and a dedicated runner. Each of 1–64 steps has a unique id, positive units (default 1 per branch), and exactly one of run, task, parallel or connector. Use full-value references to input or earlier outputs. Bind only fields the recipient needs.
@@ -88,3 +88,7 @@ Require features.workflows 4. Keep predicates and business values in the site wo
 ```
 
 Declare enabled as a required boolean or give it a default. Any downstream reference to a conditional step requires an explicit, type-valid fallback on that step. Skips produce history with operation skip, no metrics, no task, no external call and no debit. Test both paths and a failed action. Use fixed or exponential backoff. The attempt cap includes the first execution and cannot exceed the configured site limit. Use manual mode for effects that cannot safely be replayed, and maxAttempts 1 to disable retries.
+
+## Bounded operations
+
+Use non-negative limits.dailyUnits, limits.monthlyUnits and limits.concurrent on the workflow. Configure automation.agentDailyUnits, monthlyUnits, hourlyCalls and maxConcurrent consistently on all execution hosts. Zero disables each new limit. Verify the installed 0017_operations_control migration before enabling a schedule. Keep private object buckets separate from public media. Verify private reads through the server-side SDK and use the dedicated purge role for retention.

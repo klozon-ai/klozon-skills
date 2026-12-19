@@ -99,3 +99,7 @@ Run `klz status --format json` as the exact runner credential, and `klz doctor -
 - A recent poll with overdue work means the inbox was read. Check capacity and the actual task or proposal. A poll neither renews a lease nor confirms delivery.
 
 Use a separate supervisor for each host. On authentication failure, stop polling and restore only the intended identity. After recovery check that new polls are visible, the expected queue drains and the corresponding run history advances.
+
+## Artifact handoff
+
+Give producers artifact:write, each intended recipient artifact:read, and configure an explicit sharing list outside model prompts. Use artifactId as a string binding. A reviewer needs explicit access before acceptance. Confirm expiry covers the next step. The reference host supports --artifact-name, --share and --read-artifact. Never forward the raw lease or object store keys.
