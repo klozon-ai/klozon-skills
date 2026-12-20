@@ -1,5 +1,13 @@
 # Retrieval and Intake Commands
 
+## Chat and retrieval
+
+Check `klz version --format json` for `data.features.support = 1`. The browser widget requests `POST /api/v1/support/chat`. With AI support disabled, chat returns 403 FEATURE_DISABLED. Missing chat provider configuration returns 503 MODEL_NOT_CONFIGURED. Report this to the site operator for setup with klozon-fullstack. Do not assume Ollama is running or submit an inquiry as a fallback without consent. Vector retrieval is optional. A successful search or context response alone does not verify generation.
+
+## Business actions
+
+When `features.supportBindings = 1`, inspect `klz workflow list --format json` and use only actions declared under support.actions. Template choice, inquiry signals, and channel rules belong to site modules. The workflow declares the runner, entry mode, preparer, optional measurement and intake field mappings. Basic answers carry workflow=false; a business action has a separate run ID. Do not send the runner token to the browser. Never assume a successful classification is a saved lead or permission to contact a person. Confirm private pending status separately, and keep raw consultation text and addresses out of workflow history. For contract changes follow [site support setup](../../klozon-fullstack/references/ai-support.md).
+
 ## Discovery
 
 ```bash
@@ -12,7 +20,7 @@ GET /api/v1/search?site=<site>&q=<keyword>&types=product,faq,page&page=1&pageSiz
 GET /api/v1/contents/<type>/<slug>?site=<site>&fields=@detail
 ```
 
-Pass only actually registered types in `types`. `/api/v1/search` uses SQLite FTS5 (`contents_fts`) sorted by `bm25` relevance. It searches only published content that is not soft-deleted and automatically escapes special query characters. Read the actual intakeCapability from the type declaration. If that capability is disabled, stop lead submission and explain that the feature is unavailable.
+Pass only actually registered types in `types`. `/api/v1/search` shares lexical and optional semantic ranking with AI context and chat. With features.knowledge = 1 use lang and scope to filter passages and check meta.mode. See [knowledge import](knowledge.md). It searches only published content that is not soft-deleted and automatically escapes special query characters. Read the actual intakeCapability from the type declaration. If that capability is disabled, stop lead submission and explain that the feature is unavailable.
 
 Single-record endpoints accept only `site`, `fields`, and `include`; `sort`, `page`, `pageSize`, and `filter[...]` return `400 INVALID_QUERY`. A requested field with no value comes back as an explicit `null`.
 

@@ -1,5 +1,9 @@
 # AI Retrieval: Context API and Vector Indexing
 
+## Shared ranking
+
+For features.knowledge = 1 follow [knowledge import](knowledge.md) to load document passages. Search and AI context share a ranker. Supply lang for the document language and scope for a category. Ordinary content remains independent of document language. Use returned href and heading for knowledge citations. Chat performs a read-only lookup without an Agent or workflow. Explicit business requests are authorized separately.
+
 ## Context API
 
 ```http
@@ -16,11 +20,11 @@ Content-Type: application/json
   - `fts`: Database full-text search, used when vectors are not configured, no vectors exist for the site/model, or query embedding fails; fallback does not return 5xx.
   - `hybrid`: FTS and vector cosine similarity fused with RRF, allowing semantic recall without keyword overlap.
 - Base answers only on content in `sources`; callers do not need to distinguish modes or handle fallback.
-- The `query` language controls retrieval, not response language. Follow the global response-language rule, preserve quoted source text, and translate explanatory prose only as requested.
+- The query is the retrieval text. Set lang explicitly when limiting document language. Follow the global response-language rule, preserve quoted source text, and translate explanatory prose only as requested.
 
 ## Enable Vector Indexing (Optional)
 
-Vector indexing is disabled by default. `klz serve`, `klz events dispatch`, and `klz ai reindex` enable it only after these environment variables are configured; an OpenAI-compatible `/v1/embeddings` service is required:
+The chat model uses KLZ_LLM_* independently. No provider, including Ollama, is selected automatically. Vector indexing is disabled by default. `klz serve`, `klz events dispatch`, and `klz ai reindex` enable it only after these environment variables are configured; an OpenAI-compatible `/v1/embeddings` service is required:
 
 | Variable | Purpose |
 |------|------|

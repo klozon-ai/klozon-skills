@@ -2,6 +2,10 @@
 
 Use the user’s materials for names, copy and contact details. Ask once for missing essentials. Omit unverified claims and prices.
 
+Default to a template and only the selected modules. Keep site settings in klozon.yaml. Do not scaffold extra root files for optional features. Only add a knowledge section and passage schema when needed. The CLI maintains lock entries. Use local .env and deployed .env.<name>.local for credentials.
+
+Leave optional directories absent until used. Add deployment profiles with `klz deploy init` when needed. New Starter and industry sites leave AI support disabled. Basic answers do not need `KLZ_SUPPORT_TOKEN`. Only configure a scoped backend token for explicitly bound support workflows.
+
 ## 1. Choose the path
 
 Run `klz version`. For an existing directory inspect `klz doctor --dir <dir> --format json`. Read data.issues even on failure. For an existing workspace follow [edit-site.md](edit-site.md). When a standalone Starter already exists and the user wants a backend, run `klz site attach` there. For intentional frontend-only work use `klz template scaffold <site> --out <dir>` followed by `klz dev --no-api` after dependencies are installed.
@@ -25,6 +29,8 @@ Read siteDir, warnings, recovery and next. When install fails after initializati
 klz doctor --intent build --format json
 klz site describe --format json
 ```
+
+If published site_config enables aiSupport, inspect doctor notices and follow [AI support setup](ai-support.md). Report missing model configuration without choosing a provider or blocking other setup.
 
 Use data.frontend from the report. New full sites use template/, existing attached starters commonly use template/astro/. For headless sites skip all frontend tasks. Inventory contentCounts before reusing slugs. Inspect template.routes, editMap and generated only when present.
 

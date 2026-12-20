@@ -116,6 +116,16 @@ cd my-site
 
 > 请使用 `klozon` Skill 注册一个 `publisher` 角色的 `mcp-editor` Agent 并签发 Token，生成可直接用于 Cursor 或 Claude Desktop 的 MCP JSON 配置，并验证 `klz mcp serve` 握手。
 
+### 可选的 AI 客服
+
+`aiSupport: true` 启用客服能力。后端默认不加载 Ollama，也不会自动选择模型。建站后运行 `klz doctor --format json` 查看提示。本地在站点根目录的 `.env` 配置文本模型 `KLZ_LLM_ENDPOINT`、`KLZ_LLM_MODEL`，托管模型还需要 `KLZ_LLM_API_KEY`。向量模型 `KLZ_EMBEDDING_*` 可选，留空时使用全文检索。生产执行 `klz serve -e prod` 时单独配置 `.env.prod.local`。修改后重启服务。详见 [客服配置与验证](skills/klozon-fullstack/references/ai-support.md)。
+
+站点专属的推荐规则、提示词、询盘分级和渠道校验放在 modules。工作流通过 `support.actions` 显式开放入口并声明执行身份和字段映射。品牌读取 site_config，引用链接按需归入 klozon.yaml 的 knowledge.sources。详见[站点客服扩展](skills/klozon-fullstack/references/ai-support.md#site-actions-through-workflows)。
+
+### 站点知识库
+
+知识库按需启用。使用时在 `klozon.yaml` 的 `knowledge.sources` 中声明来源，不创建额外的根目录清单。运行 `klz knowledge sync --dry-run` 审阅差异，确认后后台异步向量化。用 `klz knowledge status` 核实就绪状态。静态构建不会自动发布内容。使用 [知识导入流程](skills/klozon-growth/references/knowledge.md) 将经审核的 Markdown、TXT 或 JSON 文档切分入库。搜索、AI 上下文和客服共用混合检索。基础问答无需 Agent 或工作流凭证，业务操作独立鉴权。批量发布或归档前须预览并取得确认。
+
 ## AI 角色与使用示例
 
 你可以把同一个 Klozon Skill 当作不同业务角色的 AI 助手。不需要记住 `klz` 命令：选择一个场景，替换示例中的名称，说明你想要的结果即可。

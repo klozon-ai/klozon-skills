@@ -26,6 +26,7 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 | Content cleanup, bulk import, `content create/batch`, `klz media` upload/list/delete | [references/content-write.md](references/content-write.md) |
 | Content revisions, private preview, rollback, draft review, `set-status` publish/archive, bulk status updates | [references/publishing.md](references/publishing.md) |
 | Metadata, JSON-LD structured data, Sitemaps, `llms.txt` (SEO / GEO) | [references/seo.md](references/seo.md) |
+| Optional klozon.yaml knowledge.sources, klz knowledge sync/status, asynchronous embeddings, document import and citation checks | [references/knowledge.md](references/knowledge.md) |
 | `POST /api/v1/ai/context`, hybrid retrieval, `KLZ_EMBEDDING_*`, `klz ai reindex` | [references/ai-retrieval.md](references/ai-retrieval.md) |
 | Knowledge-base Q&A and `intake` lead submission | [references/support-api.md](references/support-api.md) |
 | Optional klz-shop service, WeChat Native checkout, stock, order fulfillment, cancellation, refunds and reconciliation | [references/orders.md](references/orders.md) |

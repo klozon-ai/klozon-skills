@@ -18,6 +18,14 @@ klz check --format json
 
 Draft-only actions need explicit review and the same token and parameters for --confirm. Never publish, contact customers or change access through module code. For distribution use `klz module pack <name> --test --out ./<name>.tgz --format json` and keep the returned archive integrity separately.
 
+## Source tracking
+
+A new site does not need klozon.lock. Successful klz add and klz module init write install-time version, source and digest. Keep generated records with the site source. A missing lock makes modules untracked, and modified=false on an untracked module is not proof of an unchanged file. A damaged lock should be restored from version control. Never overwrite the recorded digest to conceal local edits.
+
+## Frontend modules
+
+When `data.features.moduleFrontend = 1`, a module can provide frontend assets with or without actions. Inspect frontend.entry, frontend.element, optional assets and capability. Review each browser asset before mounting it in the site. Never inject scripts merely because a module was installed. Use entryURL from klz module inspect and serve through the existing /api/v1/* proxy. Keep the installed module source and lock in the workspace. Do not duplicate the script under template/public. Restart klz serve or klz dev and test the widget in a browser. For support see [AI support setup](ai-support.md).
+
 ## Discover and distribute a catalog
 
 - Use `klz module search <term> --registry <base> --format json` with a trusted local directory or HTTPS base containing modules.json. The official checkout uses its dist directory. Omit the term to list the catalog. A configured KLZ_MODULE_REGISTRY also works.

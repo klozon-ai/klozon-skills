@@ -1,5 +1,7 @@
 # Release Commands
 
+For workspaces with optional knowledge.sources in klozon.yaml, verify features.workspaceKnowledge = 1 and features.knowledgeSync = 1. Keep rendering static. Bundle klozon.yaml and transfer the same reviewed public snapshot, then follow the [knowledge sync procedure](../../klozon-growth/references/knowledge.md) in the target profile. Neither a build nor queued work proves vector readiness.
+
 ## Reviewed changes
 
 Verify operationContract 3 and changes 1, then confirm migration 0018_runtime_indexes. Choose one environment throughout. Start with `klz change plan revise --gate --format json`. Inspect the actual diff and trust the frontend scripts before checking. Keep the pnpm lockfile and offline dependencies ready. Run `klz change check revise --format json` under change:check. This builds two independent temporary SQLite sites. Test the actual target dialect and services separately.
@@ -136,7 +138,7 @@ klz deploy export --mode pm2 --template-dir ./my-deploy-templates --out ./deploy
 ```
 
 Key behaviors:
-- `klozon.yaml` precedence: `CLI flags > deploy.envs.<env> > deploy.* > dev.*`. Newly initialized workspaces pre-populate `deploy` (`mode: pm2`, `apiPort: 8080`, `webPort: 4321`) and `deploy.envs.test` / `deploy.envs.prod` (`outDir: ./deploy-out-test` / `./deploy-out-prod`); passing `-e <env>` loads `.env` → `.env.local` → `.env.<env>` → `.env.<env>.local` and falls back to `deploy-<mode>-<env>` when `outDir` is unset.
+- `klozon.yaml` precedence: `CLI flags > deploy.envs.<env> > deploy.* > dev.*`. New sites omit deployment profiles. Use `klz deploy init` when profiles are needed. When passing `-e <env>`, the CLI loads only `.env.<env>` then `.env.<env>.local` (without inheriting `.env` or `.env.local`), keeps deployed credentials in `.env.<env>.local` and falls back to `deploy-<mode>-<env>` when `outDir` is unset.
 - Use `klz change verify <id> --out <new-dir>` for the approved release. `klz deploy bundle` creates an unreviewed build for local checks. Real environment files are excluded, including named profiles. Inject credentials independently at the target.
 - `klz deploy bootstrap -e <env>` is idempotent on the server: it reads `.env*` overlays, initializes/migrates the database, and writes the issued `KLZ_TOKEN` (plus missing DB keys) into `.env.<env>.local` (`.env.local` when `-e` is omitted, `0600`), never modifying `.env.<env>` or overwriting an existing `KLZ_TOKEN`. Agents must not read or echo raw `KLZ_TOKEN` values from `.env.*.local` during deployment or troubleshooting (leave them for server runtime processes only).
 - `--target-dir` (default `--dir`): remote/server directory written in POSIX `/` form; when set, `--bin` defaults to `klz` (or `/usr/local/bin/klz` for `systemd-caddy`).

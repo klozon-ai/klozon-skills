@@ -116,6 +116,16 @@ cd my-site
 
 > Use the `klozon` Skill to register an `mcp-editor` Agent with the `publisher` role and issue a Token. Generate MCP JSON configuration for Cursor or Claude Desktop and verify the `klz mcp serve` handshake.
 
+### Optional AI support
+
+Enabling `aiSupport` leaves provider selection to the site operator. Ollama is never loaded automatically. Check `klz doctor --format json` after setup. Configure `KLZ_LLM_ENDPOINT`, `KLZ_LLM_MODEL` and a hosted provider’s `KLZ_LLM_API_KEY` in local `.env`. Optional `KLZ_EMBEDDING_*` settings enable vector retrieval. Without them, retrieval uses full-text search. Configure `.env.prod.local` separately for `klz serve -e prod` and restart after changes. See [AI support setup](skills/klozon-fullstack/references/ai-support.md).
+
+Site modules own recommendations, prompt text, inquiry classification and channel validation. Workflows explicitly expose support.actions and declare runner identity and field mappings. Use site_config for branding and optional klozon.yaml knowledge.sources for citation links. See [support workflow bindings](skills/klozon-fullstack/references/ai-support.md#site-actions-through-workflows).
+
+### Site knowledge
+
+Only sites that need knowledge synchronization declare `knowledge.sources` inside `klozon.yaml`. Review `klz knowledge sync --dry-run`, confirm the reviewed snapshot and verify background indexing separately with `klz knowledge status`. Static rendering remains independent. Follow the [knowledge import procedure](skills/klozon-growth/references/knowledge.md) to sync reviewed documents. Search, context and chat share retrieval. Read-only Q&A needs no workflow runner. Business operations require separate authorization.
+
 ## AI Roles and Usage Examples
 
 Use the same Klozon Skill as an AI assistant for different business roles. You do not need to memorize `klz` commands: choose a scenario, replace the example names with your own, and describe the outcome you want.
