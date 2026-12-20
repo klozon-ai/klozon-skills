@@ -6,6 +6,8 @@ Default to a template and only the selected modules. Keep site settings in klozo
 
 Leave optional directories absent until used. Add deployment profiles with `klz deploy init` when needed. New Starter and industry sites leave AI support disabled. Basic answers do not need `KLZ_SUPPORT_TOKEN`. Only configure a scoped backend token for explicitly bound support workflows.
 
+For Cloudflare hosting, keep development on SQLite. Use the [D1 deployment guide](release.md) to prepare an independent production database and Worker.
+
 ## 1. Choose the path
 
 Run `klz version`. For an existing directory inspect `klz doctor --dir <dir> --format json`. Read data.issues even on failure. For an existing workspace follow [edit-site.md](edit-site.md). When a standalone Starter already exists and the user wants a backend, run `klz site attach` there. For intentional frontend-only work use `klz template scaffold <site> --out <dir>` followed by `klz dev --no-api` after dependencies are installed.

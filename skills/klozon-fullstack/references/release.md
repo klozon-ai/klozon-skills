@@ -113,6 +113,21 @@ Enable strict contract locking consistently through `--strict` or `KLZ_STRICT=tr
   ```
 - **Reverse proxy and process management**: Manage `klz serve` in production with `systemd`, `pm2`, or `docker`, behind an Nginx/Caddy reverse proxy. Never expose `*.db`, `data/`, or `schemas/` beneath a static site root.
 
+## Cloudflare Containers and D1
+
+Require klz 1.1.2 with features.d1 and features.cloudflareContainers equal to 1. Keep local development on SQLite. Use one D1 database per site and environment. Review existing deploy profiles before editing klozon.yaml. Generate the API bundle from an approved Linux AMD64 binary. Build Pages separately.
+
+```sh
+klz deploy init --mode cloudflare
+klz deploy bundle --mode cloudflare --worker <name> --d1-name <database> --d1-id <uuid> --bin <linux-klz> --skip-build --out <directory>
+```
+
+Skip init when deployment settings already exist. Omit the UUID only for local checks. Verify the DB binding, Worker name and exports in wrangler.jsonc. Run `wrangler deploy --dry-run` in the generated backend directory. Keep the operator files private. The API container uses a private d1.internal intercept and short-lived bridge identity. Use a separate Worker-only KLZ_SERVE_TOKEN for the API identity, with system:admin only after platform approval. Do not share it with the workflow runner.
+
+For an isolated test, copy operator.jsonc, operator.mjs and d1.mjs into a private directory. Configure a random KLZ_D1_TOKEN (32+ characters) and KLZ_LOCAL_OPERATOR=enabled in its protected .dev.vars. Run `wrangler dev --local --ip 127.0.0.1 --port 8799 --config operator.jsonc`. Use KLZ_DB_DRIVER=d1, KLZ_DB=http://127.0.0.1:8799 and the matching bridge token only in the target operator profile. Never expose this SQL endpoint publicly. Use the same database UUID and local persistence path. For a real remote binding use remote: true in the operator D1 binding and omit --local only after authorization. Never deploy the operator or use --remote. Stop it after use.
+
+Confirm the target before bootstrap, migration, content imports or knowledge sync. Run deploy plan, module test and workflow check under the appropriate profile. Review the knowledge digest, then check pending jobs, FTS and hybrid results. Keep all database writes within the engine. D1 commits are generation-guarded atomic batches. Conflicts invalidate the whole transaction. Check uncertain outcomes before retries. The working copy loads site data into container memory, so measure cold starts and memory against the target database. Prefer PostgreSQL for large or write-heavy workloads.
+
 ## Cloudflare environment sync
 
 Check `features.deployEnvSync = 1`. Preview with `klz deploy env sync -e prod --provider cloudflare --pages-project <project> --worker <worker> --dry-run --format json`. Select only existing targets. Supply CLOUDFLARE_ACCOUNT_ID in the process. The exact Worker name selects the backend independently of the Pages profile. Check the model endpoints against their credentials in the named profile. Secrets come only from .env.<env>.local. Never copy a development .env or a deployment token to Pages. Pages receives the API origin and optional proxy secret. Only the backend Worker receives model settings and the workflow credential. Its Durable Object must pass them to the container at startup.
