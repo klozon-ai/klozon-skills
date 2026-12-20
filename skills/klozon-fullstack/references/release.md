@@ -113,6 +113,12 @@ Enable strict contract locking consistently through `--strict` or `KLZ_STRICT=tr
   ```
 - **Reverse proxy and process management**: Manage `klz serve` in production with `systemd`, `pm2`, or `docker`, behind an Nginx/Caddy reverse proxy. Never expose `*.db`, `data/`, or `schemas/` beneath a static site root.
 
+## Cloudflare environment sync
+
+Check `features.deployEnvSync = 1`. Preview with `klz deploy env sync -e prod --provider cloudflare --pages-project <project> --worker <worker> --dry-run --format json`. Select only existing targets. Supply CLOUDFLARE_ACCOUNT_ID in the process. The exact Worker name selects the backend independently of the Pages profile. Check the model endpoints against their credentials in the named profile. Secrets come only from .env.<env>.local. Never copy a development .env or a deployment token to Pages. Pages receives the API origin and optional proxy secret. Only the backend Worker receives model settings and the workflow credential. Its Durable Object must pass them to the container at startup.
+
+After explicit authorization, supply CLOUDFLARE_API_TOKEN in the process and replace --dry-run with --confirm <digest>. Worker updates precede Pages updates and can take effect independently. Check each result before retrying. Redeploy Pages and restart the affected container only when authorized.
+
 ## Production Deployment Configs & Bundles (`klz deploy`)
 
 Persist per-environment deployment settings in `klozon.yaml` (`deploy:` and `deploy.envs.<env>`) via `--save`, and reuse `-e <env>` for staging/test vs production builds and bundles:
