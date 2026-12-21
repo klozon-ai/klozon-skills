@@ -115,7 +115,15 @@ Enable strict contract locking consistently through `--strict` or `KLZ_STRICT=tr
 
 ## Cloudflare Containers and D1
 
-Require klz 1.1.2 with features.d1 and features.cloudflareContainers equal to 1. Keep local development on SQLite. Use one D1 database per site and environment. Review existing deploy profiles before editing klozon.yaml. Generate the API bundle from an approved Linux AMD64 binary. Build Pages separately.
+For a CLI with features.cloudflareDeploy = 1, prefer one-command rehearsal. Use an existing Pages project plus a same-name D1. Store mode: cloudflare and project in deploy.envs.prod. When deploy is absent initialize it with `klz deploy init --mode cloudflare --project <name>`. Keep the frontend export in the template and the proxy, Dockerfile, database bridge and operational scripts in the engine. Do not add a site deployment folder.
+
+```sh
+klz deploy -e prod --dry-run --format json
+```
+
+Use --out with a fresh directory for operator files. Inspect project, Worker, D1 UUID, table count, checks, missing and readyToPublish. A passing local rehearsal is not production readiness. Check the Workers Paid requirement separately. Never create a paid resource, initialize a production database, grant a runner or publish content from a rehearsal. The optional klz:rehearse script must only exercise the isolated local listener. For a real release obtain explicit authorization for the reviewed digest and cost, then replace --dry-run with --confirm <digest> and omit --out. A redeploy can change the Worker before Pages, so inspect partial failures before retrying.
+
+For manual packaging require klz 1.1.2 with features.d1 and features.cloudflareContainers equal to 1. Keep local development on SQLite. Use one D1 database per site and environment. Review existing deploy profiles before editing klozon.yaml. Generate the API bundle from an approved Linux AMD64 binary. Build Pages separately.
 
 ```sh
 klz deploy init --mode cloudflare
