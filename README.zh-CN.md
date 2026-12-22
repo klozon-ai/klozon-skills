@@ -46,7 +46,8 @@ Skill 指令使用英文编写，以保证跨客户端行为一致。Agent 会�
 | 可编辑模块 | 搜索目录、检查契约、适配源码并分发测试过的归档 | [模块指南](skills/klozon-fullstack/references/modules.md) |
 | 持续运营 | [编写契约](skills/klozon-fullstack/references/automation.md)、[认领任务](skills/klozon-growth/references/automation.md)、检查用量与恢复执行 | [调度与审批](skills/klozon-orchestrator/references/automation.md) |
 | 跨域业务工作流 | 协同内容、AI 客服、线索、客户端交付、治理与效果衡量 | [平台工作流](skills/klozon-fullstack/references/platform-workflows.md) |
-| 独立 klz-shop 服务 | 检查商城订单并辅助履约 | [订单管理](skills/klozon-growth/references/orders.md) |
+| 接入微信支付、支付宝 | 网站扫码、小程序支付、App 支付、渠道预检及回调验证 | [支付接入](skills/klozon-fullstack/references/payments.md) |
+| 商城订单 | 库存、履约、全额和部分退款、旧站识别 | [订单管理](skills/klozon-growth/references/orders.md) |
 | 财务审计 | 以只读方式核对订单、支付与审计日志 | [财务审计](skills/klozon-growth/references/audit.md) |
 | 客服与线索 | 基于知识库回答问题，通过 `intake` 提交线索 | [客服 API](skills/klozon-growth/references/support-api.md) |
 | AI 检索 | 获取 AI 上下文、配置混合检索、重建向量索引 | [AI 检索](skills/klozon-growth/references/ai-retrieval.md) |
@@ -191,6 +192,12 @@ cd my-site
 
 **预期结果：** 一套获客流程，包含经过校验的 Schema、可用的线索提交配置和清晰的线索查看步骤。
 
+### 电商开发 · 微信支付与支付宝
+
+> 在现有 Klozon 项目接入网站扫码、微信小程序和支付宝 App 支付。先核对 CLI、模板和 commerce 版本，列出各端要配置的变量名。只做预检，不输出密钥、不改生产、不发起交易。
+
+**预期结果**　AI 识别新旧交易架构，按端检查服务端适配器、登录授权、客户端 SDK、路由、回调和库存。列出待确认操作与商户联调事项。[中文接入指南](https://klozon.pages.dev/docs/payments)
+
 ### 数据分析：按产品统计销售情况
 
 适用于单表统计无法满足需求的情况。
@@ -248,3 +255,5 @@ klozon-skills/
 在本仓库执行 `python3 scripts/verify-cli.py --klz /path/to/klz`，核对实际可执行文件、提交、操作契约、功能版本及文档中 CLI 路径和参数。可加 `--installed ~/.agents/skills` 比较已安装的 Markdown 文件。检查只读，版本不符合或发现差异时退出非零。命令语法核验不替代真实站点与权限测试。 如已安装独立交易服务，加 `--shop /path/to/klz-shop` 核验其命令示例。
 
 在临时工作区用 `python3 scenarios/lifecycle.py --klz /path/to/klz` 验证建站、首次交付、防误报、契约变化与身份挂起。报告记录调用次数和耗时，不估算模型成本。
+
+可加 `--payment-extension /绝对路径/cli.mjs` 验证已审核的支付扩展。默认只校验扩展命令语法，不执行站点代码。

@@ -1,6 +1,6 @@
 ---
 name: klozon-growth
-description: Klozon growth, content, marketing, commerce, and finance Skill. Use for installed analytics, SEO, CRM, CMO, consent-based outreach, conversion and revenue actions, recurring operations, measurement, delegated agent tasks, content authoring/import, media management, draft review and publishing, SEO/GEO, AI knowledge retrieval, customer support & lead intake, commerce orders, analytics/stats, and read-only financial reconciliation/audit.
+description: Klozon growth, content, marketing, commerce, and finance Skill. Use for installed analytics, SEO, CRM, CMO, consent-based outreach, conversion and revenue actions, recurring operations, measurement, delegated agent tasks, content authoring/import, media management, draft review and publishing, SEO/GEO, AI knowledge retrieval, customer support & lead intake, commerce orders, full and partial refunds, WeChat Pay and Alipay bill review, analytics/stats, and read-only financial reconciliation/audit.
 metadata:
   operation-contract: "3"
 ---
@@ -29,9 +29,11 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 | Optional klozon.yaml knowledge.sources, klz knowledge sync/status, asynchronous embeddings, document import and citation checks | [references/knowledge.md](references/knowledge.md) |
 | `POST /api/v1/ai/context`, hybrid retrieval, `KLZ_EMBEDDING_*`, `klz ai reindex` | [references/ai-retrieval.md](references/ai-retrieval.md) |
 | Knowledge-base Q&A and `intake` lead submission | [references/support-api.md](references/support-api.md) |
-| Optional klz-shop service, WeChat Native checkout, stock, order fulfillment, cancellation, refunds and reconciliation | [references/orders.md](references/orders.md) |
+| Existing commerce orders, stock, fulfillment, cancellation, full or partial refunds and authorized operational recovery | [references/orders.md](references/orders.md) |
 | `stats`, named-view aggregation, business/conversion analysis | [references/analytics.md](references/analytics.md) |
 | Read-only order, payment, and audit-log reconciliation / exception reports | [references/audit.md](references/audit.md) |
+
+For checkout development, channel keys, callbacks or setup, use the payment integration guide in klozon-fullstack. For read-only bill comparison use [references/audit.md](references/audit.md).
 
 ## Installed actions
 

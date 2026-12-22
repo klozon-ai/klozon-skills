@@ -1,6 +1,6 @@
 ---
 name: klozon-fullstack
-description: Klozon full-stack engineering & site-building Skill. Use for AI support configuration, chat and embedding models, Ollama, SSE, site-owned workflow yaml, connectors, module discovery, catalog distribution and schema adaptation, klz installation, klz new, klz doctor, klz template scaffold & klz site attach, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/deploy/release operations.
+description: Klozon full-stack engineering & site-building Skill. Use for e-commerce checkout integration, WeChat Pay (微信支付), Alipay (支付宝), QR checkout, mini-program and App payments, payment setup and diagnostics, AI support configuration, chat and embedding models, Ollama, SSE, site-owned workflow yaml, connectors, module discovery, catalog distribution and schema adaptation, klz installation, klz new, klz doctor, klz template scaffold & klz site attach, Schema design/import, landing pages, template/SDK development (@klozon-ai/core), app/mini-program client integration, declarative business routes (routes/*.yaml + sql/*.sql), named SQL views (views/*.sql), DB migrations, and klz build/preview/deploy/release operations.
 metadata:
   operation-contract: "3"
 ---
@@ -22,6 +22,7 @@ You are acting in the **Full-Stack (Engineering & Site Building)** role for Kloz
 
 | Task | Load Reference |
 | --- | --- |
+| E-commerce payments, ecommerce-store, commerce, 微信支付, 支付宝, web QR, mini programs, App SDKs, payment setup, doctor and verified callbacks | [references/payments.md](references/payments.md) |
 | AI support setup, workflow support bindings, `aiSupport`, `KLZ_LLM_*`, `KLZ_EMBEDDING_*`, Ollama and SSE | [references/ai-support.md](references/ai-support.md) |
 | Schema changes, module adaptation and downstream impact | [references/impact.md](references/impact.md) |
 | Multi-site SDK reads, site-owned workflows, metric bindings, server-side observation SDK and Schema adaptation | [references/automation.md](references/automation.md) |

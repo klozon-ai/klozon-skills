@@ -1,5 +1,7 @@
 # Client-Neutral Service Integration
 
+For WeChat Pay or Alipay, use [payments.md](payments.md). Route checkout through the trusted site adapter. The direct HTTP guidance below applies to ordinary API calls.
+
 Klozon's service API is the shared contract for website, app, mini-program, and AI clients. A first-party SDK or framework adapter is optional; do not assume that every runtime has a dedicated package.
 
 ## Choose the Client Path
