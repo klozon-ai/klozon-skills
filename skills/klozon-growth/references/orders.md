@@ -1,31 +1,31 @@
-# Orders and WeChat Pay
+# Commerce orders, payments and refunds
 
-Use `klz doctor --format json` in the target workspace. Check site, profile and Agent. Confirm `commerce`. The ecommerce-store template defaults to inquiry collection. WeChat checkout also requires auth and wechatPay, the merchant service, CNY prices and inventory managed by product slug. An order_inquiry record proves only that an inquiry arrived.
+Identify the site, profile, acting identity and integration version. Inspect `klz module inspect commerce --format json` and the installed route selections before acting. For checkout integration or setup use klozon-fullstack. For a read-only report use [audit.md](audit.md). An order_inquiry is only an inquiry. Never infer payment from a QR code, client success or elapsed time.
 
-## Service boundary
+## Declarative module boundary
 
-Use the optional standalone klz-shop executable from klozon-modules/services/commerce. Check `klz-shop --help`, the selected workspace, separate service origin and the intended Agent credential. Stop if missing. Never route storefront calls to the content API or access private service tables directly. The service uses its own SHOP_* configuration and a dedicated scoped KLZ_TOKEN in the process environment. Run from the target root or supply --dir and --env explicitly. Output is JSON.
+Use the site's selected commerce actions with scoped permissions. Member actions require server-verified subject delegation. Keep the payment adapter free of database access. Never send passwords, private keys, tokens, raw callback bodies or payment session references to a model. Never run mock providers in production.
 
 ## Member checkout
 
-Only the storefront should handle customer login and password. Never pass customer passwords, session tokens or merchant keys to an Agent. Use the optional @klozon-ai/storefront SDK createStorefront for login, checkout, payment and order lookup. Keep one requestKey per checkout and reuse it for identical retries. The trusted order amount comes from the backend. A QR code proves only that prepay succeeded. Verify paid status before shipping.
+Reuse one requestKey for identical retries. The backend calculates the order amount from published products in integer minor units. Use the authoritative inventory record for each product slug. Ship only confirmed paid orders and mark completed only with delivery evidence.
 
 ## Operator actions
 
-```sh
-klz-shop list --limit 20 --offset 0
-klz-shop get --id <id>
-klz-shop inventory --slug <slug>
-klz-shop inventory --slug <slug> --set <quantity> --dry-run
-klz-shop cancel --id <id> --dry-run
-klz-shop ship --id <id> --carrier <carrier> --tracking <tracking> --dry-run
-klz-shop complete --id <id> --dry-run
-klz-shop refund --id <id> --dry-run
-klz-shop reconcile --id <id> --dry-run
-```
+Check the requested site, order, currency, amount and current versions. Use the route's idempotency key and --dry-run for preview. For reviewed module writes the confirmation is data.confirm. When the route requires independent approval, a different authorized reviewer must verify the difference and use the matching approval digest before the requester commits. Re-read the result. Do not retry a committed request with a fresh proof or silently switch identities.
 
-Run only the requested action. Show site, order, amount, currency, current and intended states. After explicit approval replace --dry-run with --confirm <digest> using data.digest and re-read the result. Inventory is available units, independent of the display field stock. Avoid sharing shipping details outside fulfillment.
+- Cart and inventory use commerce.cart, add, setQuantity, remove, stock, initStock and adjustStock. Inventory adjustments and cart item removal require independent approval.
+- Orders use checkout, checkoutCart, orders, order, orderItems, cancel, ship and complete. Verify that each action is selected before use.
+- Confirm channel closure before releasing a pending online payment. Never cancel or release stock based only on a client timeout.
 
-Cancel only pending orders. For WeChat, closing requires gateway confirmation before stock is returned. Ship only paid orders. Mark completed only after delivery evidence. Refund supports the entire paid amount before shipment. For refunding, check status using the same refund reference via klz-shop reconcile. A timeout or PROCESSING is not a successful refund. Never fabricate a callback or change database rows. Escalate partial refunds, post-shipping returns or unresolved discrepancies to the merchant.
+## Refunds in commerce 1.2.0
 
-The read commands require order:read. Inventory and fulfillment require order:write. Refund and reconcile require distinct payment:refund and payment:reconcile permissions. During read-only audit use klz-shop payments with payment:read, never klz-shop reconcile.
+- Limit refunds to unshipped paid orders. Check paymentContext, settlementOrder and refundBalance. Use commerce.requestRefund for an eligible original full refund. Older orders with no balance cannot use the installment flow.
+- Use commerce.requestPartialRefund for installments. Verify paymentId, orderNo, amountMinor (positive integer CNY fen), priorStatus (paid or partial), payment_version, order_version and balance_version. Use a unique refundId consisting of r and 31 lowercase hex digits, stable across retries. Only one installment can be pending. Never exceed the remaining balance.
+- Require commerce:refund:write and separate commerce:refund:approve. Confirm the exact approved request. Only then may an authorized private worker submit it. In the template directory the command is `node src/server/payments/worker.ts refund PAYMENT_ID REFUND_ID`. Omit REFUND_ID only for the original full refund. Submission can move real funds.
+- If uncertain, retain the hold and original identifiers. An explicitly authorized `node src/server/payments/worker.ts query PAYMENT_ID` can settle an order, finalize a refund and release inventory. It is outside a read-only audit. Do not create a new refund to resolve an unknown result.
+- Partial settlement retains inventory. Use the installment workflow for the remaining balance. Only verified final settlement releases all reservations once. A failed or timed-out provider response is not evidence of settlement. Escalate post-shipment returns and item-level restocking. Never fabricate callbacks or manually change database rows.
+
+## Pinned legacy sites only
+
+If the site still uses klz-shop, inspect its exact version and service runbook. Keep SHOP_API_URL server-side and use the original scoped credentials. Never mix old and new writers. Do not assume installment support or migrate a live order during fulfillment.

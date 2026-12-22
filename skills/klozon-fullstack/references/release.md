@@ -33,7 +33,7 @@ Make the backup on the source. Transfer it only to an authorized destination. Mi
 
 ## Optional site services
 
-Run the service-specific migrations separately on a fresh, bootstrapped destination before restoring service records. Stop and reconcile legacy data if the ledger is incompatible. A content bundle carries no executable side services or provider credentials. For the e-commerce template run the independent klz-shop binary, set SHOP_API_URL only on the frontend server and direct the merchant callback to the service. Verify payment readiness on its own origin. See the service README in klozon-modules/services/commerce for the deployment and key requirements.
+Run the service-specific migrations separately on a fresh, bootstrapped destination before restoring service records. Stop and reconcile legacy data if the ledger is incompatible. A content bundle carries no executable side services or provider credentials. For ecommerce-store use [payments.md](payments.md) to verify the SSR adapter, site routes, scoped credentials and callbacks. SHOP_API_URL belongs only to sites still pinned to legacy klz-shop.
 
 ## Migration and Build
 

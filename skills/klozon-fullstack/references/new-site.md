@@ -1,5 +1,7 @@
 # Create a site
 
+For an online store, distinguish order inquiries from collecting payment. For web, mini-program or App checkout, use [payments.md](payments.md) before selecting services or enabling any channel.
+
 Use the user’s materials for names, copy and contact details. Ask once for missing essentials. Omit unverified claims and prices.
 
 Default to a template and only the selected modules. Keep site settings in klozon.yaml. Do not scaffold extra root files for optional features. Only add a knowledge section and passage schema when needed. The CLI maintains lock entries. Use local .env and deployed .env.<name>.local for credentials.

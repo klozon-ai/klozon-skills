@@ -46,7 +46,8 @@ Skill instructions are written in English for consistent behavior across clients
 | Editable modules | Search catalogs, inspect dependencies, adapt source and distribute tested archives | [Module guide](skills/klozon-fullstack/references/modules.md) |
 | Recurring operations | [Author contracts](skills/klozon-fullstack/references/automation.md), [delegate tasks](skills/klozon-growth/references/automation.md) and monitor runs | [Schedules and approvals](skills/klozon-orchestrator/references/automation.md) |
 | Cross-domain workflows | Coordinate content, AI support, lead intake, client delivery, governance, and measurement | [Platform workflows](skills/klozon-fullstack/references/platform-workflows.md) |
-| Optional klz-shop service | Review commerce orders and assist with fulfillment | [Orders](skills/klozon-growth/references/orders.md) |
+| WeChat Pay and Alipay | Web QR, mini programs, apps, setup previews and callback checks | [Payment integration](skills/klozon-fullstack/references/payments.md) |
+| Commerce operations | Stock, fulfillment, full and partial refunds, legacy detection | [Orders](skills/klozon-growth/references/orders.md) |
 | Financial audit | Reconcile orders, payments, and audit logs in read-only workflows | [Audit](skills/klozon-growth/references/audit.md) |
 | Support & leads | Answer from a knowledge base and submit leads through `intake` | [Support API](skills/klozon-growth/references/support-api.md) |
 | AI retrieval | Retrieve AI context, configure hybrid search, and rebuild vector indexes | [AI retrieval](skills/klozon-growth/references/ai-retrieval.md) |
@@ -191,6 +192,12 @@ Use this to turn existing site content into a lead-generation workflow.
 
 **Expected result:** A lead-capture workflow with a validated Schema, working intake configuration, and clear lead review steps.
 
+### Storefront development · WeChat Pay and Alipay
+
+> Add web QR, WeChat mini program and Alipay app payments to an existing Klozon project. Check CLI, template and commerce versions and list the settings needed per client. Preview only. Do not expose secrets, change production or initiate transactions.
+
+**Expected result** — The agent distinguishes legacy deployments, checks the adapter, identity, client SDK, routes, callbacks and stock, then lists pending approvals and merchant tests. [Integration guide](https://klozon.pages.dev/en/docs/payments)
+
 ### Analyst: Report Sales by Product
 
 Use this when single-table statistics are not enough.
@@ -248,3 +255,5 @@ Licensed under the [Apache License 2.0](LICENSE).
 Run `python3 scripts/verify-cli.py --klz /path/to/klz`. Optionally add `--installed ~/.agents/skills` to detect Markdown drift. This read-only check verifies capability metadata, documented command paths and flags. Exercise actual workflows with scoped identities separately. Add `--shop /path/to/klz-shop` to check standalone service command examples.
 
 Run `python3 scenarios/lifecycle.py --klz /path/to/klz` to verify site creation, the first delivery, false-success prevention, drift and suspension in a disposable workspace. The report measures CLI calls and elapsed time, not model quality or provider costs.
+
+Pass `--payment-extension /absolute/path/to/cli.mjs` to verify a reviewed payment extension. The default payment check only validates documented syntax and does not execute site code.

@@ -1,6 +1,6 @@
 ---
 name: klozon
-description: Lightweight router for Klozon's role-based Skills (klozon-fullstack, klozon-growth, klozon-orchestrator). Use when a Klozon task spans multiple roles or when no specific role Skill is already active. Prefer invoking the matching role Skill directly.
+description: Lightweight router for Klozon's role-based Skills (klozon-fullstack, klozon-growth, klozon-orchestrator). Route WeChat Pay and Alipay integration for stores, apps and mini programs to klozon-fullstack. Use when a Klozon task spans multiple roles or when no specific role Skill is already active. Prefer invoking the matching role Skill directly.
 metadata:
   operation-contract: "3"
 ---
@@ -22,8 +22,8 @@ Respond in the language of the user's latest request. Preserve commands, identif
 
 | Skill | When to Use |
 | --- | --- |
-| `klozon-fullstack` | AI support setup, chat and embedding providers, Ollama, SSE delivery, workflow and connector contracts, module catalogs, scaffolding, packaging, installation and Schema adaptation, `klz` install, `klz new`, `klz doctor`, `klz new`, `klz template scaffold`, Schema design/import, TS types, landing pages, templates & `@klozon-ai/core`, app/mini-program integration, declarative routes (`routes/*.yaml`), named SQL views (`views/*.sql`), DB migrations, `klz build` / `preview` / `deploy` / release |
-| `klozon-growth` | Installed analytics, SEO, CRM, CMO, outreach, conversion and revenue actions, recurring growth reviews and delegated tasks, content authoring/import, media, publishing (`--dry-run`), SEO/GEO, optional klozon.yaml knowledge.sources, knowledge import, synchronization and background indexing checks, AI retrieval, support & leads (`intake`), optional klz-shop orders, analytics, read-only financial audit |
+| `klozon-fullstack` | E-commerce checkout, WeChat Pay (微信支付), Alipay (支付宝), payment setup, callbacks and mobile SDK integration via klozon-fullstack/references/payments.md, AI support setup, chat and embedding providers, Ollama, SSE delivery, workflow and connector contracts, module catalogs, scaffolding, packaging, installation and Schema adaptation, `klz` install, `klz new`, `klz doctor`, `klz new`, `klz template scaffold`, Schema design/import, TS types, landing pages, templates & `@klozon-ai/core`, app/mini-program integration, declarative routes (`routes/*.yaml`), named SQL views (`views/*.sql`), DB migrations, `klz build` / `preview` / `deploy` / release |
+| `klozon-growth` | Installed analytics, SEO, CRM, CMO, outreach, conversion and revenue actions, recurring growth reviews and delegated tasks, content authoring/import, media, publishing (`--dry-run`), SEO/GEO, optional klozon.yaml knowledge.sources, knowledge import, synchronization and background indexing checks, AI retrieval, support & leads (`intake`), installed commerce orders, refunds, analytics, read-only financial audit |
 | `klozon-orchestrator` | Multi-site fleet governance, schedule activation, workflow history, site metrics, queue diagnostics, credential rotation, approvals, budgets and worker recovery, Agent registration, RBAC & Tokens, `klz role`, team roles (`orchestrator`/`developer`, `goal`/`task`), MCP workspace hosts and two-phase delegation |
 
 ## Site layout

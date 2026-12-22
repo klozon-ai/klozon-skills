@@ -13,12 +13,22 @@ CONTRACT = 3
 FEATURES = {"recovery": 1, "services": 1, "handoff": 1, "artifacts": 1, "packages": 1, "governance": 1, "discovery": 1, "changes": 1, "host": 1, "impact": 2, "serviceHost": 1, "intake": 2, "preflight": 1, "workflows": 4, "collaboration": 2, "mcp": 2, "modules": 1, "observations": 1, "fleet": 1, "revisions": 1}
 
 
+# The explicit template extension has a separate contract from the core catalog.
+PAYMENT_FLAGS = {
+    "setup": {"modes", "guest", "site-auth", "example", "confirm", "dry-run", "env", "format", "help"},
+    "doctor": {"probe", "env", "format", "help"},
+}
+PAYMENT_MODES = {p + "-" + m for p in ("wechat", "alipay") for m in ("qr", "mini", "app")}
+
+
 def verify():
     parser = argparse.ArgumentParser()
     parser.add_argument("--klz", default="klz")
     parser.add_argument("--shop", help="also verify examples for the optional klz-shop executable")
     parser.add_argument("--installed", type=Path, help="compare with this installed skills directory")
+    parser.add_argument("--payment-extension", type=Path, help="run --help and --example with a reviewed absolute cli.mjs path")
     args = parser.parse_args()
+    payment_check = "syntax only"
     exe = shutil.which(args.klz)
     shop = shutil.which(args.shop) if args.shop else None
     issues = []
@@ -52,6 +62,30 @@ def verify():
                     for i, part in enumerate(parts):
                         commands.setdefault(parts[:i], (set(), set()))[0].add(part)
                     commands[parts] = set(), set(op["flags"])
+            if args.payment_extension and not issues:
+                entry = args.payment_extension
+                if not entry.is_absolute() or entry.is_symlink() or not entry.is_file() or entry.name != "cli.mjs":
+                    issues.append("PAYMENT_EXTENSION_INVALID")
+                else:
+                    # Never discover an extension from the workspace or inherit merchant settings.
+                    clean = {k: env[k] for k in ("PATH", "SystemRoot", "WINDIR") if k in env}
+                    clean.update(KLZ_EXTENSION_PAYMENT=str(entry), HOME=tmp, USERPROFILE=tmp)
+                    def payment(*argv):
+                        return subprocess.run([exe, "payment", *argv], cwd=tmp, env=clean, text=True,
+                                              capture_output=True, check=True, timeout=15).stdout
+                    try:
+                        help_text = payment("--help")
+                        if any("klz payment " + name not in help_text for name in PAYMENT_FLAGS):
+                            issues.append("PAYMENT_HELP_INVALID")
+                        for mode in sorted(PAYMENT_MODES):
+                            example = payment("setup", "--example", "--modes", mode)
+                            if "PAY_PUBLIC_ORIGIN=" not in example or not all(
+                                re.fullmatch(r"[A-Z0-9_]+=", line) for line in example.splitlines()
+                            ):
+                                issues.append("PAYMENT_EXAMPLE_INVALID " + mode)
+                        payment_check = "help and six blank checklists"
+                    except (OSError, subprocess.SubprocessError):
+                        issues.append("PAYMENT_EXTENSION_UNAVAILABLE")
             cache = {}
 
             def help_for(path, binary=exe):
@@ -83,6 +117,22 @@ def verify():
                                     if flag not in flags:
                                         issues.append(f"{path.name}:{line} unknown flag --{flag}")
                         for hit in re.finditer(r"\bklz ([a-z][\w-]*(?: [a-z][\w-]*){0,3})([^`|&]*)",text):
+                            words = hit[1].split()
+                            if words[0] == "payment":
+                                checks += 1
+                                rest = hit[2].split("klz ")[0]
+                                if len(words) == 1 and rest.strip() == "--help":
+                                    continue
+                                if len(words) != 2 or words[1] not in PAYMENT_FLAGS:
+                                    issues.append(f"{path.name}:{line} unknown payment subcommand")
+                                    continue
+                                for flag in re.findall(r"--([a-z][\w-]*)", rest):
+                                    if flag not in PAYMENT_FLAGS[words[1]]:
+                                        issues.append(f"{path.name}:{line} unknown payment flag --{flag}")
+                                for modes in re.findall(r"--modes[= ]+([a-z,-]+)", rest):
+                                    if not set(modes.split(",")) <= PAYMENT_MODES:
+                                        issues.append(f"{path.name}:{line} invalid payment modes")
+                                continue
                             command=()
                             for word in hit[1].split():
                                 subs,_=help_for(command)
@@ -113,7 +163,7 @@ def verify():
                 if not dest.is_file() or dest.read_bytes()!=source.read_bytes():
                     issues.append("INSTALLED_DRIFT " + str(source.relative_to(ROOT)))
     print(json.dumps(dict(ok=not issues,executable=exe,version=info.get("version"),commit=info.get("commit"),
-                          requiredContract=CONTRACT,checkedExamples=checks,issues=issues),indent=2))
+                          requiredContract=CONTRACT,checkedExamples=checks,paymentExtension=payment_check,issues=issues),indent=2))
     return int(bool(issues))
 
 
