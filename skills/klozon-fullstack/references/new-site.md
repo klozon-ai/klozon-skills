@@ -8,7 +8,7 @@ Default to a template and only the selected modules. Keep site settings in klozo
 
 Leave optional directories absent until used. Add deployment profiles with `klz deploy init` when needed. New Starter and industry sites leave AI support disabled. Basic answers do not need `KLZ_SUPPORT_TOKEN`. Only configure a scoped backend token for explicitly bound support workflows.
 
-For Cloudflare hosting, keep development on SQLite. Use the [D1 deployment guide](release.md) to prepare an independent production database and Worker.
+For Cloudflare hosting, keep development on SQLite. Use the [Cloudflare deployment guide](release.md) for D1, Supabase, Neon or MySQL. Check features.cloudflareDatabase before choosing managed PostgreSQL. Check cloudflareMySQL for MySQL, cloudflareR2 for native media, and cloudflarePrepare before offering first-launch setup. Keep the API in Containers and distinguish package-only delivery from a confirmed release.
 
 ## 1. Choose the path
 

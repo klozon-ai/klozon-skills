@@ -113,24 +113,71 @@ Enable strict contract locking consistently through `--strict` or `KLZ_STRICT=tr
   ```
 - **Reverse proxy and process management**: Manage `klz serve` in production with `systemd`, `pm2`, or `docker`, behind an Nginx/Caddy reverse proxy. Never expose `*.db`, `data/`, or `schemas/` beneath a static site root.
 
-## Cloudflare Containers and D1
+## Cloudflare Containers with D1, Supabase, Neon or MySQL
 
-For a CLI with features.cloudflareDeploy = 1, prefer one-command rehearsal. Use an existing Pages project plus a same-name D1. Store mode: cloudflare and project in deploy.envs.prod. When deploy is absent initialize it with `klz deploy init --mode cloudflare --project <name>`. Keep the frontend export in the template and the proxy, Dockerfile, database bridge and operational scripts in the engine. Do not add a site deployment folder.
+Check `klz version --format json` and the actual `klz help --format json` flags. Require features.cloudflareDeploy and cloudflareDatabase at 1. Check cloudflarePrepare, cloudflareMySQL, cloudflareR2, astroPages, deployMigration and deployResume at 1 before using those paths. A missing feature requires a capable executable. Never silently change the provider, upgrade a system CLI or switch credentials.
 
-```sh
-klz deploy -e prod --dry-run --format json
-```
+Ask one missing question at a time in the user’s language. Reuse the workspace and previously selected region. Recommend a cloud server in China and Cloudflare for global sites. Keep local development on SQLite. Ask whether to publish or only create a package. A Cloudflare container connects to D1, Supabase, Neon or MySQL 8 without an extra VPS. Check the selected template’s public output and API routes. Built-in Astro export runs the template’s handler against the temporary local API and emits static public pages plus a private API adapter. A custom export takes precedence. Check forms and any commerce or external payment services individually.
 
-Use --out with a fresh directory for operator files. Inspect project, Worker, D1 UUID, table count, checks, missing and readyToPublish. A passing local rehearsal is not production readiness. Check the Workers Paid requirement separately. Never create a paid resource, initialize a production database, grant a runner or publish content from a rehearsal. The optional klz:rehearse script must only exercise the isolated local listener. For a real release obtain explicit authorization for the reviewed digest and cost, then replace --dry-run with --confirm <digest> and omit --out. A redeploy can change the Worker before Pages, so inspect partial failures before retrying.
-
-For manual packaging require klz 1.1.2 with features.d1 and features.cloudflareContainers equal to 1. Keep local development on SQLite. Use one D1 database per site and environment. Review existing deploy profiles before editing klozon.yaml. Generate the API bundle from an approved Linux AMD64 binary. Build Pages separately.
+`--database d1|supabase|neon|mysql` overrides deploy.envs.prod.database.provider. The corresponding driver is d1, postgres, postgres or mysql. D1 is the default. Preserve existing profiles and the actual selected Worker. Only initialize when deploy settings are absent. Omit --r2-bucket if media storage is not requested.
 
 ```sh
-klz deploy init --mode cloudflare
-klz deploy bundle --mode cloudflare --worker <name> --d1-name <database> --d1-id <uuid> --bin <linux-klz> --skip-build --out <directory>
+klz deploy init --mode cloudflare --project my-site --database mysql --r2-bucket my-site-media
 ```
 
-Skip init when deployment settings already exist. Omit the UUID only for local checks. Verify the DB binding, Worker name and exports in wrangler.jsonc. Run `wrangler deploy --dry-run` in the generated backend directory. Keep the operator files private. The API container uses a private d1.internal intercept and short-lived bridge identity. Use a separate Worker-only KLZ_SERVE_TOKEN for the API identity, with system:admin only after platform approval. Do not share it with the workflow runner.
+### Package only
+
+Do not request cloud sign-in, SSH or production credentials. Confirm the domain. Choose a fresh directory outside the frontend build. Use the selected provider in place of mysql.
+
+```sh
+klz deploy bundle --mode cloudflare -e prod --database mysql --domain www.example.com --with-pages --archive --out ../release-01 --format json
+```
+
+The engine must obtain a verified Linux AMD64 runtime before a Cloudflare or Docker bundle succeeds. For offline or development builds pass a reviewed --bin or KLZ_LINUX_BIN. For configuration files alone use deploy export. Use --skip-build only for a verified current build. Confirm databaseProvider, bin/klz, release.json, DEPLOY.md, pages/index.html and the proxy. Use --with-pages for the whole site. Never upload backend assets to Pages. Keep the archive private. D1 alone has private operator files. Placeholder UUIDs must be replaced before use. Give the user the package path and the included deployment guide and stop.
+
+### Direct deployment and first launch
+
+1. Check the build, Docker, existing Pages project, Worker, cost and account. Reuse Wrangler access. If needed guide the user through `wrangler login` in their browser. For noninteractive use explain the required permissions, then guide private process setup of CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN. Never ask the user to paste a token, DSN or private key into chat. Verify completion without echoing secret values.
+2. D1 needs no user-provided database secret. If the database is missing, the preparation plan can request its creation. For Supabase or Neon, have the user configure KLZ_POSTGRES_URL in .env.prod.local from the Connect panel. Use a provider hostname, encoded credentials and TLS. Check direct or session pooler reachability for Supabase and direct or pooled endpoints for Neon. For MySQL 8, set KLZ_MYSQL_URL privately in mysql:// format with tls=true. A hosted instance and a dedicated database must already exist. Check the backend identity, migration privileges, connection limits and network. Only the backend Worker receives the runtime DSN. Keep operator KLZ_TOKEN, KLZ_DB and all credentials out of artifacts and frontend code.
+3. For media, --r2-bucket or deploy.envs.prod.r2Bucket selects a native MEDIA binding. storage: r2 defaults to the project name plus -media. Confirm the exact bucket and billing before creation. Server uploads use a temporary container capability. No S3 keys are required for the native path. Browser presigned uploads use a separately configured S3-compatible service.
+4. For a fresh site or preparationRequired, review a separate preparation digest. Verify the project, target, costs, engine/site/module migrations and the site-scoped system:admin startup grant. Obtain explicit approval before using --confirm. If reviewAgain is true, re-discover the new D1 UUID and review initialization separately. For nonempty targets, require the original authorized private profile and a backup. Never reset identities on a new machine.
+
+```sh
+klz deploy -e prod --database mysql --prepare --dry-run --format json
+klz deploy -e prod --database mysql --prepare --confirm <preparation-digest> --format json
+```
+
+The engine initializes empty targets and generates the API identity and proxy secret in the private profile. Preserve the 0600 file and back it up privately. Do not ask beginners to generate KLZ_SERVE_TOKEN or KLZ_SUPPORT_PROXY_SECRET. Confirm support workflows, model access and content imports separately. Never put production database credentials into a rehearsal.
+
+### Switch database safely
+
+Use separate profiles and Workers. Confirm both dedicated databases and stop concurrent writes. Get permission to snapshot private data. The preview creates private non-system snapshots and detects conflicts. Review preview.ready, record counts, content updates, source and target. Use a fresh output directory, then the same directory for confirmation.
+
+```sh
+klz deploy migrate --from prod -e production --out ../transfer-01 --dry-run --format json
+klz deploy migrate --from prod -e production --out ../transfer-01 --confirm <migration-digest> --format json
+```
+
+The CLI checks snapshot drift, applies the reviewed import once and saves an after snapshot. Verify business records before switching traffic. Retain source, before and after snapshots. Media objects, system identities and operational histories require separate handling. Reconcile interrupted or uncertain outcomes before any new preview.
+
+### Release and verify
+
+Repeat the same provider, project, Worker and bucket during preview and confirmation. Development builds need a matching --bin. A release rehearsal uses isolated Wrangler D1 or disposable Docker postgres:16 / mysql:8.0. SQLite module fixtures run in the local release check. Validate actual site migrations from migrations/postgres/ or migrations/mysql/ and check the corresponding SQL routes, contracts and enabled services. Do not infer production connectivity from local verification.
+
+```sh
+klz deploy -e prod --database mysql --dry-run --format json
+klz deploy -e prod --database mysql --confirm <release-digest> --format json
+```
+
+Review missing, preparationRequired, deferredChecks, readyToPublish, target, billing and release digest. Wait for explicit approval. Never reuse preparation or migration digests for release. Inspect verified, the public version, homepage, same-origin API and media routing. Check the actual custom domain, real images, forms, payments and AI separately. The Worker can change before Pages. On interruption check live state, then use the same --confirm digest with --resume and the original local cache. A completed Pages upload only needs public re-verification. A changed target or artifact needs a fresh preview. Restoring code does not restore data.
+
+### D1-only operator and backend bundle
+
+Require features.d1 = 1. Verify one D1 per site and environment. For a separate backend package:
+
+```sh
+klz deploy bundle --mode cloudflare --worker example-api --d1-name example --d1-id <uuid> --skip-build --bin /path/to/linux-amd64/klz --out ../backend-01
+```
 
 For an isolated test, copy operator.jsonc, operator.mjs and d1.mjs into a private directory. Configure a random KLZ_D1_TOKEN (32+ characters) and KLZ_LOCAL_OPERATOR=enabled in its protected .dev.vars. Run `wrangler dev --local --ip 127.0.0.1 --port 8799 --config operator.jsonc`. Use KLZ_DB_DRIVER=d1, KLZ_DB=http://127.0.0.1:8799 and the matching bridge token only in the target operator profile. Never expose this SQL endpoint publicly. Use the same database UUID and local persistence path. For a real remote binding use remote: true in the operator D1 binding and omit --local only after authorization. Never deploy the operator or use --remote. Stop it after use.
 
@@ -138,7 +185,7 @@ Confirm the target before bootstrap, migration, content imports or knowledge syn
 
 ## Cloudflare environment sync
 
-Check `features.deployEnvSync = 1`. Preview with `klz deploy env sync -e prod --provider cloudflare --pages-project <project> --worker <worker> --dry-run --format json`. Select only existing targets. Supply CLOUDFLARE_ACCOUNT_ID in the process. The exact Worker name selects the backend independently of the Pages profile. Check the model endpoints against their credentials in the named profile. Secrets come only from .env.<env>.local. Never copy a development .env or a deployment token to Pages. Pages receives the API origin and optional proxy secret. Only the backend Worker receives model settings and the workflow credential. Its Durable Object must pass them to the container at startup.
+Check `features.deployEnvSync = 1`. Select the same --database as the target profile. For managed PostgreSQL, verify features.cloudflareDatabase = 1. Only a matching Worker may receive the selected KLZ_POSTGRES_URL or KLZ_MYSQL_URL. The operator DSN is excluded. Preview with `klz deploy env sync -e prod --provider cloudflare --pages-project <project> --worker <worker> --dry-run --format json`. Select only existing targets. Supply CLOUDFLARE_ACCOUNT_ID in the process. The exact Worker name selects the backend independently of the Pages profile. Check the model endpoints against their credentials in the named profile. Secrets come only from .env.<env>.local. Never copy a development .env or a deployment token to Pages. Pages receives the API origin and optional proxy secret. Only the backend Worker receives model settings and the workflow credential. Its Durable Object must pass them to the container at startup.
 
 After explicit authorization, supply CLOUDFLARE_API_TOKEN in the process and replace --dry-run with --confirm <digest>. Worker updates precede Pages updates and can take effect independently. Check each result before retrying. Redeploy Pages and restart the affected container only when authorized.
 
@@ -172,6 +219,25 @@ Key behaviors:
 - `klz deploy bootstrap -e <env>` is idempotent on the server: it reads `.env*` overlays, initializes/migrates the database, and writes the issued `KLZ_TOKEN` (plus missing DB keys) into `.env.<env>.local` (`.env.local` when `-e` is omitted, `0600`), never modifying `.env.<env>` or overwriting an existing `KLZ_TOKEN`. Agents must not read or echo raw `KLZ_TOKEN` values from `.env.*.local` during deployment or troubleshooting (leave them for server runtime processes only).
 - `--target-dir` (default `--dir`): remote/server directory written in POSIX `/` form; when set, `--bin` defaults to `klz` (or `/usr/local/bin/klz` for `systemd-caddy`).
 - `--template-dir`: overrides embedded templates; any subdirectory name is accepted as `--mode` (include `NEXT_STEPS.tmpl` to customize the returned startup instructions).
+
+### Extended `deploy.envs.<env>` Fields, `overlay`, `static`, and Optional SSH Deploy
+
+`klozon.yaml` supports backward-compatible optional fields under `deploy:` and `deploy.envs.<env>`:
+- `provider`: target platform label (`aliyun-light`, `tencent-cloud`, `cloudflare`, `vps`, etc.); host modes include provider-specific manual guidance in `nextSteps` when SSH is not configured.
+- `worker` / `d1Name`: explicit Cloudflare Worker and D1 database names (defaulting to `<project>-api` and `<project>`).
+- `database`: `{ provider, driver, name }` metadata (`sqlite`, `mysql`, `postgres`, `d1`).
+- `storage`: storage label (`local`, `oss`, `r2`).
+- `mode: static`: frontend-only bundle exporting built static assets plus `static.manifest.json`, with no `bin/klz`, `.env.example`, or database configuration.
+- `overlay`: site-specific injection applied before `release.json` digest calculation:
+  - `workerEntry`: custom Worker entry (`src` or `src:dst`), updating `main` in `wrangler.jsonc` / `site.jsonc` for `cloudflare`.
+  - `extraFiles`: extra files (`src` or `src:dst`); rejects path traversal, symlinks escaping the site root, and overwriting `release.json`.
+  - `dockerIgnoreExtra`: deduplicated lines appended to `Dockerfile.dockerignore` / `.dockerignore`.
+
+**Security boundary & optional SSH remote deploy (host modes: `systemd-caddy`, `pm2`, `docker`):**
+- Never put `ssh*`, `password`, `privateKey`, or `token` fields in `klozon.yaml`; config validation rejects them immediately.
+- Read SSH connection details strictly from `.env.<env>.local` / process env (`KLZ_DEPLOY_SSH_HOST`, `KLZ_DEPLOY_SSH_PORT`, optional `KLZ_DEPLOY_SSH_USER`/`KLZ_DEPLOY_SSH_KEY`), `~/.ssh/config` + `ssh-agent`, or CLI flags (`--ssh-host`, `--ssh-port`, `--ssh-user`, `--ssh-key`).
+- `known_hosts` verification is mandatory by default (empty `SSH_KNOWN_HOSTS` is rejected). Verify and add unknown server fingerprints before connecting.
+- Run `klz deploy -e <env> --dry-run` for a read-only remote probe (OS, `targetDir`, `pm2`/`docker`/`systemctl`) and `digest`, then `klz deploy -e <env> --confirm <digest>` to upload, extract, run `klz deploy bootstrap`, and restart the service. Without SSH, inspect bundleDir for the persistent package. With a real domain check verified and use --resume with the original digest after inspecting an interruption.
 
 ## Content and Media Migration (Local to Production)
 
