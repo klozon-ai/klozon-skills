@@ -6,9 +6,11 @@ Use the user’s materials for names, copy and contact details. Ask once for mis
 
 Default to a template and only the selected modules. Keep site settings in klozon.yaml. Do not scaffold extra root files for optional features. Only add a knowledge section and passage schema when needed. The CLI maintains lock entries. Use local .env and deployed .env.<name>.local for credentials.
 
-Leave optional directories absent until used. Add deployment profiles with `klz deploy init` when needed. New Starter and industry sites leave AI support disabled. Basic answers do not need `KLZ_SUPPORT_TOKEN`. Only configure a scoped backend token for explicitly bound support workflows.
+Leave optional directories absent until used. Expect `deploy.envs.test` and `deploy.envs.prod` in new klozon.yaml files with blank mode and project fields. Preserve those placeholders for local preview. Existing sites without profiles remain valid. Configure only the requested target after previewing `klz deploy init` with `--dry-run`. New Starter and industry sites leave AI support disabled. Basic answers do not need `KLZ_SUPPORT_TOKEN`. Only configure a scoped backend token for explicitly bound support workflows.
 
-For Cloudflare hosting, keep development on SQLite. Use the [Cloudflare deployment guide](release.md) for D1, Supabase, Neon or MySQL. Check features.cloudflareDatabase before choosing managed PostgreSQL. Check cloudflareMySQL for MySQL, cloudflareR2 for native media, and cloudflarePrepare before offering first-launch setup. Keep the API in Containers and distinguish package-only delivery from a confirmed release.
+For a static site, check features.cloudflarePagesOnly=1 and follow [Pages only](release.md#cloudflare-pages-only). Ask about any server-side requirements before suggesting a backend. Never provision a cloud database for a Pages-only request.
+
+For Cloudflare full-stack hosting, keep development on SQLite. Use the [Cloudflare deployment guide](release.md) for D1, Supabase, Neon or MySQL. Check features.cloudflareDatabase before choosing managed PostgreSQL. Check cloudflareMySQL for MySQL, cloudflareR2 for native media, and cloudflarePrepare before offering first-launch setup. Keep the API in Containers and distinguish package-only delivery from a confirmed release.
 
 ## 1. Choose the path
 

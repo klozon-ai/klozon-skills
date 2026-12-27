@@ -113,13 +113,33 @@ Enable strict contract locking consistently through `--strict` or `KLZ_STRICT=tr
   ```
 - **Reverse proxy and process management**: Manage `klz serve` in production with `systemd`, `pm2`, or `docker`, behind an Nginx/Caddy reverse proxy. Never expose `*.db`, `data/`, or `schemas/` beneath a static site root.
 
+## Cloudflare Pages only
+
+For a static frontend check `klz version --format json` for features.cloudflarePagesOnly=1. On older binaries report the missing capability. Inspect the current workspace and the existing Pages project name. Preserve local SQLite, existing deployment profiles and private credentials. Skip host, Worker, database, R2, billing and environment-sync steps. Do not use --prepare, --database or --resume.
+
+1. For an absent or blank prod target, replace my-site below with the verified project name. Preview the config first. Only after approval repeat without --dry-run. Do not force an overwrite.
+2. Check the frontend's build and export scripts. A static dist/index.html or dist/pages/index.html is supported. A klz:pages package script can write dist/pages/index.html after the normal build. The Astro fallback renders public routes without an API proxy. Review data, images, external services and forms. Keep credentials, drafts without publication approval and server files private.
+3. For package-only delivery, use the offline command with --out and a fresh directory. Provide the directory and stop. No Wrangler login, upload or confirmation digest is required.
+4. For an online preview, reuse Wrangler login. Without --out the dry run reads only the existing Pages target and caches a local static package. Check project, domain, branch, pagesFiles, readyToPublish and digest. Stop at the preview unless explicitly authorized to publish that exact release. Only then use --confirm with its digest. Verify the homepage and release marker. Re-preview after changes.
+
+```sh
+klz deploy init --mode pages-only --project my-site --dry-run --format json
+klz deploy init --mode pages-only --project my-site --format json
+# Offline export only
+klz deploy -e prod --dry-run --out ../pages-export --format json
+# Online preview only
+klz deploy -e prod --dry-run --format json
+# Separate approval required
+klz deploy -e prod --confirm <digest> --format json
+```
+
 ## Cloudflare Containers with D1, Supabase, Neon or MySQL
 
 Check `klz version --format json` and the actual `klz help --format json` flags. Require features.cloudflareDeploy and cloudflareDatabase at 1. Check cloudflarePrepare, cloudflareMySQL, cloudflareR2, astroPages, deployMigration and deployResume at 1 before using those paths. A missing feature requires a capable executable. Never silently change the provider, upgrade a system CLI or switch credentials.
 
 Ask one missing question at a time in the user’s language. Reuse the workspace and previously selected region. Recommend a cloud server in China and Cloudflare for global sites. Keep local development on SQLite. Ask whether to publish or only create a package. A Cloudflare container connects to D1, Supabase, Neon or MySQL 8 without an extra VPS. Check the selected template’s public output and API routes. Built-in Astro export runs the template’s handler against the temporary local API and emits static public pages plus a private API adapter. A custom export takes precedence. Check forms and any commerce or external payment services individually.
 
-`--database d1|supabase|neon|mysql` overrides deploy.envs.prod.database.provider. The corresponding driver is d1, postgres, postgres or mysql. D1 is the default. Preserve existing profiles and the actual selected Worker. Only initialize when deploy settings are absent. Omit --r2-bucket if media storage is not requested.
+`--database d1|supabase|neon|mysql` overrides deploy.envs.prod.database.provider. The corresponding driver is d1, postgres, postgres or mysql. D1 is the default. Preserve existing profiles and the actual selected Worker. Initialize only an absent or blank profile. Preview init with --dry-run first. Omit --r2-bucket if media storage is not requested.
 
 ```sh
 klz deploy init --mode cloudflare --project my-site --database mysql --r2-bucket my-site-media
@@ -194,7 +214,7 @@ After explicit authorization, supply CLOUDFLARE_API_TOKEN in the process and rep
 Persist per-environment deployment settings in `klozon.yaml` (`deploy:` and `deploy.envs.<env>`) via `--save`, and reuse `-e <env>` for staging/test vs production builds and bundles:
 
 ```bash
-# 0. Existing workspaces without a deploy section in klozon.yaml can initialize the skeleton first:
+# 0. For empty or absent targets, preview host initialization with --dry-run first:
 klz deploy init --dir . --mode pm2
 
 # 1. First-time setup: save test & prod profiles into klozon.yaml (pass --target-dir for Linux paths)
@@ -214,7 +234,7 @@ klz deploy export --mode pm2 --template-dir ./my-deploy-templates --out ./deploy
 ```
 
 Key behaviors:
-- `klozon.yaml` precedence: `CLI flags > deploy.envs.<env> > deploy.* > dev.*`. New sites omit deployment profiles. Use `klz deploy init` when profiles are needed. When passing `-e <env>`, the CLI loads only `.env.<env>` then `.env.<env>.local` (without inheriting `.env` or `.env.local`), keeps deployed credentials in `.env.<env>.local` and falls back to `deploy-<mode>-<env>` when `outDir` is unset.
+- `klozon.yaml` precedence: `CLI flags > deploy.envs.<env> > deploy.* > dev.*`. New sites reserve test and prod with empty mode and project fields. Use `klz deploy init` when profiles are needed. When passing `-e <env>`, the CLI loads only `.env.<env>` then `.env.<env>.local` (without inheriting `.env` or `.env.local`), keeps deployed credentials in `.env.<env>.local` and falls back to `deploy-<mode>-<env>` when `outDir` is unset.
 - Use `klz change verify <id> --out <new-dir>` for the approved release. `klz deploy bundle` creates an unreviewed build for local checks. Real environment files are excluded, including named profiles. Inject credentials independently at the target.
 - `klz deploy bootstrap -e <env>` is idempotent on the server: it reads `.env*` overlays, initializes/migrates the database, and writes the issued `KLZ_TOKEN` (plus missing DB keys) into `.env.<env>.local` (`.env.local` when `-e` is omitted, `0600`), never modifying `.env.<env>` or overwriting an existing `KLZ_TOKEN`. Agents must not read or echo raw `KLZ_TOKEN` values from `.env.*.local` during deployment or troubleshooting (leave them for server runtime processes only).
 - `--target-dir` (default `--dir`): remote/server directory written in POSIX `/` form; when set, `--bin` defaults to `klz` (or `/usr/local/bin/klz` for `systemd-caddy`).
