@@ -12,7 +12,14 @@ If the command is not found, use the official installation script. It detects th
 
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh | sh -s -- --version v1.3.0
+(
+  set -e
+  installer="$(mktemp)"
+  trap 'rm -f "$installer"' EXIT
+  curl -qfsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 \
+    https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh -o "$installer"
+  sh "$installer" --version v1.3.0
+)
 
 # Windows (PowerShell)
 $env:KLZ_VERSION = "v1.3.0"
