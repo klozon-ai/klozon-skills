@@ -18,11 +18,11 @@ If the command is not found, use the official installation script. It detects th
   trap 'rm -f "$installer"' EXIT
   curl -qfsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 \
     https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh -o "$installer"
-  sh "$installer" --version v1.3.0
+  sh "$installer" --version v1.3.1
 )
 
 # Windows (PowerShell)
-$env:KLZ_VERSION = "v1.3.0"
+$env:KLZ_VERSION = "v1.3.1"
 irm https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.ps1 | iex
 ```
 
@@ -116,12 +116,12 @@ klz config export --out ./config.yaml
 KLZ_CONFIG=./config.yaml klz config show
 ```
 
-## CLI 1.3.0 and template alignment
+## CLI 1.3.1 and template alignment
 
-Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.0 templates require klz 1.3.0 exactly. The framework SDK packages have their own version (1.2.0). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
+Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.1 templates require klz 1.3.1 exactly. The framework SDK packages have their own version (1.2.0). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
 
-## Official 1.3.0 installation
+## Official 1.3.1 installation
 
-For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.0 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
+For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.1 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
 
-The CLI resolves @klozon-ai/starter@1.3.0 for base and blank and reads the v1.3.0 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.
+The CLI resolves @klozon-ai/starter@1.3.1 for base and blank and reads the v1.3.1 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.
