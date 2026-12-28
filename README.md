@@ -105,9 +105,13 @@ cd my-site
 
 **Initialize the site and database**
 
-> Use the `klozon` Skill to initialize a standalone site in the current directory with the default `corporate-showcase` Starter. Complete administrator bootstrap and necessary Agent setup without repeating migration or preset initialization already performed by `klz init`, then explain how to start the local preview.
+> Use the `klozon` Skill to create a standalone site with `klz new my-site --dir . --format json` in this empty directory. Use the published default template, report its resolved version and verify the preview with `klz dev`. Keep credentials private.
 
-**What you get:** Site scaffolding and configuration, a migrated database, initial administrator credentials, default Agents, and local preview instructions.
+For a styled or blank Starter, add `--starter base` or `--starter blank`. These commands only fetch published versions. If a needed change is unavailable, report it before changing the plan.
+
+Frontend code, SSR, build and packaging scripts must never connect directly to a database, even for read-only queries. Use the official SDK or documented `klz serve` API and verify business data on a rendered page.
+
+For a single-language site with optional samples, confirm `features.singleLocale=1`, `features.industryExamples=1` and template support. Follow [site acceptance](skills/klozon-fullstack/references/site-acceptance.md). Require `features.mediaPermissions=1` before using `media:upload` as an upload-only grant.
 
 **Adjust the Schema and frontend types (optional)**
 
@@ -257,3 +261,13 @@ Run `python3 scripts/verify-cli.py --klz /path/to/klz`. Optionally add `--instal
 Run `python3 scenarios/lifecycle.py --klz /path/to/klz` to verify site creation, the first delivery, false-success prevention, drift and suspension in a disposable workspace. The report measures CLI calls and elapsed time, not model quality or provider costs.
 
 Pass `--payment-extension /absolute/path/to/cli.mjs` to verify a reviewed payment extension. The default payment check only validates documented syntax and does not execute site code.
+
+## CLI 1.3.0 and template alignment
+
+Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.0 templates require klz 1.3.0 exactly. The framework SDK packages have their own version (1.2.0). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
+
+## Official 1.3.0 installation
+
+For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and klz v1.3.0 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
+
+The CLI resolves @klozon-ai/starter@1.3.0 for base and blank and reads the v1.3.0 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.

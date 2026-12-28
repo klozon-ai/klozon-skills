@@ -105,9 +105,13 @@ cd my-site
 
 **初始化站点与数据库**
 
-> 请使用 `klozon` Skill，在当前目录初始化一个使用默认 `corporate-showcase` Starter 的独立站点。完成管理员引导和必要的默认 Agent 配置，不要重复执行 `klz init` 已完成的数据库迁移和 preset 初始化，然后告诉我如何启动本地预览。
+> 请使用 `klozon` Skill，在当前空目录通过 `klz new my-site --dir . --format json` 创建独立站点。使用官方已发布的默认模板，说明实际获取的版本，并用 `klz dev` 验证页面。不要输出凭据。
 
-**你将获得：** 站点脚手架与配置、已迁移的数据库、初始管理员凭证、默认 Agent，以及本地预览方法。
+需要基础或空白模板时，分别加上 `--starter base` 或 `--starter blank`。这些命令只能获取已发布的版本。若所需改动尚未发布，先说明限制，再确认是否调整方案。
+
+前端、SSR、构建和打包脚本严禁直连数据库，只读查询也不例外。必须通过官方 SDK 或 `klz serve` 提供的公开契约读取站点数据，并核对 API 与页面中的实际业务内容。
+
+如需仅中文的企业官网和本地示例，先核对 `features.singleLocale=1`、`features.industryExamples=1` 以及模板支持的语言，再按[组合建站验收](skills/klozon-fullstack/references/site-acceptance.md)执行。所有媒体角色单独检查 `features.mediaPermissions=1`。仅上传角色只授予 `media:upload`，不附加清单或删除权限。
 
 **调整 Schema 与前端类型（可选）**
 
@@ -257,3 +261,9 @@ klozon-skills/
 在临时工作区用 `python3 scenarios/lifecycle.py --klz /path/to/klz` 验证建站、首次交付、防误报、契约变化与身份挂起。报告记录调用次数和耗时，不估算模型成本。
 
 可加 `--payment-extension /绝对路径/cli.mjs` 验证已审核的支付扩展。默认只校验扩展命令语法，不执行站点代码。
+
+## 1.3.0 契约
+
+正式用户在 PATH 中安装同版 klz。base、blank、八个行业及团队版统一声明精确版本 1.3.0，SDK 使用独立版本 1.2.0。项目不携带 CLI、私有路径或开发者仓库依赖。先检查 klz version 和 klz doctor，再使用 klz dev。旧版不能识别契约时停止并报告缺少的能力。修订预览不得发布，生产部署须单独确认。
+
+标准工具链为 Node.js 22.14 以上的 22.x 或 24.x、pnpm 10.28.2、klz 1.3.0。使用 npx skills add klozon-ai/klozon-skills --all 安装全部角色。核对实际安装的四份 SKILL.md 和引用文件，缺失角色时停止对应环节。

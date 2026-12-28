@@ -20,7 +20,9 @@ klz agent grant --name <agent_name> --perm db:migrate:local --allow-platform --f
 
 ## Role Maintenance
 
-Job roles are data in `rbac_roles`; adding one no longer requires a migration.
+Job roles are data in `rbac_roles`. Adding one no longer requires a migration.
+
+For least privilege, check `features.mediaPermissions=1` and verify actual annotations with `klz help --format json`. Grant `media:upload` to uploaders, `media:read` only to inventory readers and `media:delete` only to explicitly authorized removers. Avoid wildcard grants. Scope every identity to its sites and types. Upgrades leave existing grants unchanged and do not backfill permissions. Retire older clients with database access before relying on the split. Under v1.2.8 upload alone also authorizes listing and deletion. Test allowed and denied operations before handoff. Role design alone does not authorize creating an identity.
 
 ```bash
 klz role list --format json
@@ -80,3 +82,16 @@ deploy backup requires data:export, deploy restore and deploy plan --in require 
 ## Module boundary
 
 Grant module:write only for source installation or packing. Metadata, check and fixture tests use schema:read. Run checks both the action permission and the underlying resource grants. A draft action requires content:<type>:write. Module DDL uses the same local and strict migration tiers as site migrations. Installation is never authorization.
+
+For a Docker SQLite workspace, run jobs and audited CLI operations in the API service with individual scoped credentials. Never open the live SQLite volume from the host. Verify task_board as reader and audit_trail as auditor without returning private audit information.
+
+## Linked catalog operations
+
+When a type declares `publishCheck`, verify `features.publishedChecks=1`. Inspect the site's named views and module fixtures. Keep stable item IDs, allowlisted fields, both ends of references and dependent orderings together. Review draft revisions as a scoped editor. A separate publisher reviews diffs and dry runs, including status transitions. For a coupled batch, verify the complete proposed graph before authorizing any write. Check the current action's output.valid and re-read the public page after an approved change. Never restore an example snapshot over live editorial work.
+
+## Workspace and content rules
+
+- Check `requires.engine` and `requires.features` in klozon.yaml before loading contracts. Preserve the starter lock. Review the generated AGENTS.md section with `klz workspace sync --agents --dry-run --format json`. Keep custom policy outside managed markers. After reviewing changes use `klz workspace sync --agents --format json`.
+- Use `immutable: true` for permanent payload identifiers. Never recycle a saved model index. Use `media: true` with `assetKind: image` or `assetKind: file` for managed references. Check site, MIME, ready status, draft references and publication graph. Explicitly review all publishCheck changes and verify stored rows before activation.
+- SSR must use the configured runtime URL ahead of build-time defaults. Prefer scoped SDK projections. The documented GET /api/v1/content-revision?site=... returns data.revision for public SDK caches. Recheck after loading, evict on change or error, and bypass shared caching for private revision previews. Only an explicit mock opt-in during standalone development may load sample data.
+- Require `features.workspaceRequirements`, `features.workspaceAgents`, `features.immutableFields`, `features.managedMedia`, `features.contentRevision` and `features.runtimeIdentity` for these operations. Use the matching runtime supplied by `klz deploy bundle --mode docker`. An explicit binary is an offline or test override. Never distribute the local candidate.

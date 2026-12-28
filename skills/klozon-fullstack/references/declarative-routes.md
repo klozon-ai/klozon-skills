@@ -185,3 +185,4 @@ klz route export --ts [--module @klozon-ai/core]     # RouteMap type augmentatio
 5. `klz route check` — must exit zero.
 6. `klz route run <id> ...` to verify data, `audit_logs` and `events_outbox` before exposing it over HTTP.
 7. Grant the permission point with `klz agent grant --perm <domain>:<action>`.
+8. For multi-capability gates (e.g., member login or registration), declare `capabilitiesAll: [auth, authGoogle]` (mutually exclusive with `capability`). To disable capabilities safely with version bumping, run `klz site disable-capability --site <site> --feature <name> --dry-run` followed by `--confirm <digest>`.

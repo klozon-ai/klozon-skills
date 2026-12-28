@@ -2,6 +2,12 @@
 
 For workspaces with optional knowledge.sources in klozon.yaml, verify features.workspaceKnowledge = 1 and features.knowledgeSync = 1. Keep rendering static. Bundle klozon.yaml and transfer the same reviewed public snapshot, then follow the [knowledge sync procedure](../../klozon-growth/references/knowledge.md) in the target profile. Neither a build nor queued work proves vector readiness.
 
+## Rendering and packaging
+
+Frontend code, SSR, middleware, build and packaging scripts, and static exporters must never connect directly to a database, even for read-only access. This applies to `klz:pages` and custom hooks. Use the official SDK or documented `klz serve` API with the injected site and API URL. Only the backend needs the database connection. Keep admin credentials, private snapshots and drafts out of public output.
+
+Review the data access path and compare published API records with rendered pages and the staged export. Verify the frontend works without database access. For static Astro exports, check that `/sitemap.xml` returns XML containing the expected canonical URLs. If the target cannot support the site, report the specific blocker and request approval before changing the architecture, adding infrastructure or replacing the release process.
+
 ## Reviewed changes
 
 Verify operationContract 3 and changes 1, then confirm migration 0018_runtime_indexes. Choose one environment throughout. Start with `klz change plan revise --gate --format json`. Inspect the actual diff and trust the frontend scripts before checking. Keep the pnpm lockfile and offline dependencies ready. Run `klz change check revise --format json` under change:check. This builds two independent temporary SQLite sites. Test the actual target dialect and services separately.
@@ -39,7 +45,7 @@ Run the service-specific migrations separately on a fresh, bootstrapped destinat
 
 ```bash
 klz db migrate --format json
-klz template check --manifest ./template.manifest.json --format json
+klz template check --manifest template/template.manifest.json --format json
 ```
 
 `klz db migrate` without `--migrations-dir` applies only the engine's embedded
@@ -118,7 +124,7 @@ Enable strict contract locking consistently through `--strict` or `KLZ_STRICT=tr
 For a static frontend check `klz version --format json` for features.cloudflarePagesOnly=1. On older binaries report the missing capability. Inspect the current workspace and the existing Pages project name. Preserve local SQLite, existing deployment profiles and private credentials. Skip host, Worker, database, R2, billing and environment-sync steps. Do not use --prepare, --database or --resume.
 
 1. For an absent or blank prod target, replace my-site below with the verified project name. Preview the config first. Only after approval repeat without --dry-run. Do not force an overwrite.
-2. Check the frontend's build and export scripts. A static dist/index.html or dist/pages/index.html is supported. A klz:pages package script can write dist/pages/index.html after the normal build. The Astro fallback renders public routes without an API proxy. Review data, images, external services and forms. Keep credentials, drafts without publication approval and server files private.
+2. Check the frontend's build and export scripts. A static dist/index.html or dist/pages/index.html is supported. A klz:pages package script can write dist/pages/index.html after the normal build. The Astro fallback renders public routes without an API proxy. Review data, images, external services and forms. Keep credentials, drafts and server files private.
 3. For package-only delivery, use the offline command with --out and a fresh directory. Provide the directory and stop. No Wrangler login, upload or confirmation digest is required.
 4. For an online preview, reuse Wrangler login. Without --out the dry run reads only the existing Pages target and caches a local static package. Check project, domain, branch, pagesFiles, readyToPublish and digest. Stop at the preview unless explicitly authorized to publish that exact release. Only then use --confirm with its digest. Verify the homepage and release marker. Re-preview after changes.
 
@@ -278,7 +284,38 @@ Key behaviors:
 - `content apply --upload-media` preserves `<key>` from `./media/<key>` on first upload and skips re-uploading when `media_assets` already has a `ready` asset with matching `site`, `key`, and `size_bytes` (`reused: true`), keeping repeated runs idempotent with zero false diffs.
 - If you already synced local `media/` directly to the server or S3/R2 bucket root (same `<site>/<yyyy>/<mm>/...` keys), export without `--with-media` and apply without `--upload-media`.
 
+## SQLite ownership in Docker
+
+Check `features.dockerSQLiteVolume=1`. Keep SQLite, WAL, SHM and bootstrap credentials together in the API service's named volume. Run CLI operations inside that service with `docker compose exec api klz`. Never open a live container database with a host tool, bind a host SQLite directory into Docker, or copy live database files. Shared VM filesystems may not coordinate file locks. Keep the Compose project name stable, retain volumes and create a backup with the CLI before upgrades.
+
+For a legacy bind mount, stop writers and verify a backup with the sole remaining owner before migrating. If corruption is suspected, stop access and preserve the original database and sidecars for recovery. Never initialize over existing data. Use a separate volume and migrate through a reviewed business bundle. Re-provision credentials on the target and verify IDs, timestamps, media and record counts before cutover.
+
+For the built-in Docker bundle run these commands in the extracted directory. Keep network database configuration private to the API service. Bootstrap inside the volume. When migrating into a new target, use the second bootstrap form instead of the first and review the import before writing. Keep the input bundle outside public media.
+
+~~~sh
+docker compose build
+docker compose run --rm --no-deps api deploy bootstrap --dir /site
+docker compose up -d
+docker compose exec api klz site describe --format json
+~~~
+
+For the separate migration case, stage the exported bundle at content/incoming and start with an empty target.
+
+~~~sh
+docker compose run --rm --no-deps api deploy bootstrap --dir /site --skip-site-init
+docker compose run --rm --no-deps api data import --in /site/content/incoming --site <site> --dry-run --format json
+~~~
+
+## Portable builds
+
+- With `features.buildJSON=1` parse the single stdout envelope of `klz build --format json` and check the exit code. Progress goes to stderr. Verify the same SSR build against the backend APIs for SQLite, MySQL and PostgreSQL without changing frontend code.
+- With `features.dockerSSR=1` the built-in Docker bundle supports Astro Node standalone with package.json and pnpm-lock.yaml. Configure the intended public origin before building. Keep backend credentials out of Node, Nginx and archives. For a reviewed local rehearsal run the unpacked Compose stack, test same-origin inquiries, reject cross-origin writes, and verify every sitemap URL, media and 404s. Do not assume a static file server runs SSR. Stop and report unsupported adapters before changing a template.
+
+A Docker archive is a local packaging result. Check the matching Linux amd64 executable and use a fresh output directory. Configure the backend connection and scoped startup token only on the target after unpacking. Keep PUBLIC_SITE_URL aligned with the hostname allowed at build time. Use a database service address reachable from the API container. Never relay the database environment to the SSR container. An external database must already exist and be migrated.
+
 ## Full Site Data Bundle Migration (`klz data export / import`)
+
+With bundleContentTimes=1, use a new export to preserve created_at, updated_at and published_at during data import. Historical bundles lack these values. Do not invent dates or make ordinary content patches depend on migration metadata. Compare record IDs, relations, media, ordered lists and timestamps on both sides before switching traffic.
 
 Check `klz data import --help` before migrating. Require a build with this command. The examples use the prod profile for KLZ_DB and KLZ_TOKEN. Verify the destination before writing. Conflict modes apply to table rows only. Content is merged by type and slug. Media uploads precede the database transaction.
 
@@ -349,3 +386,22 @@ klz deploy archive --in ./ops-snapshot --before <RFC3339> --dry-run --format jso
 ```
 
 Use only an isolated migrated target with the same site and empty operational tables. Verify external objects, identities, approval history, provider receipts and restored counts before switching traffic. Outbox, audit, old approvals, task leases, poll status and release records are retained for offline reconciliation. Never reinsert them into active dispatch. Restore leaves the site paused and schedules disabled. Recover unfinished work as the original Agent with workflow:recover, workflow:run and explicit unrestricted type scope. Stop if not authorized. Archive compacts old payloads and history. Verify retention requirements and obtain separate explicit approval before confirming it.
+
+For sites using `publishCheck`, verify `features.dockerModules=1` and `features.publishedChecks=1` on the host and Linux binary. Confirm module code and the optional provenance lock mount read-only on the API. Run the validator in the container after importing the private business bundle. Exercise the same archive on every target database, including revisions, media, runtime origin, localized URLs and an export comparison. Keep local evaluation assets private. An SSR project with a separate API must stop at a pages-only planning mismatch until hosting is reviewed.
+
+## CLI 1.3.0 and template alignment
+
+Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.0 templates require klz 1.3.0 exactly. The framework SDK packages have their own version (1.2.0). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
+
+## Workspace and content rules
+
+- Check `requires.engine` and `requires.features` in klozon.yaml before loading contracts. Preserve the starter lock. Review the generated AGENTS.md section with `klz workspace sync --agents --dry-run --format json`. Keep custom policy outside managed markers. After reviewing changes use `klz workspace sync --agents --format json`.
+- Use `immutable: true` for permanent payload identifiers. Never recycle a saved model index. Use `media: true` with `assetKind: image` or `assetKind: file` for managed references. Check site, MIME, ready status, draft references and publication graph. Explicitly review all publishCheck changes and verify stored rows before activation.
+- SSR must use the configured runtime URL ahead of build-time defaults. Prefer scoped SDK projections. The documented GET /api/v1/content-revision?site=... returns data.revision for public SDK caches. Recheck after loading, evict on change or error, and bypass shared caching for private revision previews. Only an explicit mock opt-in during standalone development may load sample data.
+- Require `features.workspaceRequirements`, `features.workspaceAgents`, `features.immutableFields`, `features.managedMedia`, `features.contentRevision` and `features.runtimeIdentity` for these operations. Use the matching runtime supplied by `klz deploy bundle --mode docker`. An explicit binary is an offline or test override. Never distribute the local candidate.
+
+## Official 1.3.0 installation
+
+For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.0 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
+
+The CLI resolves @klozon-ai/starter@1.3.0 for base and blank and reads the v1.3.0 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.

@@ -24,6 +24,23 @@ Query only declared physical columns and necessary `payload` fields using `:para
 
 Place database-specific JSON, date, and type conversions in dialect files such as `<view_name>.sqlite.sql` and `<view_name>.postgres.sql`. Adding a file alone does not mean the backend supports that database.
 
+Return one stable JSON contract across SQLite, MySQL and PostgreSQL. Quote camelCase aliases in PostgreSQL SQL (for example AS "coverImage"). Numeric DECIMAL and NUMERIC result columns serialize as JSON numbers. Keep identifiers as text. Add a unique tie-breaker to ordered, paginated views and compare field names, types and tied rows on all three actual engines.
+
+## Named view contracts
+
+With `features.viewOutput=1`, declare the complete column map in the SQL header under `output`. Use `string`, `number` or `boolean`, quote PostgreSQL camelCase aliases and cast the text payload to jsonb before JSON operators. SQL NULL remains null. Only declared booleans convert 0/1 and false/true representations. Do not infer booleans from string truthiness or rewrite the frontend for one database.
+
+With `features.viewPreflight=1`, run `klz check --profile quick --format json` on each active backend. Inspect the view-check step for dialect selection, EXPLAIN and column names. Then test real rows and authorization through the CLI and HTTP. An empty result cannot prove value types.
+
+Example of an output declaration for a view returning exactly three columns.
+
+~~~yaml
+output:
+  title: string
+  price: number
+  highlighted: boolean
+~~~
+
 ## Roles
 
 `role` is the minimum caller role. The ladder is `public` < `reader` = `drafter` < `publisher` = `operator` < `auditor` < `admin`; a caller whose rank is below the declared role is rejected with `403 FORBIDDEN`, and an unknown role on either side is denied. A non-`public` view requires a Bearer Token on the HTTP endpoint.
@@ -53,3 +70,5 @@ GET /api/v1/views/<view_name>?site=<site>&minPrice=100&limit=20
 Only `role: public` views with `cacheTtl > 0` are cached. The cache key is built from the parameters the view actually accepts (header declarations plus `site`), so undeclared parameters can never fragment the cache. The view's own `cacheTtl` controls how long the origin cache entry lives; the `Cache-Control` response header is derived from the server's `--cache-ttl`, so keep the view's `cacheTtl` at or above the server TTL to avoid a CDN window longer than the origin entry.
 
 Validate parameter handling, role restrictions, and returned row counts through both `klz view run <view_name> --site <site> --format json` and the HTTP endpoint. Check `rowCount` and `truncated` in the result; at the row limit, narrow the filters or add a focused view.
+
+With `features.viewArrays=1`, declare `array` for extracted JSON arrays. Test arrays, typed booleans, SQL NULL and invalid JSON on real fixtures in all supported dialects. Compare integer amounts exactly. Bound any accepted rounding of measured floats explicitly in tests.

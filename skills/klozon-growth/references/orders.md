@@ -4,19 +4,21 @@ Identify the site, profile, acting identity and integration version. Inspect `kl
 
 ## Declarative module boundary
 
-Use the site's selected commerce actions with scoped permissions. Member actions require server-verified subject delegation. Keep the payment adapter free of database access. Never send passwords, private keys, tokens, raw callback bodies or payment session references to a model. Never run mock providers in production.
+Use the declarative `commerce` and `identity` modules from `klozon-modules` (invoked through `klz run commerce.<action>` or `/api/v1/ext/{id}` with `commerce` capability enabled and `Klz-Subject` delegation for member actions). Legacy `klz-shop` (`services/commerce`) has been retired from active releases and applies only to pinned unmigrated sites. Payment channel adapters have zero DB access and never make order, inventory, or refund state decisions; mock providers are forbidden in production.
 
 ## Member checkout
 
-Reuse one requestKey for identical retries. The backend calculates the order amount from published products in integer minor units. Use the authoritative inventory record for each product slug. Ship only confirmed paid orders and mark completed only with delivery evidence.
+Only the site server proxy should handle customer login and member session cookies. Never pass customer passwords, session tokens, or merchant keys to an Agent or browser bundle. Keep one `Idempotency-Key` per checkout and reuse it for identical retries. The trusted order amount is computed atomically in integer minor units from published `product` schemas inside the checkout transaction. Verify `paid` status before shipping.
 
 ## Operator actions
 
 Check the requested site, order, currency, amount and current versions. Use the route's idempotency key and --dry-run for preview. For reviewed module writes the confirmation is data.confirm. When the route requires independent approval, a different authorized reviewer must verify the difference and use the matching approval digest before the requester commits. Re-read the result. Do not retry a committed request with a fresh proof or silently switch identities.
 
-- Cart and inventory use commerce.cart, add, setQuantity, remove, stock, initStock and adjustStock. Inventory adjustments and cart item removal require independent approval.
-- Orders use checkout, checkoutCart, orders, order, orderItems, cancel, ship and complete. Verify that each action is selected before use.
-- Confirm channel closure before releasing a pending online payment. Never cancel or release stock based only on a client timeout.
+- Cart & inventory: `commerce.cart`, `commerce.add`, `commerce.setQuantity`, `commerce.remove`, `commerce.stock`, `commerce.initStock`, `commerce.adjustStock`
+- Orders & fulfillment: `commerce.checkout`, `commerce.checkoutCart`, `commerce.orders`, `commerce.order`, `commerce.orderItems`, `commerce.cancel`, `commerce.ship`, `commerce.complete`
+- Payments & refunds: `commerce.requestPayment`, `commerce.recordSession`, `commerce.recordPayment`, `commerce.beginClose`, `commerce.confirmClose`, `commerce.requestRefund`, `commerce.recordRefund`, `commerce.recordAnomaly`
+
+Inventory adjustments and cart item removal require independent approval. Confirm channel closure before releasing a pending online payment. Never cancel or release stock based only on a client timeout.
 
 ## Refunds in commerce 1.2.0
 

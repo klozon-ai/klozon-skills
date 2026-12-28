@@ -4,6 +4,22 @@
 
 The core package provides `createKlozonClient`, `list`, `get`, `singleton`, `search`, `intake`, `view`, `route`, `getAiContext`, `mediaUrl`, `resolveMediaUrl`, `buildJsonLd`, `buildProductJsonLd`, `buildArticleJsonLd`, `buildSitemapXml`, and `buildLlmsTxt`. Reuse these interfaces instead of duplicating data-access logic in adapters.
 
+### Rendering and export
+
+Frontend code, SSR, middleware, build and packaging scripts, and static exporters must never connect directly to a database, even for read-only access. Do not use `node:sqlite`, a driver, ORM, database CLI, a copied database or a helper querying `contents`. Keep SQL behind Klozon contracts. Use `list`, `get` and `singleton` for published data, `include` for one relation level and `view` for authorized joins. Use the documented `klz serve` API when no adapter fits.
+
+Use injected `KLOZON_SITE` and `KLOZON_BASE_URL`. Respect `meta.pagination.pageCount` for complete collections. Keep `template.manifest.json` aligned with consumed business fields and regenerate SDK types after schema changes. Only use mock data for an explicitly isolated UI preview. Never fall back to database files or unpublished content on API errors.
+
+For Astro sites, give `/sitemap.xml` an explicit route using `buildSitemapXml` and the configured public URL. Verify the XML content type and canonical entries. Ensure unknown routes return 404. Compare API data with HTML and exported files while the frontend has no database access.
+
+## Template contracts and HTTP checks
+
+- Start at the workspace root with `klz dev`. Use `klz build` for builds. Verify README commands, manifest paths and actual detail URLs against the generated layout.
+- Declare consumed fields in `template.manifest.json` including `i18n`, field sets and `include` relation targets such as `category.title`. Check the manifest against the backend schemas. Undeclared dependencies escape validation.
+- Follow `meta.pagination.pageCount` for complete lists, `/sitemap.xml` and `/llms.txt`. Test a server cap below the requested size. Keep explicitly limited homepage selections separate.
+- Verify real HTTP status in development and built preview. Missing records and invalid or out-of-range pages return 404 at the route. Page 1 remains valid for an empty collection. Required API failures and timeouts must return 5xx with `Cache-Control: no-store`. Avoid empty fallback lists, mock replacements or false 404s on failure.
+- Only in local revision preview, a 404 with PREVIEW_SCOPE_EXCLUDED on site_config permits a minimal preview label with business capabilities disabled. Keep the Agent scope unchanged. An ordinary missing configuration or failed API request must still fail closed.
+
 ### Client Initialization
 
 ```ts
@@ -21,7 +37,9 @@ const client = createKlozonClient({
 Every client method shares one pipeline: `timeoutMs`, `headers`, `requestInitFactory`, `onError`, in-flight deduplication for reads, and `fallback` degradation.
 
 - When `fallback` is passed in per-call options and the request fails, the call resolves with `fallback` as `data` and `degraded: true` instead of throwing.
-- Without `fallback`, failures throw `KlozonClientError` (`error.code`, `error.status`). Use `isRouteError(error, code?)` to match declarative route error codes (`ROUTE_NOT_FOUND`, `INVALID_ROUTE`, `INVALID_QUERY`, `UNAUTHORIZED`, `FORBIDDEN`, `FEATURE_DISABLED`, `ENGINE_TOO_OLD`, `ROUTE_TIMEOUT`).
+- Without `fallback`, network or parsing failures may throw native errors. An API error envelope throws `KlozonClientError` (`error.code`, `error.status`). Use `isRouteError(error, code?)` to match declarative route error codes (`ROUTE_NOT_FOUND`, `INVALID_ROUTE`, `INVALID_QUERY`, `UNAUTHORIZED`, `FORBIDDEN`, `FEATURE_DISABLED`, `ENGINE_TOO_OLD`, `ROUTE_TIMEOUT`).
+
+Reserve fallback for optional UI only. Only map a confirmed NOT_FOUND on the requested record to 404. Handle required configuration failures as upstream errors. Do not log private preview URLs or credentials.
 
 ### Core Content, Search, Intake, and Media Calls
 
@@ -34,7 +52,6 @@ const listRes = await client.list("article", {
   sort: "-published_at",
   page: 1,
   pageSize: 12,
-  fallback: [],
 });
 // listRes.data -> items[], listRes.meta?.pagination -> { page, pageSize, total, pageCount }
 
@@ -42,14 +59,11 @@ const listRes = await client.list("article", {
 const detailRes = await client.get("article", "hello-klozon", {
   fields: "@detail",
   include: ["category"],
-  fallback: null,
 });
 // detailRes.data -> record | null
 
 // 3. Singleton record (e.g. site_config)
-const configRes = await client.singleton("site_config", {
-  fallback: null,
-});
+const configRes = await client.singleton("site_config");
 
 // 4. Full-text search across types
 const searchRes = await client.search("wireless", {
@@ -198,14 +212,14 @@ Two companion repositories separate industry starters from the minimal AI base t
 - **`klozon-ai/klozon-templates`**: Industry templates organized by morphology (`web/`, `app/`, `miniprogram/`), published via `templates.json` + versioned `.tgz` artifacts (or npm) and locked by sha256.
 - **`klozon-ai/klozon-starter`**: Minimal `npx`-capable AI dev starter (Astro + React + Tailwind + ZH/EN i18n + SEO/GEO baseline) with two variants: `base` (default styled starter) and `blank` (`npx @klozon-ai/starter@latest <dir> --template blank`, unstyled with only `@import "tailwindcss";` and a clean `BaseLayout`, avoiding any global CSS or layout overrides).
 
-`klz` embeds no frontend: every Starter is resolved remotely — the curated list published in `klozon-templates` (`templates.json`), or Other by npm package (such as `@klozon-ai/starter@latest`) / HTTPS tarball — and locked by sha256. Use `--from-dir` for local validation and `klz template list` to inspect published industry templates; there is no built-in entry.
+Use `klz template list` for published industry templates. For portable installation use the published catalog, a published npm package or a verified HTTPS archive. Never require a local template checkout. Verify the resolved package and SDK versions. Changes under development are unavailable to other machines until distributed.
 
 ## Template Authoring Workflow (`klz template scaffold` & `klz template`)
 
 Use `klz template scaffold` and `klz template` for developing standalone templates, and `klz site attach` when ready to upgrade a starter project in-place into a full server-backed workspace:
 
 ```bash
-# 1. Bootstrap a standalone starter from klozon-starter (or --from / --from-dir)
+# 1. Bootstrap a standalone template from the published Starter
 klz template scaffold my-brand --out ./my-brand
 
 # 2. Preview or apply style tokens from styles/*.yaml (optional --accent #hex, --out <css>)
@@ -231,7 +245,7 @@ klz site attach --format json
 klz dev
 ```
 
-Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), both `template.manifest.json` copies, and the curated `templates.json` entry. Curated entries in `templates.json` normally pin an HTTPS `.tgz` URL with a `sha256-...` digest (for example `https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/corporate-standard-<version>.tgz`); version-pinned `npm:` identifiers (such as `npm:@klozon-ai/starter@<version>`) are also accepted by the resolver, while `@latest` (e.g. `@klozon-ai/starter@latest`) resolves dynamically to an exact version and sha256 digest. `pnpm --dir registry test` fails on any version or digest drift.
+Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), the template manifest and any shipped copies, and the curated `templates.json` entry. Curated entries in `templates.json` normally pin an HTTPS `.tgz` URL with a `sha256-...` digest (for example `https://raw.githubusercontent.com/klozon-ai/klozon-templates/v1.3.0/artifacts/web/corporate-standard-<version>.tgz`); version-pinned `npm:` identifiers (such as `npm:@klozon-ai/starter@<version>`) are also accepted by the resolver, while `@latest` (e.g. `@klozon-ai/starter@latest`) resolves dynamically to an exact version and sha256 digest. `pnpm --dir registry test` fails on any version or digest drift.
 
 `template.yaml` may declare any capability and framework name: the engine validates identifiers generically and holds no whitelist, so adding one never requires rebuilding `klz`.
 
@@ -241,13 +255,19 @@ Version every declaration together: `package.json`, `template.yaml` (both the st
 - Site rendering must treat `site_config.capabilities` as an open `name: boolean` map too: keep every declared name instead of a fixed field list, and apply template defaults only to the names the template renders.
 
 ```bash
-klz template check --manifest ./template.manifest.json --format json
-klz new starter-check --from-dir <package-directory> --root-dir <temporary-root> --git=false --install=false --format json
+klz template check --manifest template/template.manifest.json --format json
+klz new starter-check --starter blank --git=false --format json
 ```
 
 Run the template workspace's actual `typecheck`, `test`, and `build` scripts; read `package.json` first instead of assuming all templates share a package name.
 
 Never rely on Starter install/postinstall scripts for generation. Required capabilities are UI and compatibility declarations only: do not enable a backend feature, alter RBAC, or issue permissions based on the package. Test curated and Other packages against the same integrity, archive-path/link, schema, engine/SDK, and capability checks.
+
+## Template locales and examples
+
+A framework opting into single-language creation declares canonical supported tags under `frameworks.<name>.singleLocales` in template.yaml. Read `PUBLIC_SINGLE_LOCALE` in the template. In single mode, serve the chosen language at the unprefixed URL, hide selectors on desktop and mobile, reject alternate locale paths, and localize metadata, canonical URLs, sitemaps and llms.txt. Preserve normal multilingual behavior without the setting. Test each declared locale against the actual published API.
+
+Industry manifests declare `examples.directory` and `examples.types`. Ship nonempty arrays as `<type>.json`, including unique slugs and explicit published status. Use target slugs for declared relations. Klozon resolves these to IDs on import. Keep multilingual overrides in `i18n` and default pages in the preset. Keep credentials, private intake, real identities and operational records out of examples. Test both the clean and opted-in flows before distributing an archive.
 
 ## Local Services
 
@@ -256,3 +276,13 @@ klz serve --host 127.0.0.1 --port 8080
 ```
 
 Configure the frontend's API address and site key through environment variables, using the target template's existing variable names. Verify that disabled features do not render corresponding UI and that protected server routes return `403 FEATURE_DISABLED`. If local contract fixes inside `template/` are required to pass `typecheck` or `build` (after running `klz schema export --ts --module @klozon-ai/core`), document them—`klz site upgrade-template` overwrites `template/`, so re-run `typecheck` and `build` after upgrading.
+
+## CLI 1.3.0 and template alignment
+
+Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.0 templates require klz 1.3.0 exactly. The framework SDK packages have their own version (1.2.0). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
+
+## Official 1.3.0 installation
+
+For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.0 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
+
+The CLI resolves @klozon-ai/starter@1.3.0 for base and blank and reads the v1.3.0 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.

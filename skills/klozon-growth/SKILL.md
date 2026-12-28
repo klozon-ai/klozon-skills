@@ -15,7 +15,10 @@ You are acting in the **Growth (Content, Marketing, Commerce & Finance)** role f
 ## Language & Workspace Baseline
 
 - Respond in the language of the user's latest request; preserve stored content in its original language unless translation/localization is explicitly requested. Preserve commands, identifiers, Schema fields, and API paths.
-- Verify `klz version` in `PATH` and run commands from the standalone site workspace root with `--format json` for authenticated calls. Never bypass `klz` to modify database files.
+- Verify `klz version` in `PATH` and run commands from the standalone site workspace root with `--format json` for authenticated calls.
+- Use authorized Klozon commands for operations. Frontend code, SSR, build and packaging scripts, and static exporters must never connect directly to a database, even for read-only access. Use the official SDK or documented `klz serve` API for site data. Keep ordinary draft review in the CLI. Never publish for preview.
+
+Check the site locale before authoring content. With `features.mediaPermissions=1`, distinguish `media:upload`, `media:read` and `media:delete`. Never assume one implies another.
 
 ## Routing
 
@@ -51,3 +54,17 @@ For MCP use module_list and module_inspect to verify the installed actions and i
   - Public lead `intake` stores a pending record; do not claim automatic owner assignment, CRM follow-up, or consent capture unless separately implemented.
   - Report only metrics actually instrumented in `stats` or named views.
 - **Query boundaries**: `stats` supports only single-table allowlisted aggregation; native `include` supports only single-level relations through `contents.id`. For multi-table JOINs or complex aggregation, hand off to `klozon-fullstack` to create `views/*.sql`.
+
+## Linked catalog operations
+
+When a type declares `publishCheck`, verify `features.publishedChecks=1`. Inspect the site's named views and module fixtures. Keep stable item IDs, allowlisted fields, both ends of references and dependent orderings together. Review draft revisions as a scoped editor. A separate publisher reviews diffs and dry runs, including status transitions. For a coupled batch, verify the complete proposed graph before authorizing any write. Check the current action's output.valid and re-read the public page after an approved change. Never restore an example snapshot over live editorial work.
+
+## CLI 1.3.0 and template alignment
+
+Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.0 templates require klz 1.3.0 exactly. The framework SDK packages have their own version (1.2.0). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
+
+## Official 1.3.0 installation
+
+For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.0 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
+
+The CLI resolves @klozon-ai/starter@1.3.0 for base and blank and reads the v1.3.0 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.

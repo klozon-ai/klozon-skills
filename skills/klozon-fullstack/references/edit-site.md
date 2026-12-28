@@ -4,15 +4,21 @@ Start from the cheapest layer that satisfies the request. Do not read the whole 
 
 Use `klz doctor --format json` once to locate the frontend and identify the active Agent. Request only `klz site describe --type <type> --format json` when the target type is known. Resolve <frontend> from klozon.yaml. Common layouts include template and template/astro. The template.routes, template.editMap and template.generated fields are optional. When absent, inspect the template README or the relevant page. Keep upload queues outside the content directory.
 
+Trace the affected business data from the page or export script to the official SDK or documented `klz serve` API. Frontend code, SSR, middleware, build and packaging scripts must never connect directly to a database, even for read-only access. If a legacy reader uses a database file, driver or private snapshot, disclose it and use the supported contract. If migrating would change content visibility, get approval first.
+
 For review before changing live content, prefer `klz content revision create --type <type> --slug <slug> --file patch.json --format json` after a dry run. Preview the resulting ID via `klz content revision preview --type <type> --slug <slug> --id <id> --format json`. Keep the process open and use `klz dev --api-url <apiUrl> --host 127.0.0.1 --web-port 4322` locally. Hand off the ID and diff to the publisher. Never publish to preview. Ordinary unpublished drafts still use CLI review.
 
+Only in local revision preview, a 404 with PREVIEW_SCOPE_EXCLUDED on site_config permits a minimal preview label with business capabilities disabled. Keep the Agent scope unchanged. An ordinary missing configuration or failed API request must still fail closed.
+
 Before renaming a field or changing its meaning, inspect installed actions with `klz module list` and [adapt local modules](modules.md). Confirm sample outputs after editing.
+
+For an existing single-language site, keep all new UI, content, navigation and metadata in `public.defaultLocale`. Preserve `public.singleLocale`. Do not reinitialize to change language, rerun sample seeding, or assume a language setting translates existing content. Review any content conversion separately. For new assets check the [media permissions](../../klozon-growth/references/content-write.md) on the installed CLI.
 
 ## Decision table
 
 | Request | Change here | Commands |
 | --- | --- | --- |
-| Copy, prices, FAQ, nav, SEO text, hero text | Content (database) | `klz content get` → patch JSON → `content update --dry-run` → `content update` |
+| Copy, prices, FAQ, nav, SEO text, hero text | Klozon content | `klz content get` → patch JSON → `content update --dry-run` → `content update` |
 | Brand name, logo, header/footer nav, locale | `site_config` record | same as above, `--type site_config --slug site-config` |
 | Colors, fonts, radius, dark/light | `<frontend>/src/styles/tokens.css` (then `global.css`) | edit; no schema or type changes |
 | Whole visual preset | Starter style | `klz site upgrade-template` / re-init with another `--style` only if the user accepts template replacement |
@@ -45,3 +51,12 @@ When `template/DESIGN.md` exists, the site was built style-first ([new-site.md](
 
 - For published edits compare the expected field on the API and the rendered page. API-backed dev only serves published content. For drafts show the CLI diff, never auto-publish for preview. Static releases require rebuilding.
 - Style/template/schema edit: `klz check --format json` (pass `--skip-build` for fast typecheck-only iterations).
+
+For local revision previews require `features.revisionMedia=1` when testing local media. Bind both processes to loopback. Treat the API URL as a private capability. Pass it only to the SSR process through the development session. Use the local gateway for browser assets. Check that a referenced ready asset renders, an unreferenced key returns 404 and rendered HTML contains no private preview URL. Never record preview addresses in screenshots, logs or task inputs.
+
+## Workspace and content rules
+
+- Check `requires.engine` and `requires.features` in klozon.yaml before loading contracts. Preserve the starter lock. Review the generated AGENTS.md section with `klz workspace sync --agents --dry-run --format json`. Keep custom policy outside managed markers. After reviewing changes use `klz workspace sync --agents --format json`.
+- Use `immutable: true` for permanent payload identifiers. Never recycle a saved model index. Use `media: true` with `assetKind: image` or `assetKind: file` for managed references. Check site, MIME, ready status, draft references and publication graph. Explicitly review all publishCheck changes and verify stored rows before activation.
+- SSR must use the configured runtime URL ahead of build-time defaults. Prefer scoped SDK projections. The documented GET /api/v1/content-revision?site=... returns data.revision for public SDK caches. Recheck after loading, evict on change or error, and bypass shared caching for private revision previews. Only an explicit mock opt-in during standalone development may load sample data.
+- Require `features.workspaceRequirements`, `features.workspaceAgents`, `features.immutableFields`, `features.managedMedia`, `features.contentRevision` and `features.runtimeIdentity` for these operations. Use the matching runtime supplied by `klz deploy bundle --mode docker`. An explicit binary is an offline or test override. Never distribute the local candidate.

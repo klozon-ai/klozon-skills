@@ -92,3 +92,27 @@ Declare enabled as a required boolean or give it a default. Any downstream refer
 ## Bounded operations
 
 Use non-negative limits.dailyUnits, limits.monthlyUnits and limits.concurrent on the workflow. Configure automation.agentDailyUnits, monthlyUnits, hourlyCalls and maxConcurrent consistently on all execution hosts. Zero disables each new limit. Verify the installed 0017_operations_control migration before enabling a schedule. Keep private object buckets separate from public media. Verify private reads through the server-side SDK and use the dedicated purge role for retention.
+
+## Governed generate steps and Module Action tools
+
+A step may declare `generate` (exclusive with `run`, `task`, `connector`, and `parallel`):
+
+```yaml
+  - id: answer
+    generate:
+      model: default
+      prompt: prompts/assistant.md
+      tools: [crm.get, crm.leadPriority]
+      requiredTools: [crm.get]
+      maxRounds: 3
+      maxToolCalls: 4
+    params:
+      message: "${input.message}"
+```
+
+- `generate.model` MUST be `default`; arbitrary model URLs or custom endpoints are rejected.
+- `generate.prompt` MUST be a regular `.md`/`.txt` file inside `prompts/` and is included in the workflow digest.
+- `generate.tools` MUST list exact `module.action` identifiers opted in with `tool.enabled: true` (no wildcards). Route-backed tools MUST be selected in site `routes/`.
+- Every tool invocation re-verifies live token status, agent status, effective permissions (caller ∩ runner), capability flags, delegated `Klz-Subject`, and module digest.
+- Write tools (`draft` or write routes) are always classified as `propose`: they run preview (`dry-run`) only and return a sanitized `WriteProposal`. One-time confirmation credentials never enter the model. Human approval commits the proposal outside the inference graph using a stable business idempotency key.
+- Synchronous streaming (`POST /api/v1/workflows/stream`) requires `sync: true` on the workflow, explicit selection under `ai.workflows` in `klozon.yaml`, and no direct write steps. Basic `/api/v1/ai/chat` never exposes tools.

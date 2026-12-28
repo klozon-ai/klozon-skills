@@ -43,7 +43,7 @@ Before approving a contract change, inspect `klz change plan <name> --format jso
 
 ## Continuous host acceptance
 
-Verify host feature 1 and operation contract 3. Use the separate reference consumer in klozon-modules/services/agent-host or a compatible client. Configure one private state directory per site, profile and Agent. Keep the runner, consumer and reviewer credentials separate. The host passes JSON input and output contracts to an operator-selected adapter. Never pass claims or engine credentials to models. Require manual reconciliation for an unknown effect, expired work or a pending delivery journal. Exit code 10 is reserved for a known no-effect failure of the adapter.
+Verify host feature 1 and operation contract 3. Prefer built-in `generate` steps, `connector` webhooks, or `klz mcp serve` for agent collaboration. When delegating `task` steps to external adapters, use the built-in pure-Go `klz runs host --state <dir> [--once] [--forward KEY] [--reclaim <run-id>] -- /abs/path/to/adapter` command (requires only `workflow:task`, strips all `KLZ_*` env vars, renews leases automatically, and writes `pending.json` / `health.json`). Keep runner, consumer and reviewer credentials separate. Never pass claims or engine credentials to models. Require manual reconciliation for an unknown effect or expired work.
 
 Record evidence separately for configured, scheduled, worker polling, consumer polling, first validated result and independent acceptance. Check `klz status --format json` and authorized run history. Never describe an installed supervisor template or an empty poll as active operation.
 
