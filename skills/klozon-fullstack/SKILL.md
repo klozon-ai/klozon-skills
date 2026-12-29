@@ -68,14 +68,22 @@ Check `data.features.singleLocale`, `industryExamples` and `mediaPermissions` in
 
 For linked catalogs, see [published graph checks](references/modules.md), [impact](references/impact.md) and [revision previews](references/edit-site.md). Verify the relevant feature flags before depending on these checks. Compare all supported databases using the same frontend and a private export.
 
-## CLI 1.3.3 and template alignment
+## CLI 1.3.4 and template alignment
 
-Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.3 templates require klz 1.3.3 exactly. The framework SDK packages have their own version (1.2.1). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
+Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.4 templates require klz 1.3.4 exactly. The framework SDK packages have their own version (1.2.1). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
 
-## Official 1.3.3 installation
+## Official 1.3.4 installation
 
-For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.3 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
+For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.4 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
 
-The CLI resolves @klozon-ai/starter@1.3.3 for base and blank and reads the v1.3.3 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.
+The CLI resolves @klozon-ai/starter@1.3.4 for base and blank and reads the v1.3.4 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.
 
 When using a custom pnpm store, set the same absolute npm_config_store_dir for dependency installation and klz change check. Populate both lockfiles in a trusted workspace. The isolated install uses frozen dependencies offline and fails on a cache miss. Never forward registry tokens to a candidate.
+
+## Docker runtime and integration tests
+
+Read the actual feature flags in `klz version --format json`. Do not assume an installed patch has these capabilities.
+
+- With `dockerRuntimeContracts=1`, verify read-only API mounts for the site's routes, SQL, workflows, connectors and referenced prompts. Check the unpacked bundle and the running workflow list. Do not fix missing files by mounting a developer checkout.
+- With `dockerSSRLoopback=1`, standalone SSR uses the injected loopback API in the API container's network namespace. Keep the site origin check. Only a server-side workflow proxy may receive a separate site-scoped `KLZ_SUPPORT_TOKEN` at runtime. Keep admin, database and provider secrets out of Node and Nginx. Never publish resolved Compose settings.
+- With `moduleFixtureDialects=1`, integration examples run in a fresh database per case. MySQL and PostgreSQL need local Docker. A failed fixture or unavailable engine blocks release verification. Never reuse the workspace connection or silently substitute SQLite.

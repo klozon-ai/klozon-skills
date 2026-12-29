@@ -24,6 +24,8 @@ PAYMENT_MODES = {p + "-" + m for p in ("wechat", "alipay") for m in ("qr", "mini
 def verify():
     parser = argparse.ArgumentParser()
     parser.add_argument("--klz", default="klz")
+    parser.add_argument("--require-docker-runtime", action="store_true",
+                        help="also require portable Docker workflow and module fixture support")
     parser.add_argument("--shop", help="also verify examples for the optional klz-shop executable")
     parser.add_argument("--installed", type=Path, help="compare with this installed skills directory")
     parser.add_argument("--payment-extension", type=Path, help="run --help and --example with a reviewed absolute cli.mjs path")
@@ -47,11 +49,14 @@ def verify():
                                       capture_output=True, timeout=15, check=True).stdout
 
             info = json.loads(run("version","--format","json"))["data"]
-            if info.get("version", "").removeprefix("v").split("+")[0] != "1.3.3":
-                issues.append("CLI_VERSION_MISMATCH expected 1.3.3")
+            if info.get("version", "").removeprefix("v").split("+")[0] != "1.3.4":
+                issues.append("CLI_VERSION_MISMATCH expected 1.3.4")
             if info.get("operationContract") != CONTRACT:
                 issues.append("CLI_CONTRACT_MISMATCH")
-            for feature, version in FEATURES.items():
+            required = FEATURES.copy()
+            if args.require_docker_runtime:
+                required.update(dockerRuntimeContracts=1, dockerSSRLoopback=1, moduleFixtureDialects=1)
+            for feature, version in required.items():
                 if info.get("features",{}).get(feature,0) < version:
                     issues.append("FEATURE_MISSING " + feature)
             commands = {}
