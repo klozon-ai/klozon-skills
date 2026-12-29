@@ -1,12 +1,18 @@
 # Release Commands
 
-For workspaces with optional knowledge.sources in klozon.yaml, verify features.workspaceKnowledge = 1 and features.knowledgeSync = 1. Keep rendering static. Bundle klozon.yaml and transfer the same reviewed public snapshot, then follow the [knowledge sync procedure](../../klozon-growth/references/knowledge.md) in the target profile. Neither a build nor queued work proves vector readiness.
+For workspaces with optional knowledge.sources in klozon.yaml, verify features.workspaceKnowledge = 1 and features.knowledgeSync = 1. Keep rendering static. Bundle klozon.yaml and transfer the same reviewed public snapshot, then follow the [knowledge sync procedure](../../klozon-growth/references/knowledge.md) in the target profile. Check features.retrievalModes first. For fulltext verify zero embedding candidates and test actual search results. Only opt-in modes require vector readiness checks. Neither a build nor queued work proves vector readiness.
 
 ## Rendering and packaging
 
 Frontend code, SSR, middleware, build and packaging scripts, and static exporters must never connect directly to a database, even for read-only access. This applies to `klz:pages` and custom hooks. Use the official SDK or documented `klz serve` API with the injected site and API URL. Only the backend needs the database connection. Keep admin credentials, private snapshots and drafts out of public output.
 
 Review the data access path and compare published API records with rendered pages and the staged export. Verify the frontend works without database access. For static Astro exports, check that `/sitemap.xml` returns XML containing the expected canonical URLs. If the target cannot support the site, report the specific blocker and request approval before changing the architecture, adding infrastructure or replacing the release process.
+
+## Release-aware sites and documentation
+
+When a site publishes installation commands or a template catalog, prefer the matching verified public distribution. Compare the stable CLI runtime identity, npm Starter integrity, template archive digests, SDK versions and operation discovery. Independent SDKs and site modules retain their own versions. Never use the site’s local starter provenance to choose public recommendations.
+
+For klozon-official follow docs/release-sync.md from the website checkout. Run `python3 -B scripts/sync_release.py --check --smoke`. On drift stage a complete reviewed proposal, use isolated tests, and keep deployment and knowledge writes separate. Schedule only read-only release detection with private review artifacts. Never infer approval from automation. Review new flags, supported locale and sample modes, role and media permissions, render origins and any changed workflow prompts. Do not start a deployment or paid embedding refresh as part of version discovery.
 
 ## Reviewed changes
 
@@ -389,9 +395,9 @@ Use only an isolated migrated target with the same site and empty operational ta
 
 For sites using `publishCheck`, verify `features.dockerModules=1` and `features.publishedChecks=1` on the host and Linux binary. Confirm module code and the optional provenance lock mount read-only on the API. Run the validator in the container after importing the private business bundle. Exercise the same archive on every target database, including revisions, media, runtime origin, localized URLs and an export comparison. Keep local evaluation assets private. An SSR project with a separate API must stop at a pages-only planning mismatch until hosting is reviewed.
 
-## CLI 1.3.1 and template alignment
+## CLI 1.3.2 and template alignment
 
-Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.1 templates require klz 1.3.1 exactly. The framework SDK packages have their own version (1.2.0). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
+Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.2 templates require klz 1.3.2 exactly. The framework SDK packages have their own version (1.2.1). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
 
 ## Workspace and content rules
 
@@ -400,8 +406,14 @@ Use the installed `klz` from PATH for every site command, including dev, check, 
 - SSR must use the configured runtime URL ahead of build-time defaults. Prefer scoped SDK projections. The documented GET /api/v1/content-revision?site=... returns data.revision for public SDK caches. Recheck after loading, evict on change or error, and bypass shared caching for private revision previews. Only an explicit mock opt-in during standalone development may load sample data.
 - Require `features.workspaceRequirements`, `features.workspaceAgents`, `features.immutableFields`, `features.managedMedia`, `features.contentRevision` and `features.runtimeIdentity` for these operations. Use the matching runtime supplied by `klz deploy bundle --mode docker`. An explicit binary is an offline or test override. Never distribute the local candidate.
 
-## Official 1.3.1 installation
+## Official 1.3.2 installation
 
-For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.1 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
+For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.2 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
 
-The CLI resolves @klozon-ai/starter@1.3.1 for base and blank and reads the v1.3.1 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.
+The CLI resolves @klozon-ai/starter@1.3.2 for base and blank and reads the v1.3.2 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.
+
+## Live preview and release checks
+
+Use the installed klz 1.3.2. The CLI supplies KLOZON_FRONTEND_PHASE to isolate dev, typecheck and build dependency caches. Preserve the template's phase-specific Vite cacheDir. With dev running, run checks and a build, then open a fresh browser context. Verify the page graphics, actual controls, console and resource responses. An HTTP 200 alone does not validate hydration.
+
+Check features.retrievalModes before AI operations. For multilingual documentation, ai.retrieval.localizedKnowledgeOnly restricts language-qualified retrieval to tagged knowledge. Keep unqualified content queries separate. Verify reverse style lookups, long parameter combinations and numbered citations. Exercise the direct chat SDK and site proxy separately. Reject missing or mismatched terminal IDs, blank answers and interrupted streams without replaying a billed request.

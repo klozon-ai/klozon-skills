@@ -20,7 +20,7 @@ Check the requested site, order, currency, amount and current versions. Use the 
 
 Inventory adjustments and cart item removal require independent approval. Confirm channel closure before releasing a pending online payment. Never cancel or release stock based only on a client timeout.
 
-## Refunds in commerce 1.2.0
+## Refunds in commerce 1.2.1
 
 - Limit refunds to unshipped paid orders. Check paymentContext, settlementOrder and refundBalance. Use commerce.requestRefund for an eligible original full refund. Older orders with no balance cannot use the installment flow.
 - Use commerce.requestPartialRefund for installments. Verify paymentId, orderNo, amountMinor (positive integer CNY fen), priorStatus (paid or partial), payment_version, order_version and balance_version. Use a unique refundId consisting of r and 31 lowercase hex digits, stable across retries. Only one installment can be pending. Never exceed the remaining balance.

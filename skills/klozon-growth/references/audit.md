@@ -2,7 +2,7 @@
 
 ## Daily commerce reconciliation
 
-Check site, profile, permitted scope and the installed integration. For commerce 1.2.0 and ecommerce-store 1.1.0, run from the template directory with authorized read access to commerce.ledgerEvents. Use a complete verified merchant bill for one China Standard Time business day. Keep files and reports private. Local files replace only the provider download. The batch command still calls the configured KLOZON_BASE_URL to read the ledger. For a strictly offline review, compare a previously authorized redacted ledger snapshot and the local provider bill by event kind, provider trade or refund ID, payment ID, currency and amount. Without both inputs, report the missing evidence.
+Check site, profile, permitted scope and the installed integration. For commerce 1.2.1 and ecommerce-store 1.1.0, run from the template directory with authorized read access to commerce.ledgerEvents. Use a complete verified merchant bill for one China Standard Time business day. Keep files and reports private. Local files replace only the provider download. The batch command still calls the configured KLOZON_BASE_URL to read the ledger. For a strictly offline review, compare a previously authorized redacted ledger snapshot and the local provider bill by event kind, provider trade or refund ID, payment ID, currency and amount. Without both inputs, report the missing evidence.
 
 ```sh
 node src/server/payments/batch.ts wechat 2026-01-01 qr ./trade.csv

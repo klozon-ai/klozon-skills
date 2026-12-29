@@ -75,7 +75,7 @@ klz token init --secret-file ./bootstrap.secret --format json
 
 ## Operational permissions
 
-For commerce 1.2.0 use the reviewed payment setup plan. Keep store-checkout (subject delegation and order creation) separate from store-settlement (commerce:payment:reconcile and commerce:payment:callback). Neither should request or approve refunds. Keep commerce:refund:write with the requester and commerce:refund:approve with an independent reviewer. Never give callback or mutation access to an auditor. Legacy order:read, order:write, payment:read and payment:refund apply only to pinned klz-shop deployments.
+For commerce 1.2.1 use the reviewed payment setup plan. Keep store-checkout (subject delegation and order creation) separate from store-settlement (commerce:payment:reconcile and commerce:payment:callback). Neither should request or approve refunds. Keep commerce:refund:write with the requester and commerce:refund:approve with an independent reviewer. Never give callback or mutation access to an auditor. Legacy order:read, order:write, payment:read and payment:refund apply only to pinned klz-shop deployments.
 
 deploy backup requires data:export, deploy restore and deploy plan --in require data:import. These data permissions are platform-wide. Dead-letter listing and replay require system:admin.
 

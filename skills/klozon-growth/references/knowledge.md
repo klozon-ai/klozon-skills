@@ -1,4 +1,4 @@
-# Import public knowledge and verify hybrid retrieval
+# Import public knowledge and verify the selected retrieval mode
 
 Check `klz version --format json` for `data.features.knowledge = 1` and run `klz doctor --format json` in the selected workspace. Confirm the site and profile. For file-based imports only, if `klz schema show --type knowledge --format json` fails, use the full-stack change procedure to review the schema from the engine's docs/examples/knowledge.yaml. Keep the site's existing schemas. For one-off document import, use a separate site-scoped publisher limited to knowledge.
 
@@ -29,7 +29,7 @@ klz knowledge status --source official --format json
 
 For the official site build once and sync both languages from that same build. Report site, profile, sources, change counts, affected links and embeddingCandidates. Obtain approval for publication and archival after preview. Use the same --source, environment, model and snapshot with the exact approved digest. To retire a file source keep its ID and set enabled: false, then preview and confirm before removing the entry. Never treat an omitted source as retired. Do not disable native content to withdraw published records.
 
-Plain sync previews content changes; if none remain it may queue missing embeddings. Only --dry-run is always read-only for content and tasks. Check dryRun before claiming changes. A committed transaction invalidates obsolete vectors and search results. queued counts new background tasks, never finished vectors. The source index counts in a sync report are pre-commit. Run status separately using the worker's embedding settings. Check vectorsReady, published, indexed, pending, retrying and missing. No model means deferred work; keep full-text search available. Use a configured klz serve or an authorized dispatcher, and upgrade all consumers together. Do not print secrets. After repairing the provider re-run the preview to verify idempotence and identify missing work. Do not auto-publish on build.
+Always preview with --dry-run. Check features.retrievalModes, retrievalMode and embeddingEnabled. Fulltext has zero embeddingCandidates and queues no vectors. Only explicit hybrid or vector mode may queue repairs. Review provider cost before confirmation. Existing vectors can still appear in inventory. Check actual results and links for fulltext, not vectorsReady.
 
 ## One-off import
 
@@ -47,6 +47,7 @@ New passages default to draft. Existing status is preserved without --publish. P
 ```sh
 klz knowledge import ./public-docs --source handbook --publish --sync --dry-run --format json
 klz knowledge import ./public-docs --source handbook --publish --sync --confirm <digest> --format json
+# Only after explicit vector opt-in and cost approval
 klz ai reindex --type knowledge --format json
 ```
 
