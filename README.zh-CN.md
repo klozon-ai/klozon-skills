@@ -262,8 +262,8 @@ klozon-skills/
 
 可加 `--payment-extension /绝对路径/cli.mjs` 验证已审核的支付扩展。默认只校验扩展命令语法，不执行站点代码。
 
-## 1.3.2 契约
+## 1.3.3 契约
 
-正式用户在 PATH 中安装同版 klz。base、blank、八个行业及团队版统一声明精确版本 1.3.2，SDK 使用独立版本 1.2.1。项目不携带 CLI、私有路径或开发者仓库依赖。先检查 klz version 和 klz doctor，再使用 klz dev。旧版不能识别契约时停止并报告缺少的能力。修订预览不得发布，生产部署须单独确认。
+正式用户在 PATH 中安装同版 klz。base、blank、八个行业及团队版统一声明精确版本 1.3.3，SDK 使用独立版本 1.2.1。项目不携带 CLI、私有路径或开发者仓库依赖。先检查 klz version 和 klz doctor，再使用 klz dev。旧版不能识别契约时停止并报告缺少的能力。修订预览不得发布，生产部署须单独确认。
 
-标准工具链为 Node.js 22.14 以上的 22.x 或 24.x、pnpm 10.28.2、klz 1.3.2。使用 npx skills add klozon-ai/klozon-skills --all 安装全部角色。核对实际安装的四份 SKILL.md 和引用文件，缺失角色时停止对应环节。
+标准工具链为 Node.js 22.14 以上的 22.x 或 24.x、pnpm 10.28.2、klz 1.3.3。使用 npx skills add klozon-ai/klozon-skills --all 安装全部角色。核对实际安装的四份 SKILL.md 和引用文件，缺失角色时停止对应环节。
