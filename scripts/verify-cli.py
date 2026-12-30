@@ -49,8 +49,8 @@ def verify():
                                       capture_output=True, timeout=15, check=True).stdout
 
             info = json.loads(run("version","--format","json"))["data"]
-            if info.get("version", "").removeprefix("v").split("+")[0] != "1.3.4":
-                issues.append("CLI_VERSION_MISMATCH expected 1.3.4")
+            if info.get("version", "").removeprefix("v").split("+")[0] != "1.3.5":
+                issues.append("CLI_VERSION_MISMATCH expected 1.3.5")
             if info.get("operationContract") != CONTRACT:
                 issues.append("CLI_CONTRACT_MISMATCH")
             required = FEATURES.copy()

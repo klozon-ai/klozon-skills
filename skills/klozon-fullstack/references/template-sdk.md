@@ -245,7 +245,7 @@ klz site attach --format json
 klz dev
 ```
 
-Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), the template manifest and any shipped copies, and the curated `templates.json` entry. Curated entries in `templates.json` normally pin an HTTPS `.tgz` URL with a `sha256-...` digest (for example `https://raw.githubusercontent.com/klozon-ai/klozon-templates/v1.3.4/artifacts/web/corporate-standard-<version>.tgz`); version-pinned `npm:` identifiers (such as `npm:@klozon-ai/starter@<version>`) are also accepted by the resolver, while `@latest` (e.g. `@klozon-ai/starter@latest`) resolves dynamically to an exact version and sha256 digest. `pnpm --dir registry test` fails on any version or digest drift.
+Version every declaration together: `package.json`, `template.yaml` (both the starter `version` and `frameworks.<name>.version`), the template manifest and any shipped copies, and the curated `templates.json` entry. Curated entries in `templates.json` normally pin an HTTPS `.tgz` URL with a `sha256-...` digest (for example `https://raw.githubusercontent.com/klozon-ai/klozon-templates/v1.3.5/artifacts/web/corporate-standard-<version>.tgz`); version-pinned `npm:` identifiers (such as `npm:@klozon-ai/starter@<version>`) are also accepted by the resolver, while `@latest` (e.g. `@klozon-ai/starter@latest`) resolves dynamically to an exact version and sha256 digest. `pnpm --dir registry test` fails on any version or digest drift.
 
 `template.yaml` may declare any capability and framework name: the engine validates identifiers generically and holds no whitelist, so adding one never requires rebuilding `klz`.
 
@@ -277,12 +277,12 @@ klz serve --host 127.0.0.1 --port 8080
 
 Configure the frontend's API address and site key through environment variables, using the target template's existing variable names. Verify that disabled features do not render corresponding UI and that protected server routes return `403 FEATURE_DISABLED`. If local contract fixes inside `template/` are required to pass `typecheck` or `build` (after running `klz schema export --ts --module @klozon-ai/core`), document them—`klz site upgrade-template` overwrites `template/`, so re-run `typecheck` and `build` after upgrading.
 
-## CLI 1.3.4 and template alignment
+## CLI 1.3.5 and template alignment
 
-Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.4 templates require klz 1.3.4 exactly. The framework SDK packages have their own version (1.2.1). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
+Use the installed `klz` from PATH for every site command, including dev, check, build, preview, MCP and Docker packaging. Keep private binaries, project launchers, developer paths and repository overrides outside the site. Verify `klz version --format json` and `klz doctor --intent build --format json`. The official base, blank and industry 1.3.5 templates require klz 1.3.5 exactly. The framework SDK packages have their own version (1.2.1). If the required release is unavailable, report it and stop. Preserve starter provenance and existing deploy settings. Treat deployment as a separate approved action.
 
-## Official 1.3.4 installation
+## Official 1.3.5 installation
 
-For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.4 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
+For a web workspace require Node.js 22.14+ (22.x) or 24.x, pnpm 10.28.2, and Klozon CLI 1.3.5 on PATH. Verify the executable, version and operation contract before creating a site. A missing release is a blocker. Do not fall back to latest, a local template, an engine checkout, an old archive or a hand-written wrapper. Keep the official lockfile and use frozen dependency installs. Docker and database credentials are unnecessary for a default SQLite preview.
 
-The CLI resolves @klozon-ai/starter@1.3.4 for base and blank and reads the v1.3.4 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.
+The CLI resolves @klozon-ai/starter@1.3.5 for base and blank and reads the v1.3.5 templates.json catalog for industry sites. The SDK has an independent version. Use the four Skills together for cross-role work. When only one is installed, ask for the missing role before following a cross-role reference. Do not substitute a relative path outside the installed skill set.
